@@ -19,6 +19,8 @@ WSL, and Windows.
 
 Project site: <https://scubamount.github.io/scubadive/>
 
+![Scubadive social card](site/assets/og-card.png)
+
 ## Quick start
 
 ```sh

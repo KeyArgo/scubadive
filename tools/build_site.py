@@ -26,6 +26,9 @@ DIST = SITE / "dist"
 WIKI = ROOT / "llm-wiki"
 REPO_URL = "https://github.com/scubamount/scubadive"
 BLOB_URL = REPO_URL + "/blob/main/"
+SITE_URL = "https://scubamount.github.io/scubadive/"
+OG_IMAGE_URL = SITE_URL + "assets/og-card.png"
+OG_IMAGE_ALT = "Scubadive social card: a clean-room desktop computer-use agent, with a command bench open on the report."
 
 sys.path.insert(0, str(ROOT))
 
@@ -777,6 +780,7 @@ def page_shell(
     body_class: str = "",
 ) -> str:
     root = "../" if "/" in out_rel else ""
+    page_url = SITE_URL if out_rel == "index.html" else SITE_URL + out_rel
     nav = f"""
 <header class="site-header">
   <div class="container">
@@ -811,9 +815,21 @@ def page_shell(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
+  <link rel="canonical" href="{html.escape(page_url, quote=True)}">
   <meta property="og:title" content="{html.escape(title, quote=True)}">
   <meta property="og:description" content="{html.escape(description, quote=True)}">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="{html.escape(page_url, quote=True)}">
+  <meta property="og:site_name" content="Scubadive">
+  <meta property="og:image" content="{OG_IMAGE_URL}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{html.escape(OG_IMAGE_ALT, quote=True)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(title, quote=True)}">
+  <meta name="twitter:description" content="{html.escape(description, quote=True)}">
+  <meta name="twitter:image" content="{OG_IMAGE_URL}">
+  <meta name="twitter:image:alt" content="{html.escape(OG_IMAGE_ALT, quote=True)}">
   <link rel="icon" type="image/svg+xml" href="{root}assets/favicon.svg">
   <link rel="preload" href="{root}assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{root}assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
