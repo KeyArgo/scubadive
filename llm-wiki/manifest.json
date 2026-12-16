@@ -1,0 +1,118 @@
+{
+  "generated_by": "tools/build_wiki.py",
+  "pages": [
+    {
+      "bytes": 2101,
+      "curated": false,
+      "description": "Entry point and page list.",
+      "path": "index.md",
+      "sha256": "3e6e7770cf5cd935e47adc7ef737bacb4dcbadd109c4f79656a9cbc62825ee76"
+    },
+    {
+      "bytes": 4532,
+      "curated": true,
+      "description": "What the project is, how it is laid out, and how to run it.",
+      "path": "overview.md",
+      "sha256": "069a54fcd9d2ca80fabbddbe5bd57061a0bd0baff637243776699ff3c99a065c"
+    },
+    {
+      "bytes": 3488,
+      "curated": true,
+      "description": "How an LLM/agent should read this wiki and use the package.",
+      "path": "agent-guide.md",
+      "sha256": "28461cf8283013298f8572d3f4fc81b65355b63e0bcc86988c110c5b13d5e920"
+    },
+    {
+      "bytes": 7000,
+      "curated": true,
+      "description": "Module map, data flow, and the session loop.",
+      "path": "architecture.md",
+      "sha256": "9859eb697f86bc0aac92b541d3205242ec372a8737e6e39cc40d830a81543ec8"
+    },
+    {
+      "bytes": 7383,
+      "curated": true,
+      "description": "The line-based desktop command language and its semantics.",
+      "path": "command-language.md",
+      "sha256": "da5d3814615dfbdb9026d8cf9d6bb0a2a6ce319669b684a2201be72620732f26"
+    },
+    {
+      "bytes": 3626,
+      "curated": true,
+      "description": "User-supplied model providers and how to configure or add one.",
+      "path": "models.md",
+      "sha256": "ab5d250382bc48dc38e60af5a2c1c483cf9cf85bde310ca704e15980f7951835"
+    },
+    {
+      "bytes": 4864,
+      "curated": true,
+      "description": "Platform backends, capabilities, and platform dependencies.",
+      "path": "platforms.md",
+      "sha256": "efbcfeb0c5efb102cd48b5a84be9c8f9bd7042af31a8f330778cf14d916bc818"
+    },
+    {
+      "bytes": 5005,
+      "curated": true,
+      "description": "Copy-paste usage recipes for CLI, Python, HTTP, and models.",
+      "path": "recipes.md",
+      "sha256": "a472fdee3766afa69e97a415b144c1006508e67726496195d53131e7e9a16d2d"
+    },
+    {
+      "bytes": 3341,
+      "curated": true,
+      "description": "Terms used across the codebase and findings.",
+      "path": "glossary.md",
+      "sha256": "7f00efe803928b4eb34d3ad79ad75685e1a03f8939c67da082a41a1090d0f4a7"
+    },
+    {
+      "bytes": 954,
+      "curated": false,
+      "description": "Auto-generated CLI command and option reference (from skydive.cli).",
+      "path": "reference-cli.md",
+      "sha256": "76d0c31199722e70e1de2de4082d65fc72c7af8033fcc0919958f10fc7f7e0b1"
+    },
+    {
+      "bytes": 2150,
+      "curated": false,
+      "description": "Auto-generated Config / ModelSpec fields and defaults.",
+      "path": "reference-config.md",
+      "sha256": "5d305d1ee595fc559fd6611e9a682b929c8175d622900faeb3890aa9620183e8"
+    },
+    {
+      "bytes": 1683,
+      "curated": false,
+      "description": "Auto-generated Skydive v1 event vocabulary and limits.",
+      "path": "reference-events.md",
+      "sha256": "ece9ff6fdf03c3083d2f4634ce66c26cb05262ac8f12a9c10d165b17a39506ac"
+    },
+    {
+      "bytes": 12144,
+      "curated": false,
+      "description": "Auto-generated user-facing error strings with source locations.",
+      "path": "reference-errors.md",
+      "sha256": "9f2140a6a794f1e3e8f1ea554c3913ad90cb30f100375d67d5f30d364fba7a09"
+    },
+    {
+      "bytes": 22484,
+      "curated": false,
+      "description": "Auto-generated module, class, and function index with docstrings.",
+      "path": "reference-symbols.md",
+      "sha256": "d36b958a5032ee207da2791e532fd8c3fac2ec3b118b62ce516d97a4fa80bf3c"
+    },
+    {
+      "bytes": 3533,
+      "curated": false,
+      "description": "Auto-generated SQLite schema and TaskRecord fields.",
+      "path": "reference-schema.md",
+      "sha256": "7564baadbc5c73b11e629948507a5f26e394c71a7745ddb89fc9308944e6fa39"
+    },
+    {
+      "bytes": 3242,
+      "curated": false,
+      "description": "Auto-generated test inventory grouped by test module.",
+      "path": "reference-tests.md",
+      "sha256": "472f9d88ac90779318eb148fb11ead42c505d6d847f7aa1a52fadb3d6c144ec4"
+    }
+  ],
+  "wiki": "skydive LLM wiki"
+}
