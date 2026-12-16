@@ -16,20 +16,90 @@ from ..geometry import Picture
 
 # macOS ANSI virtual key codes (US layout) for common named keys.
 KEY_CODES = {
-    "a": 0, "s": 1, "d": 2, "f": 3, "h": 4, "g": 5, "z": 6, "x": 7, "c": 8, "v": 9,
-    "b": 11, "q": 12, "w": 13, "e": 14, "r": 15, "y": 16, "t": 17, "1": 18, "2": 19,
-    "3": 20, "4": 21, "6": 22, "5": 23, "equal": 24, "9": 25, "7": 26, "minus": 27,
-    "8": 28, "0": 29, "right_bracket": 30, "o": 31, "u": 32, "left_bracket": 33,
-    "i": 34, "p": 35, "return": 36, "enter": 36, "l": 37, "j": 38, "apostrophe": 39,
-    "k": 40, "semicolon": 41, "backslash": 42, "comma": 43, "slash": 44, "n": 45,
-    "m": 46, "period": 47, "tab": 48, "space": 49, "grave": 50, "backspace": 51,
-    "escape": 53, "delete": 117, "home": 115, "pageup": 116, "pagedown": 121,
-    "left": 123, "right": 124, "down": 125, "up": 126,
-    "command": 55, "shift": 56, "capslock": 57, "option": 58, "ctrl": 59,
-    "right_shift": 60, "right_option": 61, "right_ctrl": 62, "right_cmd": 54,
-    "right_command": 54, "control": 59,
-    "f1": 122, "f2": 120, "f3": 99, "f4": 118, "f5": 96, "f6": 97,
-    "f7": 98, "f8": 100, "f9": 101, "f10": 109, "f11": 103, "f12": 111,
+    "a": 0,
+    "s": 1,
+    "d": 2,
+    "f": 3,
+    "h": 4,
+    "g": 5,
+    "z": 6,
+    "x": 7,
+    "c": 8,
+    "v": 9,
+    "b": 11,
+    "q": 12,
+    "w": 13,
+    "e": 14,
+    "r": 15,
+    "y": 16,
+    "t": 17,
+    "1": 18,
+    "2": 19,
+    "3": 20,
+    "4": 21,
+    "6": 22,
+    "5": 23,
+    "equal": 24,
+    "9": 25,
+    "7": 26,
+    "minus": 27,
+    "8": 28,
+    "0": 29,
+    "right_bracket": 30,
+    "o": 31,
+    "u": 32,
+    "left_bracket": 33,
+    "i": 34,
+    "p": 35,
+    "return": 36,
+    "enter": 36,
+    "l": 37,
+    "j": 38,
+    "apostrophe": 39,
+    "k": 40,
+    "semicolon": 41,
+    "backslash": 42,
+    "comma": 43,
+    "slash": 44,
+    "n": 45,
+    "m": 46,
+    "period": 47,
+    "tab": 48,
+    "space": 49,
+    "grave": 50,
+    "backspace": 51,
+    "escape": 53,
+    "delete": 117,
+    "home": 115,
+    "pageup": 116,
+    "pagedown": 121,
+    "left": 123,
+    "right": 124,
+    "down": 125,
+    "up": 126,
+    "command": 55,
+    "shift": 56,
+    "capslock": 57,
+    "option": 58,
+    "ctrl": 59,
+    "right_shift": 60,
+    "right_option": 61,
+    "right_ctrl": 62,
+    "right_cmd": 54,
+    "right_command": 54,
+    "control": 59,
+    "f1": 122,
+    "f2": 120,
+    "f3": 99,
+    "f4": 118,
+    "f5": 96,
+    "f6": 97,
+    "f7": 98,
+    "f8": 100,
+    "f9": 101,
+    "f10": 109,
+    "f11": 103,
+    "f12": 111,
 }
 MODIFIER_FLAGS = {
     "shift": 1 << 17,
@@ -44,15 +114,22 @@ MODIFIER_FLAGS = {
     "right_command": 1 << 20,
 }
 SYMBOLIC_HOTKEY_CODES = {
-    "spotlight": 65, "spotlight_window": 64, "mission_control": 32,
-    "application_windows": 32, "show_desktop": 36, "space_left": 123,
-    "space_right": 124, "next_input_source": 61, "previous_input_source": 60,
+    "spotlight": 65,
+    "spotlight_window": 64,
+    "mission_control": 32,
+    "application_windows": 32,
+    "show_desktop": 36,
+    "space_left": 123,
+    "space_right": 124,
+    "next_input_source": 61,
+    "previous_input_source": 60,
 }
 
 
 def _have_quartz() -> bool:
     try:
         import Quartz  # noqa: F401
+
         return True
     except Exception:
         return False
@@ -101,7 +178,10 @@ class MacOSPlatform:
         try:
             out = subprocess.run(
                 ["system_profiler", "SPDisplaysDataType", "-json"],
-                capture_output=True, text=True, timeout=5, check=False,
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
             )
             if out.returncode == 0 and out.stdout:
                 import json
@@ -112,10 +192,22 @@ class MacOSPlatform:
                     for i, d in enumerate(gpu.get("spdisplays_ndrvs", [])):
                         res = str(d.get("_spdisplays_resolution", "1920 x 1080"))
                         try:
-                            w, h = (float(part.strip().split(" ")[0]) for part in res.split("@")[0].split("x"))
+                            w, h = (
+                                float(part.strip().split(" ")[0])
+                                for part in res.split("@")[0].split("x")
+                            )
                         except Exception:
                             w, h = 1920.0, 1080.0
-                        displays.append(DisplayInfo(id=str(i + 1), x=0.0, y=0.0, width=w, height=h, primary=i == 0))
+                        displays.append(
+                            DisplayInfo(
+                                id=str(i + 1),
+                                x=0.0,
+                                y=0.0,
+                                width=w,
+                                height=h,
+                                primary=i == 0,
+                            )
+                        )
                 if displays:
                     return displays
         except (OSError, subprocess.SubprocessError):
@@ -138,7 +230,12 @@ class MacOSPlatform:
             proc = subprocess.run(args, capture_output=True, check=False, timeout=15)
             if proc.returncode == 0:
                 png = proc.stdout
-        return Screenshot(picture=pic, png=png, display_id=display_id or "main", source="screencapture")
+        return Screenshot(
+            picture=pic,
+            png=png,
+            display_id=display_id or "main",
+            source="screencapture",
+        )
 
     # Pointer
     def pointer(self) -> PointerState:
@@ -156,10 +253,14 @@ class MacOSPlatform:
         if _have_quartz():
             import Quartz
 
-            event = Quartz.CGEventCreateMouseEvent(None, Quartz.kCGEventMouseMoved, (x, y), Quartz.kCGMouseButtonLeft)
+            event = Quartz.CGEventCreateMouseEvent(
+                None, Quartz.kCGEventMouseMoved, (x, y), Quartz.kCGMouseButtonLeft
+            )
             Quartz.CGEventPost(Quartz.kCGHIDEventTap, event)
             return
-        self._osascript(f'tell application "System Events" to set the mouse location to {{{int(x)}, {int(y)}}}')
+        self._osascript(
+            f'tell application "System Events" to set the mouse location to {{{int(x)}, {int(y)}}}'
+        )
 
     def click(self, button: str = "left", count: int = 1) -> None:
         self._events.append(("click", button, count))
@@ -174,8 +275,11 @@ class MacOSPlatform:
                 "middle": (Quartz.kCGEventOtherMouseDown, Quartz.kCGEventOtherMouseUp),
             }[button]
             loc = Quartz.CGEventGetLocation(Quartz.CGEventCreate(None))
-            btn = {"left": Quartz.kCGMouseButtonLeft, "right": Quartz.kCGMouseButtonRight,
-                   "middle": Quartz.kCGMouseButtonCenter}[button]
+            btn = {
+                "left": Quartz.kCGMouseButtonLeft,
+                "right": Quartz.kCGMouseButtonRight,
+                "middle": Quartz.kCGMouseButtonCenter,
+            }[button]
             for _ in range(count):
                 for kind in (down, up):
                     ev = Quartz.CGEventCreateMouseEvent(None, kind, loc, btn)
@@ -189,7 +293,9 @@ class MacOSPlatform:
             import Quartz
 
             ev = Quartz.CGEventCreateMouseEvent(
-                None, Quartz.kCGEventLeftMouseDown, Quartz.CGEventGetLocation(Quartz.CGEventCreate(None)),
+                None,
+                Quartz.kCGEventLeftMouseDown,
+                Quartz.CGEventGetLocation(Quartz.CGEventCreate(None)),
                 Quartz.kCGMouseButtonLeft,
             )
             Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
@@ -202,7 +308,9 @@ class MacOSPlatform:
             import Quartz
 
             ev = Quartz.CGEventCreateMouseEvent(
-                None, Quartz.kCGEventLeftMouseUp, Quartz.CGEventGetLocation(Quartz.CGEventCreate(None)),
+                None,
+                Quartz.kCGEventLeftMouseUp,
+                Quartz.CGEventGetLocation(Quartz.CGEventCreate(None)),
                 Quartz.kCGMouseButtonLeft,
             )
             Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
@@ -214,7 +322,9 @@ class MacOSPlatform:
         if _have_quartz():
             import Quartz
 
-            ev = Quartz.CGEventCreateScrollWheelEvent(None, Quartz.kCGScrollEventUnitPixel, 2, int(dy), int(dx))
+            ev = Quartz.CGEventCreateScrollWheelEvent(
+                None, Quartz.kCGScrollEventUnitPixel, 2, int(dy), int(dx)
+            )
             Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
 
     # Keyboard
@@ -225,7 +335,9 @@ class MacOSPlatform:
         if len(key) == 1:
             # Best-effort: use CGEventCreateKeyboardEvent with 0 and set unicode.
             return 0
-        raise ValueError(f"key {key!r} is unavailable in the current keyboard layout. Use text for literal text.")
+        raise ValueError(
+            f"key {key!r} is unavailable in the current keyboard layout. Use text for literal text."
+        )
 
     def key_down(self, key: str, modifiers: list[str] | None = None) -> None:
         self._events.append(("key_down", key, tuple(modifiers or [])))
@@ -273,7 +385,7 @@ class MacOSPlatform:
                 Quartz.CGEventPost(Quartz.kCGHIDEventTap, up)
             return
         self._osascript(
-            "tell application \"System Events\" to keystroke " + _applescript_quote(text)
+            'tell application "System Events" to keystroke ' + _applescript_quote(text)
         )
 
     def symbolic_hotkey(self, name: str) -> None:
@@ -309,7 +421,12 @@ class MacOSPlatform:
     @staticmethod
     def _osascript(script: str) -> None:
         try:
-            subprocess.run(["osascript", "-e", script], capture_output=True, check=False, timeout=10)
+            subprocess.run(
+                ["osascript", "-e", script],
+                capture_output=True,
+                check=False,
+                timeout=10,
+            )
         except (OSError, subprocess.SubprocessError):
             pass
 

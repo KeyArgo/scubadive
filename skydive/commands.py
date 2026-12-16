@@ -41,7 +41,17 @@ TEXT_STYLES = (
 )
 DRAWING_NAMES = ("rect", "line", "circle", "polyline", "label", "platter", "arc")
 MOUSE_BUTTONS = ("left", "right", "middle")
-INK_TOOLS = ("pen2", "pen3", "pen4", "pen5", "pen6", "pen7", "selection", "text1", "eraser")
+INK_TOOLS = (
+    "pen2",
+    "pen3",
+    "pen4",
+    "pen5",
+    "pen6",
+    "pen7",
+    "selection",
+    "text1",
+    "eraser",
+)
 
 # macOS symbolic hotkey names the app knows about (Carbon `symbolicHotKeys`).
 SYMBOLIC_HOTKEYS = (
@@ -167,7 +177,9 @@ def _parse_size_pair(text: str, what: str = "coordinates") -> tuple[float, float
         raise CommandError(f"Invalid {what} {text!r}.") from exc
 
 
-def _consume_point(tokens: list[str], i: int, what: str = "coordinates") -> tuple[tuple[float, float], int]:
+def _consume_point(
+    tokens: list[str], i: int, what: str = "coordinates"
+) -> tuple[tuple[float, float], int]:
     if i >= len(tokens):
         raise CommandError(f"Missing {what}.")
     x, y = _parse_size_pair(tokens[i], what)
@@ -182,13 +194,19 @@ def _parse_button(token: str) -> str:
 
 def _parse_duration_ms(tokens: list[str], i: int) -> tuple[float, int]:
     if i >= len(tokens):
-        raise CommandError("Duration must be a finite, non-negative number of milliseconds.")
+        raise CommandError(
+            "Duration must be a finite, non-negative number of milliseconds."
+        )
     try:
         v = parse_number(tokens[i])
     except ValueError as exc:
-        raise CommandError("Duration must be a finite, non-negative number of milliseconds.") from exc
+        raise CommandError(
+            "Duration must be a finite, non-negative number of milliseconds."
+        ) from exc
     if v < 0 or v != v:
-        raise CommandError("Duration must be a finite, non-negative number of milliseconds.")
+        raise CommandError(
+            "Duration must be a finite, non-negative number of milliseconds."
+        )
     return v, i + 1
 
 
@@ -201,13 +219,17 @@ def _parse_move(toks: list[str], raw: str) -> Command:
     try:
         mode, x, y = parse_coord_pair(toks[1])
     except ValueError as exc:
-        raise CommandError("Use move X,Y with two finite coordinates. Absolute coordinates must be within the picture.") from exc
+        raise CommandError(
+            "Use move X,Y with two finite coordinates. Absolute coordinates must be within the picture."
+        ) from exc
     cmd = Command("move", raw=raw, x=x, y=y, relative=(mode == "rel"))
     if len(toks) >= 3:
         try:
             cmd.speed = parse_speed(toks[2])
         except ValueError as exc:
-            raise CommandError("Move speed must be finite and at least 1 desktop point per second.") from exc
+            raise CommandError(
+                "Move speed must be finite and at least 1 desktop point per second."
+            ) from exc
     return cmd
 
 
@@ -249,7 +271,9 @@ def _parse_drag(toks: list[str], raw: str) -> Command:
             try:
                 cmd.speed = parse_speed(t)
             except ValueError as exc:
-                raise CommandError(f"For remote drags, hold the mouse button, move through intermediate waypoints, then release.") from exc
+                raise CommandError(
+                    f"For remote drags, hold the mouse button, move through intermediate waypoints, then release."
+                ) from exc
         i += 1
     if len(cmd.points) < 2:
         raise CommandError("Use drag X1,Y1 X2,Y2 [left|right|middle].")
@@ -265,14 +289,18 @@ def _parse_scroll(toks: list[str], raw: str) -> Command:
         try:
             dy = parse_int(parts[0], "scrollDY")
         except ValueError as exc:
-            raise CommandError("Use scrollDY or scrollDY,DX with integer pixels.") from exc
+            raise CommandError(
+                "Use scrollDY or scrollDY,DX with integer pixels."
+            ) from exc
         return Command("scroll", raw=raw, scroll_dy=dy, scroll_dx=0)
     if len(parts) == 2:
         try:
             dy = parse_int(parts[0], "scrollDY")
             dx = parse_int(parts[1], "scrollDX")
         except ValueError as exc:
-            raise CommandError("Use scrollDY or scrollDY,DX with integer pixels.") from exc
+            raise CommandError(
+                "Use scrollDY or scrollDY,DX with integer pixels."
+            ) from exc
         return Command("scroll", raw=raw, scroll_dy=dy, scroll_dx=dx)
     raise CommandError("Use scrollDY or scrollDY,DX with integer pixels.")
 
@@ -347,7 +375,7 @@ def _parse_up(toks: list[str], raw: str) -> Command:
 def _parse_text(toks: list[str], raw: str, name: str = "text") -> Command:
     # text is the raw remainder after the command word (quotes are stripped if
     # the whole argument is quoted).
-    rest = raw[len(toks[0]):].lstrip()
+    rest = raw[len(toks[0]) :].lstrip()
     if len(rest) >= 2 and rest[0] == rest[-1] and rest[0] in "\"'":
         rest = rest[1:-1]
     if not rest:
@@ -366,24 +394,34 @@ def _parse_sleep(toks: list[str], raw: str) -> Command:
         if m:
             v = parse_number(m.group(1))
             if v < 0:
-                raise CommandError("Duration must be a finite, non-negative number of milliseconds.")
+                raise CommandError(
+                    "Duration must be a finite, non-negative number of milliseconds."
+                )
             return Command("sleep", raw=raw, duration_ms=v)
         return Command("sleep", raw=raw, duration_ms=0.0)
     if len(toks) == 2:
         try:
             v = parse_number(toks[1])
         except ValueError as exc:
-            raise CommandError("Duration must be a finite, non-negative number of milliseconds.") from exc
+            raise CommandError(
+                "Duration must be a finite, non-negative number of milliseconds."
+            ) from exc
         if v < 0 or v != v:
-            raise CommandError("Duration must be a finite, non-negative number of milliseconds.")
+            raise CommandError(
+                "Duration must be a finite, non-negative number of milliseconds."
+            )
         return Command("sleep", raw=raw, duration_ms=v)
     raise CommandError("Use sleep or sleepMILLISECONDS.")
     try:
         v = parse_number(toks[1])
     except ValueError as exc:
-        raise CommandError("Duration must be a finite, non-negative number of milliseconds.") from exc
+        raise CommandError(
+            "Duration must be a finite, non-negative number of milliseconds."
+        ) from exc
     if v < 0 or v != v:
-        raise CommandError("Duration must be a finite, non-negative number of milliseconds.")
+        raise CommandError(
+            "Duration must be a finite, non-negative number of milliseconds."
+        )
     return Command("sleep", raw=raw, duration_ms=v)
 
 
@@ -396,13 +434,19 @@ def _parse_sleep_ms(toks: list[str], raw: str) -> Command:
 
 def _parse_wait(toks: list[str], raw: str) -> Command:
     if len(toks) != 2:
-        raise CommandError("Use wait TIMESTAMP with one finite, nonnegative monotonic reference timestamp in seconds.")
+        raise CommandError(
+            "Use wait TIMESTAMP with one finite, nonnegative monotonic reference timestamp in seconds."
+        )
     try:
         v = parse_number(toks[1])
     except ValueError as exc:
-        raise CommandError("Use wait TIMESTAMP with one finite, nonnegative monotonic reference timestamp in seconds.") from exc
+        raise CommandError(
+            "Use wait TIMESTAMP with one finite, nonnegative monotonic reference timestamp in seconds."
+        ) from exc
     if v < 0:
-        raise CommandError("Use wait TIMESTAMP with one finite, nonnegative monotonic reference timestamp in seconds.")
+        raise CommandError(
+            "Use wait TIMESTAMP with one finite, nonnegative monotonic reference timestamp in seconds."
+        )
     if v > MAX_WAIT_SECONDS:
         raise CommandError("The wait timestamp is too large.")
     return Command("wait", raw=raw, timestamp=v)
@@ -416,13 +460,17 @@ def _parse_confirm(toks: list[str], raw: str) -> Command:
     try:
         ms = parse_number(toks[1])
     except ValueError as exc:
-        raise CommandError("Use confirm MILLISECONDS X,Y with a positive duration.") from exc
+        raise CommandError(
+            "Use confirm MILLISECONDS X,Y with a positive duration."
+        ) from exc
     if not (ms > 0):
         raise CommandError("Use confirm MILLISECONDS X,Y with a positive duration.")
     try:
         x, y = _parse_size_pair(toks[2], "absolute picture coordinates")
     except CommandError as exc:
-        raise CommandError("Use confirm MILLISECONDS X,Y with absolute picture coordinates.") from exc
+        raise CommandError(
+            "Use confirm MILLISECONDS X,Y with absolute picture coordinates."
+        ) from exc
     return Command("confirm", raw=raw, duration_ms=ms, x=x, y=y)
 
 
@@ -496,7 +544,9 @@ def _drawing_common(cmd: Command, tail: list[str], i: int) -> int:
             try:
                 w = parse_number(tail[i + 1])
             except ValueError as exc:
-                raise CommandError("Width and size must be positive finite numbers.") from exc
+                raise CommandError(
+                    "Width and size must be positive finite numbers."
+                ) from exc
             if not (w > 0):
                 raise CommandError("Width and size must be positive finite numbers.")
             cmd.width = w
@@ -506,9 +556,7 @@ def _drawing_common(cmd: Command, tail: list[str], i: int) -> int:
                 raise CommandError("Missing text style.")
             style = tail[i + 1].lower()
             if style not in TEXT_STYLES:
-                raise CommandError(
-                    "STYLE is " + ", ".join(TEXT_STYLES) + "."
-                )
+                raise CommandError("STYLE is " + ", ".join(TEXT_STYLES) + ".")
             cmd.style = style
             i += 2
         elif t == "size":
@@ -517,7 +565,9 @@ def _drawing_common(cmd: Command, tail: list[str], i: int) -> int:
             try:
                 s = parse_number(tail[i + 1])
             except ValueError as exc:
-                raise CommandError("Width and size must be positive finite numbers.") from exc
+                raise CommandError(
+                    "Width and size must be positive finite numbers."
+                ) from exc
             if not (s > 0):
                 raise CommandError("Width and size must be positive finite numbers.")
             cmd.width = s
@@ -540,16 +590,24 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
     cmd = Command(name, raw=raw)
     if name == "platter":
         if len(toks) < 2:
-            raise CommandError("platter X1,Y1,X2,Y2 [tint COLOR] [radius N] [id NAME]; nonempty corners, radius is nonnegative.")
+            raise CommandError(
+                "platter X1,Y1,X2,Y2 [tint COLOR] [radius N] [id NAME]; nonempty corners, radius is nonnegative."
+            )
         coords = toks[1].split(",")
         if len(coords) != 4:
-            raise CommandError("platter X1,Y1,X2,Y2 [tint COLOR] [radius N] [id NAME]; nonempty corners, radius is nonnegative.")
+            raise CommandError(
+                "platter X1,Y1,X2,Y2 [tint COLOR] [radius N] [id NAME]; nonempty corners, radius is nonnegative."
+            )
         try:
             x1, y1, x2, y2 = (parse_number(c) for c in coords)
         except ValueError as exc:
-            raise CommandError("platter X1,Y1,X2,Y2 [tint COLOR] [radius N] [id NAME]; nonempty corners, radius is nonnegative.") from exc
+            raise CommandError(
+                "platter X1,Y1,X2,Y2 [tint COLOR] [radius N] [id NAME]; nonempty corners, radius is nonnegative."
+            ) from exc
         if x2 <= x1 or y2 <= y1:
-            raise CommandError("platter X1,Y1,X2,Y2 [tint COLOR] [radius N] [id NAME]; nonempty corners, radius is nonnegative.")
+            raise CommandError(
+                "platter X1,Y1,X2,Y2 [tint COLOR] [radius N] [id NAME]; nonempty corners, radius is nonnegative."
+            )
         cmd.points = [(x1, y1), (x2, y2)]
         _drawing_common(cmd, toks[1:], 1)
         return cmd
@@ -559,7 +617,8 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
         if ":" not in raw:
             raise CommandError(
                 'label X,Y [COLOR] [style STYLE | size N] [font "NAME"] [emphasized] [id NAME] : TEXT. STYLE is '
-                + ", ".join(TEXT_STYLES) + "."
+                + ", ".join(TEXT_STYLES)
+                + "."
             )
         head, _, text = raw.partition(":")
         # The first colon separates the label head from its text.
@@ -569,12 +628,15 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
         if len(head_toks) < 2 or head_toks[0].lower() != "label":
             raise CommandError(
                 'label X,Y [COLOR] [style STYLE | size N] [font "NAME"] [emphasized] [id NAME] : TEXT. STYLE is '
-                + ", ".join(TEXT_STYLES) + "."
+                + ", ".join(TEXT_STYLES)
+                + "."
             )
         try:
             x, y = _parse_size_pair(head_toks[1], "label coordinates")
         except CommandError as exc:
-            raise CommandError("label X,Y ... : TEXT requires a coordinate pair.") from exc
+            raise CommandError(
+                "label X,Y ... : TEXT requires a coordinate pair."
+            ) from exc
         cmd.x, cmd.y = x, y
         tail = head_toks[2:]
         i = 0
@@ -594,13 +656,17 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
         return cmd
     if name == "polyline":
         if len(toks) < 3:
-            raise CommandError("polyline X1,Y1 X2,Y2 ... [COLOR] [stroke COLOR] [width N] [id NAME]; at least two different points.")
+            raise CommandError(
+                "polyline X1,Y1 X2,Y2 ... [COLOR] [stroke COLOR] [width N] [id NAME]; at least two different points."
+            )
         i = 1
         while i < len(toks) and "," in toks[i]:
             cmd.points.append(_parse_size_pair(toks[i], "polyline points"))
             i += 1
         if len(set(cmd.points)) < 2:
-            raise CommandError("polyline X1,Y1 X2,Y2 ... [COLOR] [stroke COLOR] [width N] [id NAME]; at least two different points.")
+            raise CommandError(
+                "polyline X1,Y1 X2,Y2 ... [COLOR] [stroke COLOR] [width N] [id NAME]; at least two different points."
+            )
         tail = toks[i:]
         if tail and tail[0] not in ("color", "stroke", "width", "id"):
             try:
@@ -614,16 +680,24 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
         return cmd
     if name == "arc":
         if len(toks) < 2:
-            raise CommandError("arc CX,CY,R,START,END [COLOR] [stroke COLOR] [width N] [id NAME].")
+            raise CommandError(
+                "arc CX,CY,R,START,END [COLOR] [stroke COLOR] [width N] [id NAME]."
+            )
         parts = toks[1].split(",")
         if len(parts) != 5:
-            raise CommandError("arc CX,CY,R,START,END [COLOR] [stroke COLOR] [width N] [id NAME].")
+            raise CommandError(
+                "arc CX,CY,R,START,END [COLOR] [stroke COLOR] [width N] [id NAME]."
+            )
         try:
             cx, cy, r, a0, a1 = (parse_number(p) for p in parts)
         except ValueError as exc:
-            raise CommandError("arc CX,CY,R,START,END [COLOR] [stroke COLOR] [width N] [id NAME].") from exc
+            raise CommandError(
+                "arc CX,CY,R,START,END [COLOR] [stroke COLOR] [width N] [id NAME]."
+            ) from exc
         if r <= 0:
-            raise CommandError("Coordinates and circle radius must be inside the picture.")
+            raise CommandError(
+                "Coordinates and circle radius must be inside the picture."
+            )
         cmd.cx, cmd.cy, cmd.radius = cx, cy, r
         cmd.start_angle, cmd.end_angle = a0, a1
         tail = toks[2:]
@@ -637,16 +711,24 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
         return cmd
     if name == "circle":
         if len(toks) < 2:
-            raise CommandError("circle CX,CY,R [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME].")
+            raise CommandError(
+                "circle CX,CY,R [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME]."
+            )
         parts = toks[1].split(",")
         if len(parts) != 3:
-            raise CommandError("circle CX,CY,R [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME].")
+            raise CommandError(
+                "circle CX,CY,R [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME]."
+            )
         try:
             cx, cy, r = (parse_number(p) for p in parts)
         except ValueError as exc:
-            raise CommandError("circle CX,CY,R [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME].") from exc
+            raise CommandError(
+                "circle CX,CY,R [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME]."
+            ) from exc
         if r <= 0:
-            raise CommandError("Coordinates and circle radius must be inside the picture.")
+            raise CommandError(
+                "Coordinates and circle radius must be inside the picture."
+            )
         cmd.cx, cmd.cy, cmd.radius = cx, cy, r
         tail = toks[2:]
         if tail and tail[0] not in ("color", "fill", "stroke", "width", "id"):
@@ -661,22 +743,34 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
         if len(toks) < 2:
             raise CommandError(
                 f"{name} X1,Y1,X2,Y2 [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME]; "
-                + ("different endpoints inside the picture." if name == "line" else "nonempty top-left to bottom-right inside the picture.")
+                + (
+                    "different endpoints inside the picture."
+                    if name == "line"
+                    else "nonempty top-left to bottom-right inside the picture."
+                )
             )
         parts = toks[1].split(",")
         if len(parts) != 4:
             raise CommandError(
                 f"{name} X1,Y1,X2,Y2 [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME]; "
-                + ("different endpoints inside the picture." if name == "line" else "nonempty top-left to bottom-right inside the picture.")
+                + (
+                    "different endpoints inside the picture."
+                    if name == "line"
+                    else "nonempty top-left to bottom-right inside the picture."
+                )
             )
         try:
             x1, y1, x2, y2 = (parse_number(p) for p in parts)
         except ValueError as exc:
             raise CommandError(f"Invalid {name} coordinates.") from exc
         if name == "line" and (x1 == x2 and y1 == y2):
-            raise CommandError("line X1,Y1,X2,Y2 [COLOR] [stroke COLOR] [width N] [id NAME]; different endpoints inside the picture.")
+            raise CommandError(
+                "line X1,Y1,X2,Y2 [COLOR] [stroke COLOR] [width N] [id NAME]; different endpoints inside the picture."
+            )
         if name == "rect" and (x2 <= x1 or y2 <= y1):
-            raise CommandError("rect X1,Y1,X2,Y2 [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME]; nonempty top-left to bottom-right inside the picture.")
+            raise CommandError(
+                "rect X1,Y1,X2,Y2 [COLOR] [fill COLOR] [stroke COLOR] [width N] [id NAME]; nonempty top-left to bottom-right inside the picture."
+            )
         cmd.points = [(x1, y1), (x2, y2)]
         tail = toks[2:]
         if tail and tail[0] not in ("color", "fill", "stroke", "width", "id"):
@@ -706,7 +800,9 @@ def _parse_ink(toks: list[str], raw: str) -> Command:
     if tool == "text1":
         # text1 [COLOR] [SIZE] X,Y:TEXT
         if len(rest) < 1:
-            raise CommandError("Use text1 [COLOR] [SIZE] X,Y:TEXT. Only text1 accepts text.")
+            raise CommandError(
+                "Use text1 [COLOR] [SIZE] X,Y:TEXT. Only text1 accepts text."
+            )
         text_tok = " ".join(rest)
         if ":" not in text_tok:
             raise CommandError("Start a label with X,Y:TEXT.")
@@ -771,13 +867,19 @@ def _parse_ink(toks: list[str], raw: str) -> Command:
         raise CommandError(f"Unknown ink command {t!r}.")
     if tool == "bg":
         if cmd.action not in ("on", "off", "move", "down", "up"):
-            raise CommandError("Use bg on [COLOR] or bg off for text backgrounds. Marker actions are move, down and up.")
+            raise CommandError(
+                "Use bg on [COLOR] or bg off for text backgrounds. Marker actions are move, down and up."
+            )
         if cmd.action == "move" and not cmd.ink_points:
-            raise CommandError("Use bg move [@SPEED] X,Y. Set color and width with bg down.")
+            raise CommandError(
+                "Use bg move [@SPEED] X,Y. Set color and width with bg down."
+            )
         return cmd
     if tool == "selection":
         if cmd.action not in ("copy", "cut", "paste", "", "down", "up", "move"):
-            raise CommandError("Use selection copy, selection cut or selection paste [X,Y].")
+            raise CommandError(
+                "Use selection copy, selection cut or selection paste [X,Y]."
+            )
         if not cmd.action and not cmd.ink_points:
             raise CommandError("Unknown ink tool.")
         return cmd
@@ -894,33 +996,49 @@ def validate_command(cmd: Command, picture: Optional[Picture]) -> None:
             # the target is only known at execution time
             pass
         elif not inside(cmd.x or 0.0, cmd.y or 0.0):
-            raise CommandError("Absolute mouse coordinates must be within the picture. Use + or - in move for relative offsets.")
+            raise CommandError(
+                "Absolute mouse coordinates must be within the picture. Use + or - in move for relative offsets."
+            )
     elif cmd.name == "drag":
-        for (x, y) in cmd.points:
+        for x, y in cmd.points:
             if not inside(x, y):
-                raise CommandError("Absolute mouse coordinates must be within the picture. Use + or - in move for relative offsets.")
+                raise CommandError(
+                    "Absolute mouse coordinates must be within the picture. Use + or - in move for relative offsets."
+                )
     elif cmd.name == "confirm":
         if not inside(cmd.x or 0.0, cmd.y or 0.0):
-            raise CommandError("Use confirm MILLISECONDS X,Y with absolute picture coordinates.")
+            raise CommandError(
+                "Use confirm MILLISECONDS X,Y with absolute picture coordinates."
+            )
     elif cmd.name in ("platter", "rect", "line"):
-        for (x, y) in cmd.points:
+        for x, y in cmd.points:
             if not inside(x, y):
-                raise CommandError("Coordinates and circle radius must be inside the picture. Width and size must be positive finite numbers. COLOR is a color name, #RRGGBB, or #RRGGBBAA.")
+                raise CommandError(
+                    "Coordinates and circle radius must be inside the picture. Width and size must be positive finite numbers. COLOR is a color name, #RRGGBB, or #RRGGBBAA."
+                )
     elif cmd.name == "polyline":
-        for (x, y) in cmd.points:
+        for x, y in cmd.points:
             if not inside(x, y):
-                raise CommandError("Coordinates and circle radius must be inside the picture. Width and size must be positive finite numbers. COLOR is a color name, #RRGGBB, or #RRGGBBAA.")
+                raise CommandError(
+                    "Coordinates and circle radius must be inside the picture. Width and size must be positive finite numbers. COLOR is a color name, #RRGGBB, or #RRGGBBAA."
+                )
     elif cmd.name in ("circle", "arc"):
         cx, cy, r = cmd.cx or 0.0, cmd.cy or 0.0, cmd.radius or 0.0
         if cx - r < 0 or cy - r < 0 or cx + r > w or cy + r > h:
-            raise CommandError("Coordinates and circle radius must be inside the picture. Width and size must be positive finite numbers. COLOR is a color name, #RRGGBB, or #RRGGBBAA.")
+            raise CommandError(
+                "Coordinates and circle radius must be inside the picture. Width and size must be positive finite numbers. COLOR is a color name, #RRGGBB, or #RRGGBBAA."
+            )
     elif cmd.name == "label":
         if not inside(cmd.x or 0.0, cmd.y or 0.0):
-            raise CommandError("Coordinates and circle radius must be inside the picture. Width and size must be positive finite numbers. COLOR is a color name, #RRGGBB, or #RRGGBBAA.")
+            raise CommandError(
+                "Coordinates and circle radius must be inside the picture. Width and size must be positive finite numbers. COLOR is a color name, #RRGGBB, or #RRGGBBAA."
+            )
     elif cmd.name == "ink":
-        for (x, y) in cmd.ink_points:
+        for x, y in cmd.ink_points:
             if not inside(x, y):
-                raise CommandError(f"Coordinates and circle radius must be inside the picture.")
+                raise CommandError(
+                    f"Coordinates and circle radius must be inside the picture."
+                )
 
 
 def parse_commands(

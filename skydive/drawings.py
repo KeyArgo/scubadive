@@ -62,8 +62,13 @@ class DrawingNode:
         return x0 <= x <= x1 and y0 <= y <= y1
 
     def to_dict(self) -> dict[str, Any]:
-        d: dict[str, Any] = {"kind": self.kind, "id": self.id, "canvas_id": self.canvas_id,
-                             "points": self.points, "picture_size": self.picture_size}
+        d: dict[str, Any] = {
+            "kind": self.kind,
+            "id": self.id,
+            "canvas_id": self.canvas_id,
+            "points": self.points,
+            "picture_size": self.picture_size,
+        }
         if self.color:
             d["color"] = self.color
         if self.fill:
@@ -193,7 +198,9 @@ class DrawingStore:
             if not any(n.id == candidate for n in self.nodes):
                 return candidate
 
-    def apply_command(self, cmd: Command, canvas_id: str = "desktop") -> Optional[DrawingNode]:
+    def apply_command(
+        self, cmd: Command, canvas_id: str = "desktop"
+    ) -> Optional[DrawingNode]:
         """Apply one drawing command and return the created/updated node."""
         if canvas_id not in self.ink:
             raise DrawingError(f"Unknown canvas {canvas_id!r}.")
@@ -213,7 +220,7 @@ class DrawingStore:
             if existing:
                 if any(n.canvas_id != canvas_id for n in existing):
                     raise DrawingError(
-                        f'{cmd.id} exists on both the desktop and a canvas. Use unique drawing IDs.'
+                        f"{cmd.id} exists on both the desktop and a canvas. Use unique drawing IDs."
                     )
                 self.nodes.remove(existing[0])
         node = DrawingNode(
@@ -257,7 +264,9 @@ class DrawingStore:
             if canvas_id in self.ink:
                 self.ink[canvas_id].reset()
 
-    def dismiss_at(self, x: float, y: float, canvas_id: str = "desktop") -> list[DrawingNode]:
+    def dismiss_at(
+        self, x: float, y: float, canvas_id: str = "desktop"
+    ) -> list[DrawingNode]:
         """A plain left click dismisses the annotation under the point."""
         hit = [n for n in self.nodes if n.canvas_id == canvas_id and n.contains(x, y)]
         for n in hit:
@@ -279,8 +288,12 @@ class DrawingStore:
             state.size = cmd.ink_size
         if tool == "text1":
             stroke = InkStroke(
-                tool="text1", points=points, color=state.color, size=state.size,
-                text=cmd.ink_text, canvas_id=canvas_id,
+                tool="text1",
+                points=points,
+                color=state.color,
+                size=state.size,
+                text=cmd.ink_text,
+                canvas_id=canvas_id,
             )
             state.strokes.append(stroke)
             state.active_tool = "text1"
@@ -295,9 +308,18 @@ class DrawingStore:
                 state.bg_color = cmd.ink_color or state.color
                 state.bg_size = cmd.ink_size or state.size
                 if state.bg_color is None:
-                    raise DrawingError("Use bg on [COLOR] or bg off for text backgrounds. Marker actions are move, down and up.")
+                    raise DrawingError(
+                        "Use bg on [COLOR] or bg off for text backgrounds. Marker actions are move, down and up."
+                    )
                 state.tool_down = True
-                state.current = InkStroke("bg", points, state.bg_color, state.bg_size, background=True, canvas_id=canvas_id)
+                state.current = InkStroke(
+                    "bg",
+                    points,
+                    state.bg_color,
+                    state.bg_size,
+                    background=True,
+                    canvas_id=canvas_id,
+                )
             elif action == "up":
                 if state.current is not None:
                     state.current.points.extend(points)
@@ -306,7 +328,9 @@ class DrawingStore:
                 state.tool_down = False
             elif action == "move":
                 if not points:
-                    raise DrawingError("Use bg move [@SPEED] X,Y. Set color and width with bg down.")
+                    raise DrawingError(
+                        "Use bg move [@SPEED] X,Y. Set color and width with bg down."
+                    )
                 if state.tool_down and state.current is not None:
                     state.current.points.extend(points)
             return state
@@ -325,7 +349,9 @@ class DrawingStore:
                 state.selection.clear()
             elif action == "paste":
                 if not state.clipboard:
-                    raise DrawingError("Copy or cut ink on this display before pasting.")
+                    raise DrawingError(
+                        "Copy or cut ink on this display before pasting."
+                    )
                 for s in state.clipboard:
                     self.strokes_append(state, s, points)
             elif action in ("", "down", "up", "move"):
@@ -351,22 +377,33 @@ class DrawingStore:
         # pen2..pen7
 
         if action in ("move", "down", "up", "", None):
-            if action == "down" or (action in ("", None) and points and not state.tool_down):
+            if action == "down" or (
+                action in ("", None) and points and not state.tool_down
+            ):
                 if state.current is not None:
-                    raise DrawingError("Finish the current stroke before starting another.")
+                    raise DrawingError(
+                        "Finish the current stroke before starting another."
+                    )
                 state.active_tool = tool
                 state.color = cmd.ink_color or state.color
                 state.size = cmd.ink_size or state.size
                 if not points:
                     raise DrawingError("Start with an absolute point.")
-                state.current = InkStroke(tool, list(points), state.color, state.size, canvas_id=canvas_id)
+                state.current = InkStroke(
+                    tool, list(points), state.color, state.size, canvas_id=canvas_id
+                )
                 state.tool_down = True
             elif action == "move":
                 if state.current is None:
                     if not points:
                         raise DrawingError("Start with an absolute point.")
-                    state.current = InkStroke(tool, list(points), cmd.ink_color or state.color,
-                                              cmd.ink_size or state.size, canvas_id=canvas_id)
+                    state.current = InkStroke(
+                        tool,
+                        list(points),
+                        cmd.ink_color or state.color,
+                        cmd.ink_size or state.size,
+                        canvas_id=canvas_id,
+                    )
                     state.tool_down = True
                 else:
                     state.current.points.extend(points)
@@ -380,8 +417,10 @@ class DrawingStore:
         raise DrawingError(f"Unknown ink command {action!r}.")
 
     @staticmethod
-    def strokes_append(state: InkState, stroke: InkStroke, offset: list[tuple[float, float]]) -> None:
-        dx, dy = (offset[0] if offset else (0.0, 0.0))
+    def strokes_append(
+        state: InkState, stroke: InkStroke, offset: list[tuple[float, float]]
+    ) -> None:
+        dx, dy = offset[0] if offset else (0.0, 0.0)
         moved = InkStroke(
             tool=stroke.tool,
             points=[(x + dx, y + dy) for x, y in stroke.points],
@@ -394,13 +433,19 @@ class DrawingStore:
         state.strokes.append(moved)
 
     @staticmethod
-    def _near(stroke: InkStroke, point: tuple[float, float], radius: float = 8.0) -> bool:
+    def _near(
+        stroke: InkStroke, point: tuple[float, float], radius: float = 8.0
+    ) -> bool:
         px, py = point
-        return any(abs(x - px) <= radius and abs(y - py) <= radius for x, y in stroke.points)
+        return any(
+            abs(x - px) <= radius and abs(y - py) <= radius for x, y in stroke.points
+        )
 
     def ink_stats(self) -> dict[str, Any]:
         return {
-            "canvases": {cid: {"strokes": len(s.strokes), "tool": s.active_tool}
-                         for cid, s in self.ink.items()},
+            "canvases": {
+                cid: {"strokes": len(s.strokes), "tool": s.active_tool}
+                for cid, s in self.ink.items()
+            },
             "node_count": len(self.nodes),
         }

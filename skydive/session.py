@@ -56,7 +56,9 @@ class Session:
         system_prompt_extra: str = "",
     ):
         self.config = config or Config.default()
-        self.platform = platform or get_platform(platform_name or self.config.platform or detect_platform())
+        self.platform = platform or get_platform(
+            platform_name or self.config.platform or detect_platform()
+        )
         self.drawings = DrawingStore(platform_picture(self.platform))
         self.executor = executor or DesktopExecutor(self.platform, self.drawings)
         self.store = store or TaskStore(":memory:")
@@ -67,7 +69,9 @@ class Session:
         self.stopped = False
         self.system_prompt_extra = system_prompt_extra
 
-        if isinstance(model, ChatModel) or (model is not None and hasattr(model, "complete")):
+        if isinstance(model, ChatModel) or (
+            model is not None and hasattr(model, "complete")
+        ):
             self.model = model
         else:
             if registry is None:
@@ -127,7 +131,9 @@ class Session:
         return msgs
 
     # Main loop
-    def send(self, text: str, image: Optional[str] = None, *, max_steps: int = 1) -> list[CommandResult]:
+    def send(
+        self, text: str, image: Optional[str] = None, *, max_steps: int = 1
+    ) -> list[CommandResult]:
         """Submit user text, get a model reply, execute it, return results.
 
         With max_steps > 1 the loop continues while replies contain commands and
@@ -146,7 +152,10 @@ class Session:
                 break
             self.turn_index += 1
             self.history.append(ChatMessage(role="assistant", content=reply))
-            self.store.append_history("assistant_text", {"text": reply, "reasoning": self._spec_of_model().reasoning})
+            self.store.append_history(
+                "assistant_text",
+                {"text": reply, "reasoning": self._spec_of_model().reasoning},
+            )
 
             pic = self.picture()
             commands, parse_error = parse_reply(
@@ -158,7 +167,9 @@ class Session:
                 self._emit("command.error", message=parse_error)
             if commands:
                 self._emit("computer.commands", commands=[c.raw for c in commands])
-                results = self.executor.execute_reply(commands, pic if pic.width > 0 else None)
+                results = self.executor.execute_reply(
+                    commands, pic if pic.width > 0 else None
+                )
                 all_results.extend(results)
                 for result in results:
                     self._emit("computer.command.results", result=result.to_wire())
@@ -183,7 +194,9 @@ class Session:
 
     def _ask_model(self) -> Optional[str]:
         messages = self._messages_for_model()
-        self._emit("model.request", model=self._spec_of_model().id, messages=len(messages))
+        self._emit(
+            "model.request", model=self._spec_of_model().id, messages=len(messages)
+        )
         try:
             reply = self.model.complete(messages)
         except ModelError as exc:
@@ -200,11 +213,18 @@ class Session:
                 lines.append(f"{r.command.raw or r.command.name} -> error: {r.error}")
             else:
                 lines.append(f"{r.command.raw or r.command.name} -> ok")
-        self.store.append_history("command_result", {"results": [r.to_wire() for r in results], "feedback": "\n".join(lines)})
+        self.store.append_history(
+            "command_result",
+            {"results": [r.to_wire() for r in results], "feedback": "\n".join(lines)},
+        )
 
     def _spec_of_model(self) -> ModelSpec:
         spec = getattr(self.model, "spec", None)
-        return spec if isinstance(spec, ModelSpec) else ModelSpec(id="custom", provider="custom")
+        return (
+            spec
+            if isinstance(spec, ModelSpec)
+            else ModelSpec(id="custom", provider="custom")
+        )
 
     # Tasks
 

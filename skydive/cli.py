@@ -47,7 +47,9 @@ def cmd_models(args: argparse.Namespace) -> int:
     reg = ModelRegistry(cfg.models)
     for spec in reg.specs():
         marker = "*" if spec.id == cfg.default_model else " "
-        print(f"{marker} {spec.id:16} provider={spec.provider:20} model={spec.model or '-'} url={spec.base_url or '-'}")
+        print(
+            f"{marker} {spec.id:16} provider={spec.provider:20} model={spec.model or '-'} url={spec.base_url or '-'}"
+        )
     return 0
 
 
@@ -93,7 +95,9 @@ def cmd_exec(args: argparse.Namespace) -> int:
     results = ex.execute_reply(cmds, pic)
     for r in results:
         status = "ok" if r.ok else "error"
-        print(f"{status}\t{r.command.raw or r.command.name}\t{r.error or json.dumps(r.detail, default=str)}")
+        print(
+            f"{status}\t{r.command.raw or r.command.name}\t{r.error or json.dumps(r.detail, default=str)}"
+        )
     if err:
         print(f"parse error: {err}", file=sys.stderr)
     return 0 if all(r.ok for r in results) and not err else 1
@@ -112,7 +116,10 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     def on_event(ev) -> None:
         if args.verbose:
-            print(f"[{ev.type}] {json.dumps(ev.payload, default=str)[:300]}", file=sys.stderr)
+            print(
+                f"[{ev.type}] {json.dumps(ev.payload, default=str)[:300]}",
+                file=sys.stderr,
+            )
         events_printed["n"] += 1
 
     session = Session(
@@ -130,9 +137,16 @@ def cmd_run(args: argparse.Namespace) -> int:
             print(f"error: {exc}", file=sys.stderr)
             return 1
         for r in results:
-            print(("ok    " if r.ok else "error ") + (r.command.raw or r.command.name) + (("  " + r.error) if r.error else ""))
+            print(
+                ("ok    " if r.ok else "error ")
+                + (r.command.raw or r.command.name)
+                + (("  " + r.error) if r.error else "")
+            )
         return 0
-    print(f"Skydive ({name}, model={model_id}). Type a request, or :quit to exit.", file=sys.stderr)
+    print(
+        f"Skydive ({name}, model={model_id}). Type a request, or :quit to exit.",
+        file=sys.stderr,
+    )
     for line in sys.stdin:
         line = line.strip()
         if not line:
@@ -145,7 +159,11 @@ def cmd_run(args: argparse.Namespace) -> int:
             print(f"model error: {exc}", file=sys.stderr)
             continue
         for r in results:
-            print(("ok    " if r.ok else "error ") + (r.command.raw or r.command.name) + (("  " + r.error) if r.error else ""))
+            print(
+                ("ok    " if r.ok else "error ")
+                + (r.command.raw or r.command.name)
+                + (("  " + r.error) if r.error else "")
+            )
         if session.stopped:
             break
     return 0
@@ -165,11 +183,19 @@ def cmd_serve(args: argparse.Namespace) -> int:
     from .server import serve
 
     cfg = _default_config(args.config)
-    return serve(cfg, host=args.host or cfg.host, port=args.port or cfg.port, platform_name=args.platform)
+    return serve(
+        cfg,
+        host=args.host or cfg.host,
+        port=args.port or cfg.port,
+        platform_name=args.platform,
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="skydive", description="Clean-room Skydive: computer-use agent with user-supplied models")
+    p = argparse.ArgumentParser(
+        prog="skydive",
+        description="Clean-room Skydive: computer-use agent with user-supplied models",
+    )
     p.add_argument("--config", help="config file (JSON or TOML)")
     sub = p.add_subparsers(dest="command")
 

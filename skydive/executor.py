@@ -80,10 +80,14 @@ class DesktopExecutor:
         if local_mac is None:
             local_mac = bool(caps.local_mac) if caps is not None else True
         if symbolic_hotkeys_enabled is None:
-            symbolic_hotkeys_enabled = bool(caps.symbolic_hotkeys) if caps is not None else True
+            symbolic_hotkeys_enabled = (
+                bool(caps.symbolic_hotkeys) if caps is not None else True
+            )
         self.local_mac = local_mac
         self.symbolic_hotkeys_enabled = symbolic_hotkeys_enabled
-        self.cursor_speed = cursor_speed if cursor_speed in SPEED_PRESETS else "balanced"
+        self.cursor_speed = (
+            cursor_speed if cursor_speed in SPEED_PRESETS else "balanced"
+        )
         self.held_keys: list[str] = []
         self.held_modifiers: list[str] = []
         self.held_buttons: list[str] = []
@@ -150,7 +154,9 @@ class DesktopExecutor:
             raise ExecutorError(str(exc)) from exc
         return CommandResult(command=cmd, ok=True, detail=detail)
 
-    def execute_reply(self, commands: list[Command], picture: Optional[Picture] = None) -> list[CommandResult]:
+    def execute_reply(
+        self, commands: list[Command], picture: Optional[Picture] = None
+    ) -> list[CommandResult]:
         """Execute a reply's commands in order.
 
         On the first error, all held keys/modifiers/buttons are released and
@@ -164,7 +170,7 @@ class DesktopExecutor:
             except ExecutorError as exc:
                 self.release_all()
                 results.append(CommandResult(command=cmd, ok=False, error=str(exc)))
-                for rest in commands[i + 1:]:
+                for rest in commands[i + 1 :]:
                     results.append(
                         CommandResult(
                             command=rest,
@@ -196,13 +202,17 @@ class DesktopExecutor:
         factor = math.log1p(distance / CALIBRATION_DISTANCE) / math.log(2.0)
         return base * factor
 
-    def _target_for_move(self, cmd: Command, picture: Optional[Picture]) -> tuple[float, float]:
+    def _target_for_move(
+        self, cmd: Command, picture: Optional[Picture]
+    ) -> tuple[float, float]:
         ptr = self.platform.pointer()
         if cmd.relative:
             nx, ny = ptr.x + (cmd.x or 0.0), ptr.y + (cmd.y or 0.0)
         else:
             nx, ny = cmd.x or 0.0, cmd.y or 0.0
-        if picture is not None and not (0 <= nx <= picture.width and 0 <= ny <= picture.height):
+        if picture is not None and not (
+            0 <= nx <= picture.width and 0 <= ny <= picture.height
+        ):
             if cmd.relative:
                 raise ExecutorError("Mouse move must end within a display.")
             raise ExecutorError(
@@ -248,7 +258,10 @@ class DesktopExecutor:
             ptr = self.platform.pointer()
             hit = self.drawings.dismiss_at(ptr.x, ptr.y)
             if hit:
-                return {"dismissed": [n.id for n in hit], "message": "Dismissed annotation."}
+                return {
+                    "dismissed": [n.id for n in hit],
+                    "message": "Dismissed annotation.",
+                }
         for _ in range(max(1, cmd.count)):
             self.platform.click(cmd.button, 1)
         return {"button": cmd.button, "count": cmd.count}
@@ -264,7 +277,9 @@ class DesktopExecutor:
             prev = start
             for point in cmd.points[1:]:
                 dist = math.hypot(point[0] - prev[0], point[1] - prev[1])
-                self.platform.move_to(point[0], point[1], self._move_duration_ms(dist, cmd.speed))
+                self.platform.move_to(
+                    point[0], point[1], self._move_duration_ms(dist, cmd.speed)
+                )
                 prev = point
         finally:
             self.platform.mouse_up(cmd.button)
@@ -317,13 +332,21 @@ class DesktopExecutor:
             )
         for name in mods:
             if name in self.held_modifiers or name in self.held_keys:
-                raise ExecutorError(f"{name} is already held. Use release before tapping it.")
+                raise ExecutorError(
+                    f"{name} is already held. Use release before tapping it."
+                )
             if name in self.held_buttons:
-                raise ExecutorError(f"{name} is already held. Use release before tapping it.")
+                raise ExecutorError(
+                    f"{name} is already held. Use release before tapping it."
+                )
         if key in self.held_keys:
-            raise ExecutorError(f"{key} is already held. Use release before tapping it.")
+            raise ExecutorError(
+                f"{key} is already held. Use release before tapping it."
+            )
         if key in self.held_modifiers:
-            raise ExecutorError(f"{key} is already held. Use release before tapping it.")
+            raise ExecutorError(
+                f"{key} is already held. Use release before tapping it."
+            )
         for name in mods:
             self.platform.key_down(name)
         self.platform.key_down(key)
@@ -338,10 +361,14 @@ class DesktopExecutor:
         key = cmd.key
         mods = list(cmd.modifiers)
         if key in self.held_keys or key in self.held_modifiers:
-            raise ExecutorError(f"{key} is already held. Use release before tapping it.")
+            raise ExecutorError(
+                f"{key} is already held. Use release before tapping it."
+            )
         for name in mods:
             if name in self.held_modifiers:
-                raise ExecutorError(f"{name} is already held. Use release before tapping it.")
+                raise ExecutorError(
+                    f"{name} is already held. Use release before tapping it."
+                )
             self.platform.key_down(name)
             self.held_modifiers.append(name)
         if mods:
@@ -350,28 +377,52 @@ class DesktopExecutor:
         else:
             # Bare modifiers live in held_modifiers so release clears them.
             self.platform.key_down(key)
-            if key.lower() in ("command", "shift", "option", "ctrl", "control", "right_shift",
-                               "right_option", "right_ctrl", "right_cmd", "right_command"):
+            if key.lower() in (
+                "command",
+                "shift",
+                "option",
+                "ctrl",
+                "control",
+                "right_shift",
+                "right_option",
+                "right_ctrl",
+                "right_cmd",
+                "right_command",
+            ):
                 self.held_modifiers.append(key)
             else:
                 self.held_keys.append(key)
-        return {"key": key, "modifiers": mods, "held": self.held_keys + self.held_modifiers}
+        return {
+            "key": key,
+            "modifiers": mods,
+            "held": self.held_keys + self.held_modifiers,
+        }
 
     def _exec_text(self, cmd: Command, picture: Optional[Picture]) -> dict:
         if self.any_held:
-            raise ExecutorError("Use release before text when any keys or modifiers are held.")
+            raise ExecutorError(
+                "Use release before text when any keys or modifiers are held."
+            )
         if len(cmd.text.encode("utf-8")) > 8192:
             raise ExecutorError("Oversized text command.")
-        if not getattr(getattr(self.platform, "capabilities", None), "can_key_text", True):
-            raise ExecutorError("The remote keyboard layout is not available for text. Use text for literal characters.")
+        if not getattr(
+            getattr(self.platform, "capabilities", None), "can_key_text", True
+        ):
+            raise ExecutorError(
+                "The remote keyboard layout is not available for text. Use text for literal characters."
+            )
         self.platform.type_text(cmd.text)
         return {"text": cmd.text}
 
     def _exec_hotkey(self, cmd: Command, picture: Optional[Picture]) -> dict:
         if not self.symbolic_hotkeys_enabled:
-            raise ExecutorError("Symbolic hotkeys are disabled. Enable them in Skydive Settings for the local Mac.")
+            raise ExecutorError(
+                "Symbolic hotkeys are disabled. Enable them in Skydive Settings for the local Mac."
+            )
         if self.any_held:
-            raise ExecutorError("Use release before a symbolic hotkey when keys or mouse buttons are held.")
+            raise ExecutorError(
+                "Use release before a symbolic hotkey when keys or mouse buttons are held."
+            )
         self.platform.symbolic_hotkey(cmd.key)
         return {"symbolic_hotkey": cmd.key}
 
@@ -418,7 +469,11 @@ class DesktopExecutor:
         shot = self.platform.screenshot()
         self.screenshots.append(shot)
         self.screenshot_counter += 1
-        detail = {"index": self.screenshot_counter, "bytes": len(shot.png), "display_id": shot.display_id}
+        detail = {
+            "index": self.screenshot_counter,
+            "bytes": len(shot.png),
+            "display_id": shot.display_id,
+        }
         if region is not None:
             detail["region"] = region
         if to_clipboard:
@@ -430,15 +485,29 @@ class DesktopExecutor:
     def _exec_screenshot(self, cmd: Command, picture: Optional[Picture]) -> dict:
         return self._take_screenshot()
 
-    def _exec_screenshotToClipboard(self, cmd: Command, picture: Optional[Picture]) -> dict:
+    def _exec_screenshotToClipboard(
+        self, cmd: Command, picture: Optional[Picture]
+    ) -> dict:
         return self._take_screenshot(to_clipboard=True)
 
     def _exec_screenshotRegion(self, cmd: Command, picture: Optional[Picture]) -> dict:
-        region = (cmd.points[0][0], cmd.points[0][1], cmd.points[1][0], cmd.points[1][1])
+        region = (
+            cmd.points[0][0],
+            cmd.points[0][1],
+            cmd.points[1][0],
+            cmd.points[1][1],
+        )
         return self._take_screenshot(region=region)
 
-    def _exec_screenshotRegionToClipboard(self, cmd: Command, picture: Optional[Picture]) -> dict:
-        region = (cmd.points[0][0], cmd.points[0][1], cmd.points[1][0], cmd.points[1][1])
+    def _exec_screenshotRegionToClipboard(
+        self, cmd: Command, picture: Optional[Picture]
+    ) -> dict:
+        region = (
+            cmd.points[0][0],
+            cmd.points[0][1],
+            cmd.points[1][0],
+            cmd.points[1][1],
+        )
         return self._take_screenshot(region=region, to_clipboard=True)
 
     # Drawings and ink
@@ -468,13 +537,19 @@ class DesktopExecutor:
     _exec_label = _exec_platter
 
     def _apply_drawing(self, cmd: Command, picture: Picture):
-        if self.drawings.picture.width != picture.width or self.drawings.picture.height != picture.height:
+        if (
+            self.drawings.picture.width != picture.width
+            or self.drawings.picture.height != picture.height
+        ):
             self.drawings.picture = picture
         return self.drawings.apply_command(cmd, self._drawing_canvas(cmd))
 
     def _exec_ink(self, cmd: Command, picture: Optional[Picture]) -> dict:
         pic = self._require_picture()
-        if self.drawings.picture.width != pic.width or self.drawings.picture.height != pic.height:
+        if (
+            self.drawings.picture.width != pic.width
+            or self.drawings.picture.height != pic.height
+        ):
             self.drawings.picture = pic
         state = self.drawings.apply_ink(cmd, self._drawing_canvas(cmd))
         return {"strokes": len(state.strokes), "tool": state.active_tool}

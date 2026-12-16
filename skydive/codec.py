@@ -47,17 +47,35 @@ def encode_opus(pcm: bytes, bitrate: int = 64000, frame_ms: int = 20) -> bytes:
         raise MediaError("ffmpeg is required for Opus encoding")
     proc = subprocess.run(
         [
-            "ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(SAMPLE_RATE),
-            "-ac", str(CHANNELS), "-i", "pipe:0", "-c:a", "libopus",
-            "-b:a", str(bitrate), "-frame_duration", str(frame_ms),
-            "-f", "ogg", "pipe:1",
+            "ffmpeg",
+            "-loglevel",
+            "error",
+            "-f",
+            "s16le",
+            "-ar",
+            str(SAMPLE_RATE),
+            "-ac",
+            str(CHANNELS),
+            "-i",
+            "pipe:0",
+            "-c:a",
+            "libopus",
+            "-b:a",
+            str(bitrate),
+            "-frame_duration",
+            str(frame_ms),
+            "-f",
+            "ogg",
+            "pipe:1",
         ],
         input=pcm,
         capture_output=True,
         check=False,
     )
     if proc.returncode != 0:
-        raise MediaError(proc.stderr.decode("utf-8", "replace").strip() or "opus encode failed")
+        raise MediaError(
+            proc.stderr.decode("utf-8", "replace").strip() or "opus encode failed"
+        )
     return proc.stdout
 
 
@@ -67,15 +85,27 @@ def decode_opus(ogg: bytes) -> bytes:
         raise MediaError("ffmpeg is required for Opus decoding")
     proc = subprocess.run(
         [
-            "ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "s16le",
-            "-ar", str(SAMPLE_RATE), "-ac", str(CHANNELS), "pipe:1",
+            "ffmpeg",
+            "-loglevel",
+            "error",
+            "-i",
+            "pipe:0",
+            "-f",
+            "s16le",
+            "-ar",
+            str(SAMPLE_RATE),
+            "-ac",
+            str(CHANNELS),
+            "pipe:1",
         ],
         input=ogg,
         capture_output=True,
         check=False,
     )
     if proc.returncode != 0:
-        raise MediaError(proc.stderr.decode("utf-8", "replace").strip() or "opus decode failed")
+        raise MediaError(
+            proc.stderr.decode("utf-8", "replace").strip() or "opus decode failed"
+        )
     return proc.stdout
 
 
@@ -95,10 +125,18 @@ class NalUnit:
     @property
     def kind(self) -> str:
         if self.codec == "avc":
-            return {1: "slice", 5: "idr", 7: "sps", 8: "pps", 6: "sei"}.get(self.nal_type, f"avc-{self.nal_type}")
+            return {1: "slice", 5: "idr", 7: "sps", 8: "pps", 6: "sei"}.get(
+                self.nal_type, f"avc-{self.nal_type}"
+            )
         return {
-            0: "slice", 1: "slice_dependent", 19: "idr", 20: "idr", 32: "vps",
-            33: "sps", 34: "pps", 39: "sei",
+            0: "slice",
+            1: "slice_dependent",
+            19: "idr",
+            20: "idr",
+            32: "vps",
+            33: "sps",
+            34: "pps",
+            39: "sei",
         }.get(self.nal_type, f"hevc-{self.nal_type}")
 
 
@@ -153,7 +191,9 @@ def parse_annex_b(data: bytes, codec: str = "avc") -> list[NalUnit]:
         else:
             ntype = (nal[0] >> 1) & 0x3F
             key = ntype in (19, 20)
-        units.append(NalUnit(codec=codec, nal_type=ntype, offset=off, data=nal, keyframe=key))
+        units.append(
+            NalUnit(codec=codec, nal_type=ntype, offset=off, data=nal, keyframe=key)
+        )
     return units
 
 
@@ -186,7 +226,11 @@ def first_frame_type(data: bytes, codec: str = "avc") -> Optional[int]:
     units = parse_annex_b(data, codec)
     if not units:
         return None
-    return 5 if codec == "avc" and units[0].nal_type == 5 else (units[0].nal_type if codec == "hevc" else units[0].nal_type)
+    return (
+        5
+        if codec == "avc" and units[0].nal_type == 5
+        else (units[0].nal_type if codec == "hevc" else units[0].nal_type)
+    )
 
 
 # Frame-token estimate

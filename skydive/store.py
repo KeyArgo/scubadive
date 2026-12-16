@@ -132,10 +132,18 @@ class TaskStore:
     # State
     @_locked
     def revision(self) -> int:
-        return int(self.conn.execute("SELECT revision FROM state WHERE singleton=1").fetchone()[0])
+        return int(
+            self.conn.execute(
+                "SELECT revision FROM state WHERE singleton=1"
+            ).fetchone()[0]
+        )
 
-    def _bump_state(self, update_id: str = "", next_task_id: Optional[int] = None) -> int:
-        row = self.conn.execute("SELECT revision, next_task_id FROM state WHERE singleton=1").fetchone()
+    def _bump_state(
+        self, update_id: str = "", next_task_id: Optional[int] = None
+    ) -> int:
+        row = self.conn.execute(
+            "SELECT revision, next_task_id FROM state WHERE singleton=1"
+        ).fetchone()
         rev = int(row["revision"]) + 1
         nid = row["next_task_id"] if next_task_id is None else next_task_id
         self.conn.execute(
@@ -146,7 +154,11 @@ class TaskStore:
 
     @_locked
     def next_task_id(self) -> int:
-        return int(self.conn.execute("SELECT next_task_id FROM state WHERE singleton=1").fetchone()[0])
+        return int(
+            self.conn.execute(
+                "SELECT next_task_id FROM state WHERE singleton=1"
+            ).fetchone()[0]
+        )
 
     # Tasks
     @_locked
@@ -161,15 +173,22 @@ class TaskStore:
         now = time.time()
         tid = self.next_task_id()
         rec = TaskRecord(
-            id=tid, title=title or request[:80], state=state, request=request,
-            created=now, changed=now, last_accessed=now, source=source,
+            id=tid,
+            title=title or request[:80],
+            state=state,
+            request=request,
+            created=now,
+            changed=now,
+            last_accessed=now,
+            source=source,
             submission_id=submission_id or uuid.uuid4().hex,
         )
         if state == "active":
             rec.activated = now
         blob = json.dumps(rec.to_dict()).encode("utf-8")
         self.conn.execute(
-            "INSERT INTO tasks(id, record, wire_bytes) VALUES(?,?,?)", (tid, blob, len(blob))
+            "INSERT INTO tasks(id, record, wire_bytes) VALUES(?,?,?)",
+            (tid, blob, len(blob)),
         )
         self._bump_state(next_task_id=tid + 1)
         self.conn.commit()
@@ -177,7 +196,9 @@ class TaskStore:
 
     @_locked
     def get_task(self, task_id: int) -> Optional[TaskRecord]:
-        row = self.conn.execute("SELECT record FROM tasks WHERE id=?", (task_id,)).fetchone()
+        row = self.conn.execute(
+            "SELECT record FROM tasks WHERE id=?", (task_id,)
+        ).fetchone()
         if row is None:
             return None
         return self._record_from_blob(row["record"])
@@ -188,12 +209,19 @@ class TaskStore:
             blob = blob.decode("utf-8")
         d = json.loads(blob)
         return TaskRecord(
-            id=int(d.get("id", 0)), title=d.get("title", ""), state=d.get("state", "active"),
-            request=d.get("request", ""), created=float(d.get("created", 0)),
-            changed=float(d.get("changed", 0)), activated=float(d.get("activated", 0)),
-            deactivated=float(d.get("deactivated", 0)), last_accessed=float(d.get("last_accessed", 0)),
-            hidden=bool(d.get("hidden", False)), source=d.get("source", "user"),
-            submission_id=d.get("submission_id", ""), reason=d.get("reason", ""),
+            id=int(d.get("id", 0)),
+            title=d.get("title", ""),
+            state=d.get("state", "active"),
+            request=d.get("request", ""),
+            created=float(d.get("created", 0)),
+            changed=float(d.get("changed", 0)),
+            activated=float(d.get("activated", 0)),
+            deactivated=float(d.get("deactivated", 0)),
+            last_accessed=float(d.get("last_accessed", 0)),
+            hidden=bool(d.get("hidden", False)),
+            source=d.get("source", "user"),
+            submission_id=d.get("submission_id", ""),
+            reason=d.get("reason", ""),
         )
 
     @_locked
@@ -208,7 +236,8 @@ class TaskStore:
         rec.last_accessed = rec.changed
         blob = json.dumps(rec.to_dict()).encode("utf-8")
         self.conn.execute(
-            "UPDATE tasks SET record=?, wire_bytes=? WHERE id=?", (blob, len(blob), rec.id)
+            "UPDATE tasks SET record=?, wire_bytes=? WHERE id=?",
+            (blob, len(blob), rec.id),
         )
         self._bump_state()
         self.conn.commit()
@@ -260,7 +289,8 @@ class TaskStore:
     def _write_task(self, rec: TaskRecord) -> None:
         blob = json.dumps(rec.to_dict()).encode("utf-8")
         self.conn.execute(
-            "UPDATE tasks SET record=?, wire_bytes=? WHERE id=?", (blob, len(blob), rec.id)
+            "UPDATE tasks SET record=?, wire_bytes=? WHERE id=?",
+            (blob, len(blob), rec.id),
         )
 
     # Notes
@@ -275,23 +305,29 @@ class TaskStore:
     @_locked
     def get_note(self, task_id: int, path: str) -> Optional[str]:
         row = self.conn.execute(
-            "SELECT contents FROM note_files WHERE task_id=? AND path=?", (task_id, path)
+            "SELECT contents FROM note_files WHERE task_id=? AND path=?",
+            (task_id, path),
         ).fetchone()
         return row["contents"] if row else None
 
     @_locked
     def list_notes(self, task_id: Optional[int] = None) -> list[dict[str, Any]]:
         if task_id is None:
-            rows = self.conn.execute("SELECT task_id, path, touched FROM note_files ORDER BY task_id, path").fetchall()
+            rows = self.conn.execute(
+                "SELECT task_id, path, touched FROM note_files ORDER BY task_id, path"
+            ).fetchall()
         else:
             rows = self.conn.execute(
-                "SELECT task_id, path, touched FROM note_files WHERE task_id=? ORDER BY path", (task_id,)
+                "SELECT task_id, path, touched FROM note_files WHERE task_id=? ORDER BY path",
+                (task_id,),
             ).fetchall()
         return [dict(r) for r in rows]
 
     @_locked
     def delete_note(self, task_id: int, path: str) -> None:
-        self.conn.execute("DELETE FROM note_files WHERE task_id=? AND path=?", (task_id, path))
+        self.conn.execute(
+            "DELETE FROM note_files WHERE task_id=? AND path=?", (task_id, path)
+        )
         self.conn.commit()
 
     @_locked
@@ -302,10 +338,14 @@ class TaskStore:
 
     # History
     @_locked
-    def append_history(self, kind: str, record: dict[str, Any], retention_seconds: float = 30 * 86400) -> str:
+    def append_history(
+        self, kind: str, record: dict[str, Any], retention_seconds: float = 30 * 86400
+    ) -> str:
         now = time.time()
         item_id = self._next_item_id()
-        row = self.conn.execute("SELECT revision FROM history_items WHERE id=?", (item_id,)).fetchone()
+        row = self.conn.execute(
+            "SELECT revision FROM history_items WHERE id=?", (item_id,)
+        ).fetchone()
         rev = (row["revision"] + 1) if row else 1
         blob = json.dumps(record).encode("utf-8")
         self.conn.execute(
@@ -317,7 +357,9 @@ class TaskStore:
         return item_id
 
     def _next_item_id(self) -> str:
-        sess = self.conn.execute("SELECT id FROM history_session WHERE singleton=1").fetchone()
+        sess = self.conn.execute(
+            "SELECT id FROM history_session WHERE singleton=1"
+        ).fetchone()
         sid = sess["id"] if sess and sess["id"] else "session1"
         count = self.conn.execute("SELECT COUNT(*) FROM history_items").fetchone()[0]
         return f"{sid}/window0/item{count + 1:06d}"
@@ -330,10 +372,21 @@ class TaskStore:
         out = []
         for r in rows:
             try:
-                rec = json.loads(r["record"].decode("utf-8") if isinstance(r["record"], bytes) else r["record"])
+                rec = json.loads(
+                    r["record"].decode("utf-8")
+                    if isinstance(r["record"], bytes)
+                    else r["record"]
+                )
             except Exception:
                 rec = {}
-            out.append({"id": r["id"], "kind": r["kind"], "created": r["created"], "record": rec})
+            out.append(
+                {
+                    "id": r["id"],
+                    "kind": r["kind"],
+                    "created": r["created"],
+                    "record": rec,
+                }
+            )
         return out
 
     # Snapshot

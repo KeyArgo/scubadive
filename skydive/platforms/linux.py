@@ -19,23 +19,90 @@ from .base import DisplayInfo, PlatformCapabilities, PointerState, Screenshot
 from ..geometry import Picture
 
 KEY_CODES_YDOTOOL = {
-    "a": 30, "s": 31, "d": 32, "f": 33, "h": 35, "g": 34, "z": 44, "x": 45, "c": 46, "v": 47,
-    "b": 48, "q": 16, "w": 17, "e": 18, "r": 19, "y": 21, "t": 20, "1": 2, "2": 3, "3": 4,
-    "4": 5, "5": 6, "6": 7, "7": 8, "8": 9, "9": 10, "0": 11, "minus": 12, "equal": 13,
-    "backspace": 14, "tab": 15, "left_bracket": 26, "right_bracket": 27, "enter": 28,
-    "return": 28, "ctrl": 29, "control": 29, "semicolon": 39, "apostrophe": 40, "grave": 41,
-    "shift": 42, "backslash": 43, "comma": 51, "period": 52, "slash": 53, "option": 56,
-    "command": 125, "space": 57, "escape": 1, "up": 103, "down": 108, "left": 105,
-    "right": 106, "home": 102, "pageup": 104, "pagedown": 109, "delete": 111,
-    "left_option": 56, "left_shift": 42, "right_shift": 54, "f1": 59, "f2": 60,
-    "f3": 61, "f4": 62, "f5": 63, "f6": 64, "f7": 65, "f8": 66, "f9": 67, "f10": 68,
-    "f11": 87, "f12": 88,
+    "a": 30,
+    "s": 31,
+    "d": 32,
+    "f": 33,
+    "h": 35,
+    "g": 34,
+    "z": 44,
+    "x": 45,
+    "c": 46,
+    "v": 47,
+    "b": 48,
+    "q": 16,
+    "w": 17,
+    "e": 18,
+    "r": 19,
+    "y": 21,
+    "t": 20,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 5,
+    "5": 6,
+    "6": 7,
+    "7": 8,
+    "8": 9,
+    "9": 10,
+    "0": 11,
+    "minus": 12,
+    "equal": 13,
+    "backspace": 14,
+    "tab": 15,
+    "left_bracket": 26,
+    "right_bracket": 27,
+    "enter": 28,
+    "return": 28,
+    "ctrl": 29,
+    "control": 29,
+    "semicolon": 39,
+    "apostrophe": 40,
+    "grave": 41,
+    "shift": 42,
+    "backslash": 43,
+    "comma": 51,
+    "period": 52,
+    "slash": 53,
+    "option": 56,
+    "command": 125,
+    "space": 57,
+    "escape": 1,
+    "up": 103,
+    "down": 108,
+    "left": 105,
+    "right": 106,
+    "home": 102,
+    "pageup": 104,
+    "pagedown": 109,
+    "delete": 111,
+    "left_option": 56,
+    "left_shift": 42,
+    "right_shift": 54,
+    "f1": 59,
+    "f2": 60,
+    "f3": 61,
+    "f4": 62,
+    "f5": 63,
+    "f6": 64,
+    "f7": 65,
+    "f8": 66,
+    "f9": 67,
+    "f10": 68,
+    "f11": 87,
+    "f12": 88,
 }
 MODIFIER_CODES = {"shift": 42, "ctrl": 29, "control": 29, "option": 56, "command": 125}
 
 
 def _run(args: list[str], **kwargs: Any) -> subprocess.CompletedProcess:
-    return subprocess.run(args, capture_output=True, check=False, timeout=kwargs.pop("timeout", 10), **kwargs)
+    return subprocess.run(
+        args,
+        capture_output=True,
+        check=False,
+        timeout=kwargs.pop("timeout", 10),
+        **kwargs,
+    )
 
 
 class LinuxPlatform:
@@ -54,7 +121,9 @@ class LinuxPlatform:
             local_mac=False,
             ink=True,
             drawings=True,
-            screenshots=self._has_grim or shutil.which("import") is not None or shutil.which("scrot") is not None,
+            screenshots=self._has_grim
+            or shutil.which("import") is not None
+            or shutil.which("scrot") is not None,
             key_names=tuple(KEY_CODES_YDOTOOL),
             can_key_text=True,
         )
@@ -97,13 +166,20 @@ class LinuxPlatform:
             import re
 
             for line in out.stdout.decode("utf-8", "replace").splitlines():
-                m = re.match(r"(\S+) connected(?: primary)? (\d+)x(\d+)\+(\d+)\+(\d+)", line)
+                m = re.match(
+                    r"(\S+) connected(?: primary)? (\d+)x(\d+)\+(\d+)\+(\d+)", line
+                )
                 if m:
                     name, w, h, x, y = m.groups()
                     displays.append(
                         DisplayInfo(
-                            id=name, x=float(x), y=float(y), width=float(w), height=float(h),
-                            primary=" primary " in line or bool(displays is not None and not displays),
+                            id=name,
+                            x=float(x),
+                            y=float(y),
+                            width=float(w),
+                            height=float(h),
+                            primary=" primary " in line
+                            or bool(displays is not None and not displays),
                         )
                     )
             if displays:
@@ -114,7 +190,10 @@ class LinuxPlatform:
         return [DisplayInfo(id="main", x=0, y=0, width=1920, height=1080, primary=True)]
 
     def displays(self) -> list[DisplayInfo]:
-        wayland = os.environ.get("WAYLAND_DISPLAY") or os.environ.get("XDG_SESSION_TYPE") == "wayland"
+        wayland = (
+            os.environ.get("WAYLAND_DISPLAY")
+            or os.environ.get("XDG_SESSION_TYPE") == "wayland"
+        )
         if wayland and shutil.which("hyprctl"):
             return self._wayland_outputs()
         if self._has_x11:
@@ -123,7 +202,9 @@ class LinuxPlatform:
 
     def picture(self, display_id: str = "") -> Picture:
         ds = self.displays()
-        d = next((d for d in ds if d.id == display_id), None) or next((d for d in ds if d.primary), ds[0])
+        d = next((d for d in ds if d.id == display_id), None) or next(
+            (d for d in ds if d.primary), ds[0]
+        )
         return d.picture()
 
     def screenshot(self, display_id: str = "") -> Screenshot:
@@ -153,7 +234,12 @@ class LinuxPlatform:
                             os.unlink(tmp)
                         except OSError:
                             pass
-        return Screenshot(picture=pic, png=png, display_id=display_id or "main", source="grim" if self._has_grim else "x11")
+        return Screenshot(
+            picture=pic,
+            png=png,
+            display_id=display_id or "main",
+            source="grim" if self._has_grim else "x11",
+        )
 
     # Input helpers
     def _ydo(self, *args: str) -> None:
@@ -172,10 +258,16 @@ class LinuxPlatform:
             out = _run(["xdotool", "getmouselocation", "--shell"])
             if out.returncode == 0:
                 vals = dict(
-                    line.split("=", 1) for line in out.stdout.decode().splitlines() if "=" in line
+                    line.split("=", 1)
+                    for line in out.stdout.decode().splitlines()
+                    if "=" in line
                 )
                 try:
-                    return PointerState(float(vals.get("X", 0)), float(vals.get("Y", 0)), vals.get("SCREEN", "0"))
+                    return PointerState(
+                        float(vals.get("X", 0)),
+                        float(vals.get("Y", 0)),
+                        vals.get("SCREEN", "0"),
+                    )
                 except ValueError:
                     pass
         return PointerState(self._x, self._y, "main")
@@ -195,7 +287,12 @@ class LinuxPlatform:
             if self._has_ydotool:
                 self._ydo("click", "--", code)
             else:
-                self._xdo("click", "--repeat", "1", {"left": "1", "right": "3", "middle": "2"}[button])
+                self._xdo(
+                    "click",
+                    "--repeat",
+                    "1",
+                    {"left": "1", "right": "3", "middle": "2"}[button],
+                )
 
     def mouse_down(self, button: str = "left") -> None:
         self._events.append(("mouse_down", button))
@@ -222,7 +319,9 @@ class LinuxPlatform:
                 self._ydo("mousemove_relative", "--x", str(dx))
         else:
             if dy:
-                self._xdo("click", "--repeat", str(abs(dy) // 60 + 1), "4" if dy > 0 else "5")
+                self._xdo(
+                    "click", "--repeat", str(abs(dy) // 60 + 1), "4" if dy > 0 else "5"
+                )
 
     # Keyboard
 
@@ -232,7 +331,9 @@ class LinuxPlatform:
             return KEY_CODES_YDOTOOL[low]
         if len(low) == 1 and low.isalpha():
             return KEY_CODES_YDOTOOL[low]
-        raise ValueError(f"key {key!r} is unavailable in the current keyboard layout. Use text for literal text.")
+        raise ValueError(
+            f"key {key!r} is unavailable in the current keyboard layout. Use text for literal text."
+        )
 
     def key_down(self, key: str, modifiers: list[str] | None = None) -> None:
         self._events.append(("key_down", key, tuple(modifiers or [])))
@@ -286,7 +387,12 @@ class LinuxPlatform:
         ):
             if shutil.which(tool):
                 try:
-                    subprocess.run([tool, *args], input=text.encode("utf-8"), check=False, timeout=5)
+                    subprocess.run(
+                        [tool, *args],
+                        input=text.encode("utf-8"),
+                        check=False,
+                        timeout=5,
+                    )
                 except (OSError, subprocess.SubprocessError):
                     pass
                 return
