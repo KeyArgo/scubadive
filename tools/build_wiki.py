@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the LLM wiki under llm-wiki/ from the skydive package source.
+"""Build the LLM wiki under llm-wiki/ from the scubadive package source.
 
 The wiki has two kinds of pages:
 
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "llm-wiki"
-PKG = ROOT / "skydive"
+PKG = ROOT / "scubadive"
 
 CURATED = [
     ("overview.md", "What the project is, how it is laid out, and how to run it."),
@@ -44,10 +44,10 @@ CURATED = [
 GENERATED = [
     (
         "reference-cli.md",
-        "Auto-generated CLI command and option reference (from skydive.cli).",
+        "Auto-generated CLI command and option reference (from scubadive.cli).",
     ),
     ("reference-config.md", "Auto-generated Config / ModelSpec fields and defaults."),
-    ("reference-events.md", "Auto-generated Skydive v1 event vocabulary and limits."),
+    ("reference-events.md", "Auto-generated Scubadive v1 event vocabulary and limits."),
     (
         "reference-errors.md",
         "Auto-generated user-facing error strings with source locations.",
@@ -99,7 +99,7 @@ def build_reference_symbols() -> str:
     lines = [
         "# Reference: symbols",
         "",
-        "Generated index of every module, class, and function in `skydive/`",
+        "Generated index of every module, class, and function in `scubadive/`",
         "(excluding tests). Signatures are shown in Python form. Line numbers",
         "refer to the source file at generation time.",
         "",
@@ -192,7 +192,7 @@ def build_reference_errors() -> str:
         "| Constant | Value |",
         "| --- | --- |",
     ]
-    from skydive import commands, drawings, geometry, protocol
+    from scubadive import commands, drawings, geometry, protocol
 
     for name, value in [
         ("geometry.SPEED_PRESETS", geometry.SPEED_PRESETS),
@@ -216,12 +216,12 @@ def build_reference_errors() -> str:
 
 
 def build_reference_events() -> str:
-    from skydive import protocol
+    from scubadive import protocol
 
     lines = [
         "# Reference: wire events",
         "",
-        "Skydive v1 JSON event vocabulary from `skydive.protocol`.",
+        "Scubadive v1 JSON event vocabulary from `scubadive.protocol`.",
         "",
         f"- `MAX_EVENT_BYTES` = {protocol.MAX_EVENT_BYTES} bytes",
         "- Event shape: JSON object with string `type`; optional `event_id`, `observed_at_ntp_ms`.",
@@ -252,7 +252,7 @@ def build_reference_events() -> str:
         "## Implementation notes",
         "",
         "- `WireEvent.decode` rejects payloads larger than 65,536 bytes with",
-        '  `ProtocolError("oversized", "Skydive event exceeds 65,536 bytes.")`.',
+        '  `ProtocolError("oversized", "Scubadive event exceeds 65,536 bytes.")`.',
         "- Invalid JSON yields `invalid_json`; a JSON value without a string `type`",
         "  yields `invalid_event`.",
         "",
@@ -261,9 +261,9 @@ def build_reference_events() -> str:
 
 
 def build_reference_config() -> str:
-    from skydive.config import Config, ModelSpec
+    from scubadive.config import Config, ModelSpec
 
-    DEFAULT_DATA_DIR = "~/.local/share/skydive"
+    DEFAULT_DATA_DIR = "~/.local/share/scubadive"
 
     def fmt_default(value) -> str:
         if value is dataclasses.MISSING:
@@ -292,7 +292,7 @@ def build_reference_config() -> str:
     lines = [
         "# Reference: configuration",
         "",
-        "Dataclass fields and defaults from `skydive.config`.",
+        "Dataclass fields and defaults from `scubadive.config`.",
         "",
         "## `ModelSpec`",
         "",
@@ -316,20 +316,20 @@ def build_reference_config() -> str:
         "",
         "| Variable | Effect |",
         "| --- | --- |",
-        "| `SKYDIVE_CONFIG` | Default config path when `--config` is not passed |",
-        "| `SKYDIVE_DATA_DIR` | Default data directory (contains `skydive.sqlite3`) |",
-        "| `SKYDIVE_PLATFORM` | Platform override (`macos`, `linux`, `wsl`, `windows`, `memory`) |",
-        "| `SKYDIVE_MODEL_API_KEY` | Set for command models when an API key is configured |",
+        "| `SCUBADIVE_CONFIG` | Default config path when `--config` is not passed |",
+        "| `SCUBADIVE_DATA_DIR` | Default data directory (contains `scubadive.sqlite3`) |",
+        "| `SCUBADIVE_PLATFORM` | Platform override (`macos`, `linux`, `wsl`, `windows`, `memory`) |",
+        "| `SCUBADIVE_MODEL_API_KEY` | Set for command models when an API key is configured |",
         "| `OPENAI_BASE_URL` | Fallback base URL for `openai-compatible` models |",
         "",
-        f"Default data dir: `{DEFAULT_DATA_DIR}` (or `$SKYDIVE_DATA_DIR` when set)",
-        f"Store path: `{DEFAULT_DATA_DIR}/skydive.sqlite3`",
+        f"Default data dir: `{DEFAULT_DATA_DIR}` (or `$SCUBADIVE_DATA_DIR` when set)",
+        f"Store path: `{DEFAULT_DATA_DIR}/scubadive.sqlite3`",
         "",
         "## Loading",
         "",
         "- `Config.load(path)` reads `.json` or `.toml` (TOML via `tomllib`).",
         "- If the path does not exist, returns `Config.default()`.",
-        "- Default path: `$SKYDIVE_CONFIG` or `~/.config/skydive/config.toml`.",
+        "- Default path: `$SCUBADIVE_CONFIG` or `~/.config/scubadive/config.toml`.",
         "- `Config.from_dict(data)` / `Config.to_dict()` round-trip.",
         "- `Config.model(id)` resolves a `ModelSpec`; with no models configured and",
         "  no id requested it returns the built-in `echo` model.",
@@ -339,13 +339,13 @@ def build_reference_config() -> str:
 
 
 def build_reference_cli() -> str:
-    from skydive.cli import build_parser
+    from scubadive.cli import build_parser
 
     parser = build_parser()
     lines = [
         "# Reference: CLI",
         "",
-        "Generated from `skydive.cli.build_parser()`.",
+        "Generated from `scubadive.cli.build_parser()`.",
         "",
         f"`{parser.prog}`: {parser.description}",
         "",
@@ -364,7 +364,7 @@ def build_reference_cli() -> str:
     if sub_actions:
         choices = sub_actions[0].choices
         for name, sp in choices.items():
-            lines.append(f"## `skydive {name}`")
+            lines.append(f"## `scubadive {name}`")
             lines.append("")
             if sp.description:
                 lines.append(sp.description)
@@ -387,12 +387,12 @@ def build_reference_cli() -> str:
 
 
 def build_reference_schema() -> str:
-    from skydive.store import SCHEMA_V2, TaskRecord
+    from scubadive.store import SCHEMA_V2, TaskRecord
 
     lines = [
         "# Reference: task store schema",
         "",
-        "SQLite schema (`skydive.store.SCHEMA_V2`) and task record fields.",
+        "SQLite schema (`scubadive.store.SCHEMA_V2`) and task record fields.",
         "",
         "## `TaskRecord`",
         "",
@@ -430,7 +430,7 @@ def build_reference_tests() -> str:
         "# Reference: tests",
         "",
         "Generated inventory of test modules and test functions under",
-        "`skydive/tests/`. Run them with `python3 -m pytest skydive/tests -q`.",
+        "`scubadive/tests/`. Run them with `python3 -m pytest scubadive/tests -q`.",
         "",
     ]
     total = 0
@@ -468,7 +468,7 @@ def build_index(pages: list[tuple[str, str]]) -> str:
     lines = [
         "# LLM wiki: index",
         "",
-        "Machine-friendly documentation for the clean-room Skydive rebuild. Start",
+        "Machine-friendly documentation for the clean-room Scubadive rebuild. Start",
         "with `overview.md`, then follow the links below. Generated reference",
         "pages are rebuilt from source by `python3 tools/build_wiki.py`.",
         "",
@@ -511,7 +511,7 @@ def main(argv: list[str] | None = None) -> int:
     outputs["index.md"] = build_index(pages)
 
     manifest = {
-        "wiki": "skydive LLM wiki",
+        "wiki": "scubadive LLM wiki",
         "generated_by": "tools/build_wiki.py",
         "pages": [],
     }

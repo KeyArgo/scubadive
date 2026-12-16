@@ -2,117 +2,117 @@
   "generated_by": "tools/build_wiki.py",
   "pages": [
     {
-      "bytes": 2053,
+      "bytes": 2059,
       "curated": false,
       "description": "Entry point and page list.",
       "path": "index.md",
-      "sha256": "308a8c0059c60d2aedbe49c543781a58aa6825a560ebfe2cbebdd7c521a92c1b"
+      "sha256": "908fbb15b7318b59c47bbbe0d6acc23a6e35181f3f77ffc9536d5204aca9f3b7"
     },
     {
-      "bytes": 4526,
+      "bytes": 4557,
       "curated": true,
       "description": "What the project is, how it is laid out, and how to run it.",
       "path": "overview.md",
-      "sha256": "b34e82aa1e3c38178fb90c1b2d9db9ee13d812e6ce651e7daa2b29c5eaa2bab5"
+      "sha256": "8f1d8886bd593b2d5e0a32075d1af4a83624c50556b4b35beac48cf3f2c13fb1"
     },
     {
-      "bytes": 3453,
+      "bytes": 3459,
       "curated": true,
       "description": "How an LLM/agent should read this wiki and use the package.",
       "path": "agent-guide.md",
-      "sha256": "59cd8b52bf5084c00bec1772f7778cd9bf1d605752397fed716d4659e8b443a3"
+      "sha256": "079988ab35208b3235f5d9d6951d64068e9828bd2789211b7bf102cb46a61d96"
     },
     {
-      "bytes": 6993,
+      "bytes": 6999,
       "curated": true,
       "description": "Module map, data flow, and the session loop.",
       "path": "architecture.md",
-      "sha256": "a23f7f58bdc897b6eedf6f23fee758ac063a589a8cff209073b4c0895912eeba"
+      "sha256": "18107e00d8ff0119466385c224f1d4d0c3e75f6ebe200c1b085f79aed70713c6"
     },
     {
-      "bytes": 7383,
+      "bytes": 7393,
       "curated": true,
       "description": "The line-based desktop command language and its semantics.",
       "path": "command-language.md",
-      "sha256": "da5d3814615dfbdb9026d8cf9d6bb0a2a6ce319669b684a2201be72620732f26"
+      "sha256": "94d96020d4f3b080d6c040c4d758bd8fdd64715ecd5f4546b3875768d94a6cc4"
     },
     {
-      "bytes": 3626,
+      "bytes": 3634,
       "curated": true,
       "description": "User-supplied model providers and how to configure or add one.",
       "path": "models.md",
-      "sha256": "ab5d250382bc48dc38e60af5a2c1c483cf9cf85bde310ca704e15980f7951835"
+      "sha256": "39a2ee300b6a09b812f981ecab2a3c6c7d1fd5453fd7bb90bbb9a232bf76fb55"
     },
     {
-      "bytes": 4864,
+      "bytes": 4874,
       "curated": true,
       "description": "Platform backends, capabilities, and platform dependencies.",
       "path": "platforms.md",
-      "sha256": "efbcfeb0c5efb102cd48b5a84be9c8f9bd7042af31a8f330778cf14d916bc818"
+      "sha256": "c875139680d8443c92eb14d15158086cfb7e819101f4bc28bf5c82144d9867c7"
     },
     {
-      "bytes": 5005,
+      "bytes": 5053,
       "curated": true,
       "description": "Copy-paste usage recipes for CLI, Python, HTTP, and models.",
       "path": "recipes.md",
-      "sha256": "a472fdee3766afa69e97a415b144c1006508e67726496195d53131e7e9a16d2d"
+      "sha256": "46e79bf101dd1f01dd4d34982ee90f83e54f01116cdcf50c1fd250e8726cfbe6"
     },
     {
-      "bytes": 3341,
+      "bytes": 3410,
       "curated": true,
       "description": "Terms used across the codebase and findings.",
       "path": "glossary.md",
-      "sha256": "7f00efe803928b4eb34d3ad79ad75685e1a03f8939c67da082a41a1090d0f4a7"
+      "sha256": "ac52d08be8a2c35b895a85c6c65bf36885ec3c40b98b64942ca73b3a70fea064"
     },
     {
-      "bytes": 945,
+      "bytes": 965,
       "curated": false,
-      "description": "Auto-generated CLI command and option reference (from skydive.cli).",
+      "description": "Auto-generated CLI command and option reference (from scubadive.cli).",
       "path": "reference-cli.md",
-      "sha256": "bc8212340317933d572ffcf4d91f5c187634e7c4d151c224720b69d4ba26480a"
+      "sha256": "912062d87d9428b9146b7086b16ef077d047170b54b11d7c8a5a25946b1c073f"
     },
     {
-      "bytes": 2148,
+      "bytes": 2174,
       "curated": false,
       "description": "Auto-generated Config / ModelSpec fields and defaults.",
       "path": "reference-config.md",
-      "sha256": "f5507aad5520a1460bfc1208c411b62629621c1ae60ec1367b0310261f1dd53c"
+      "sha256": "e11f696c1184f517c8fb9fe3f280d150053e153a7af33bb416901f2818c3d8ef"
     },
     {
-      "bytes": 1680,
+      "bytes": 1686,
       "curated": false,
-      "description": "Auto-generated Skydive v1 event vocabulary and limits.",
+      "description": "Auto-generated Scubadive v1 event vocabulary and limits.",
       "path": "reference-events.md",
-      "sha256": "cad6caa8a9a47f010a67c08e84d491625a2d7fd51046ed0a85ebe229a84de140"
+      "sha256": "d40729e6c74df97fd28a5d2ea0f742f8cb42a54130b28d4f863fc12218b77a70"
     },
     {
-      "bytes": 12152,
+      "bytes": 12193,
       "curated": false,
       "description": "Auto-generated user-facing error strings with source locations.",
       "path": "reference-errors.md",
-      "sha256": "c26ea250d506eb74858aae6654dcc4aea40519f1777f295a41f6543e50b1e580"
+      "sha256": "e4416b8ac7b519ed26bfd624b687edf1d7b3fc0db63b061fd2f5cbfdd4cf43ef"
     },
     {
-      "bytes": 22416,
+      "bytes": 22506,
       "curated": false,
       "description": "Auto-generated module, class, and function index with docstrings.",
       "path": "reference-symbols.md",
-      "sha256": "51a8ec5f7fce45db9a397db14612908e10e79c64652cdf0a32e52f15896d4951"
+      "sha256": "4d9c123d89866f85dd2f870846ca34b03f8e30e7a24b7584588064e433c64e2a"
     },
     {
-      "bytes": 3533,
+      "bytes": 3535,
       "curated": false,
       "description": "Auto-generated SQLite schema and TaskRecord fields.",
       "path": "reference-schema.md",
-      "sha256": "7564baadbc5c73b11e629948507a5f26e394c71a7745ddb89fc9308944e6fa39"
+      "sha256": "40927391cbfeceed1d20f8ab4ef2497e30e4ab25aea8122913afe191a9dbed34"
     },
     {
-      "bytes": 3313,
+      "bytes": 3333,
       "curated": false,
       "description": "Auto-generated test inventory grouped by test module.",
       "path": "reference-tests.md",
-      "sha256": "d94fbffd12f48611eaeaf307fbd87ac3feae8a6436a9008df8e14b76c787968f"
+      "sha256": "b9dcca8ed8053797f1237c662f6b7a4d270fe2e1a36252d6ca7df547f0ba2ee3"
     }
   ],
-  "wiki": "skydive LLM wiki"
+  "wiki": "scubadive LLM wiki"
 }

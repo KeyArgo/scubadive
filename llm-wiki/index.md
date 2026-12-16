@@ -1,6 +1,6 @@
 # LLM wiki: index
 
-Machine-friendly documentation for the clean-room Skydive rebuild. Start
+Machine-friendly documentation for the clean-room Scubadive rebuild. Start
 with `overview.md`, then follow the links below. Generated reference
 pages are rebuilt from source by `python3 tools/build_wiki.py`.
 
@@ -14,9 +14,9 @@ Pages:
 - [`platforms.md`](platforms.md): Platform backends, capabilities, and platform dependencies.
 - [`recipes.md`](recipes.md): Copy-paste usage recipes for CLI, Python, HTTP, and models.
 - [`glossary.md`](glossary.md): Terms used across the codebase and findings.
-- [`reference-cli.md`](reference-cli.md): Auto-generated CLI command and option reference (from skydive.cli).
+- [`reference-cli.md`](reference-cli.md): Auto-generated CLI command and option reference (from scubadive.cli).
 - [`reference-config.md`](reference-config.md): Auto-generated Config / ModelSpec fields and defaults.
-- [`reference-events.md`](reference-events.md): Auto-generated Skydive v1 event vocabulary and limits.
+- [`reference-events.md`](reference-events.md): Auto-generated Scubadive v1 event vocabulary and limits.
 - [`reference-errors.md`](reference-errors.md): Auto-generated user-facing error strings with source locations.
 - [`reference-symbols.md`](reference-symbols.md): Auto-generated module, class, and function index with docstrings.
 - [`reference-schema.md`](reference-schema.md): Auto-generated SQLite schema and TaskRecord fields.

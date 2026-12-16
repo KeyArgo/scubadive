@@ -2,7 +2,7 @@
 """Build the project site under site/dist from the repository.
 
 Everything shown on the site is read from the repository: module inventory and
-line counts from skydive/, limits and events from the package, command-bench
+line counts from scubadive/, limits and events from the package, command-bench
 snapshots from the real parser and executor on MemoryPlatform, and wiki pages
 from llm-wiki/. Deterministic output: no timestamps, sorted where needed.
 """
@@ -24,42 +24,42 @@ SITE = ROOT / "site"
 ASSETS = SITE / "assets"
 DIST = SITE / "dist"
 WIKI = ROOT / "llm-wiki"
-REPO_URL = "https://github.com/scubamount/reskydive"
+REPO_URL = "https://github.com/scubamount/scubadive"
 BLOB_URL = REPO_URL + "/blob/main/"
 
 sys.path.insert(0, str(ROOT))
 
-from skydive import commands as cmd_mod  # noqa: E402
-from skydive.platforms import get_platform  # noqa: E402
-from skydive.commands import parse_reply  # noqa: E402
-from skydive.drawings import MAX_CANVASES  # noqa: E402
-from skydive.executor import DesktopExecutor  # noqa: E402
-from skydive.geometry import Picture, SPEED_PRESETS  # noqa: E402
-from skydive.platforms.base import MemoryPlatform  # noqa: E402
-from skydive.protocol import CLIENT_EVENTS, MAX_EVENT_BYTES, SERVER_EVENTS  # noqa: E402
+from scubadive import commands as cmd_mod  # noqa: E402
+from scubadive.platforms import get_platform  # noqa: E402
+from scubadive.commands import parse_reply  # noqa: E402
+from scubadive.drawings import MAX_CANVASES  # noqa: E402
+from scubadive.executor import DesktopExecutor  # noqa: E402
+from scubadive.geometry import Picture, SPEED_PRESETS  # noqa: E402
+from scubadive.platforms.base import MemoryPlatform  # noqa: E402
+from scubadive.protocol import CLIENT_EVENTS, MAX_EVENT_BYTES, SERVER_EVENTS  # noqa: E402
 
 ROLE_OVERRIDES = {
-    "skydive/__init__.py": "Public exports and package version",
-    "skydive/__main__.py": "python -m skydive entry",
-    "skydive/cli.py": "Argument parser and subcommands",
-    "skydive/commands.py": "Command dataclass, parser, validator, and reply splitter",
-    "skydive/config.py": "Config and ModelSpec dataclasses with TOML/JSON loading",
-    "skydive/drawings.py": "Glass drawing nodes, canvases, ink strokes, and dismissal",
-    "skydive/executor.py": "DesktopExecutor: dispatch, hold state, timing, confirmation",
-    "skydive/geometry.py": "Picture, colors, coordinates, speeds, and identifiers",
-    "skydive/models.py": "Echo, OpenAI-compatible, command, and script providers",
-    "skydive/prompts.py": "System prompt carrying the command-language contract",
-    "skydive/protocol.py": "Skydive v1 event tuples, 65,536-byte frames, decoder",
-    "skydive/server.py": "Threaded HTTP engine over Session",
-    "skydive/session.py": "Model to commands to executor loop with picture feedback",
-    "skydive/store.py": "SQLite task store with locked public methods",
-    "skydive/codec.py": "PCM/Opus checks, Annex B parsing, frame-token estimate",
-    "skydive/platforms/__init__.py": "Platform detection and factory",
-    "skydive/platforms/base.py": "Platform protocol, capabilities, MemoryPlatform",
-    "skydive/platforms/macos.py": "Quartz events with screencapture and osascript fallbacks",
-    "skydive/platforms/linux.py": "ydotool and grim on Wayland, xdotool on X11",
-    "skydive/platforms/wsl.py": "PowerShell and User32 interop",
-    "skydive/platforms/windows.py": "Windows capability profile over the WSL backend",
+    "scubadive/__init__.py": "Public exports and package version",
+    "scubadive/__main__.py": "python -m scubadive entry",
+    "scubadive/cli.py": "Argument parser and subcommands",
+    "scubadive/commands.py": "Command dataclass, parser, validator, and reply splitter",
+    "scubadive/config.py": "Config and ModelSpec dataclasses with TOML/JSON loading",
+    "scubadive/drawings.py": "Glass drawing nodes, canvases, ink strokes, and dismissal",
+    "scubadive/executor.py": "DesktopExecutor: dispatch, hold state, timing, confirmation",
+    "scubadive/geometry.py": "Picture, colors, coordinates, speeds, and identifiers",
+    "scubadive/models.py": "Echo, OpenAI-compatible, command, and script providers",
+    "scubadive/prompts.py": "System prompt carrying the command-language contract",
+    "scubadive/protocol.py": "Scubadive v1 event tuples, 65,536-byte frames, decoder",
+    "scubadive/server.py": "Threaded HTTP engine over Session",
+    "scubadive/session.py": "Model to commands to executor loop with picture feedback",
+    "scubadive/store.py": "SQLite task store with locked public methods",
+    "scubadive/codec.py": "PCM/Opus checks, Annex B parsing, frame-token estimate",
+    "scubadive/platforms/__init__.py": "Platform detection and factory",
+    "scubadive/platforms/base.py": "Platform protocol, capabilities, MemoryPlatform",
+    "scubadive/platforms/macos.py": "Quartz events with screencapture and osascript fallbacks",
+    "scubadive/platforms/linux.py": "ydotool and grim on Wayland, xdotool on X11",
+    "scubadive/platforms/wsl.py": "PowerShell and User32 interop",
+    "scubadive/platforms/windows.py": "Windows capability profile over the WSL backend",
 }
 
 GRAMMAR = [
@@ -212,7 +212,7 @@ GRAMMAR = [
 
 def count_test_functions() -> int:
     total = 0
-    for path in sorted((ROOT / "skydive" / "tests").glob("test_*.py")):
+    for path in sorted((ROOT / "scubadive" / "tests").glob("test_*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in tree.body:
             if isinstance(
@@ -226,7 +226,7 @@ def module_inventory() -> tuple[list[dict[str, Any]], int, int]:
     modules: list[dict[str, Any]] = []
     pkg_lines = 0
     test_lines = 0
-    for path in sorted((ROOT / "skydive").rglob("*.py")):
+    for path in sorted((ROOT / "scubadive").rglob("*.py")):
         rel = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
         lines = len(text.splitlines())
@@ -780,7 +780,7 @@ def page_shell(
     nav = f"""
 <header class="site-header">
   <div class="container">
-    <a class="wordmark" href="{root}index.html" aria-label="Skydive home">{FAVICON_SVG}<span>Skydive</span></a>
+    <a class="wordmark" href="{root}index.html" aria-label="Scubadive home">{FAVICON_SVG}<span>Scubadive</span></a>
     <nav class="primary-nav" aria-label="Primary">
       <a href="{root}index.html#language">Language</a>
       <a href="{root}index.html#inside">Inside</a>
@@ -795,7 +795,7 @@ def page_shell(
     footer = f"""
 <footer class="site-footer">
   <div class="container">
-    <p>Clean-room rebuild. MIT licensed. Built from this repository by <code>tools/build_site.py</code>.</p>
+    <p>Scubadive, a clean-room desktop computer-use agent. MIT licensed. Built from this repository by <code>tools/build_site.py</code>.</p>
     <nav aria-label="Footer">
       <a href="{REPO_URL}" target="_blank" rel="noopener">Repository</a>
       <a href="{root}docs/protocol.html">Protocol</a>
@@ -952,8 +952,8 @@ def build_index(
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1>Skydive<span class="mark" aria-hidden="true"></span></h1>
-      <p>A clean-room Python {html.escape(python_req)} rebuild of the macOS desktop computer-use agent: line-based desktop commands, an offline-testable executor, and any model you supply.</p>
+      <h1>Scubadive<span class="mark" aria-hidden="true"></span></h1>
+      <p>A clean-room Python {html.escape(python_req)} desktop computer-use agent: line-based desktop commands, an offline-testable executor, and any model you supply.</p>
       <div class="hero-actions">
         <a class="btn" href="#run">Run the bench</a>
         <a class="btn btn--quiet" href="docs/protocol.html">Read the protocol</a>
@@ -1079,7 +1079,7 @@ def build_index(
     <div class="lang-grid">
       <div>
         <dl class="limits">{limits_html}</dl>
-        <p class="grammar-note">Limits come from <code>skydive.commands</code>, <code>skydive.drawings</code>, and <code>skydive.protocol</code>. Errors mirror the shipped app word for word.</p>
+        <p class="grammar-note">Limits come from <code>scubadive.commands</code>, <code>scubadive.drawings</code>, and <code>scubadive.protocol</code>. Errors mirror the original app word for word.</p>
       </div>
       <div>
         <div class="grammar-tabs" role="tablist" aria-label="Command groups">{"".join(grammar_tabs)}</div>
@@ -1118,7 +1118,7 @@ def build_index(
 
     # Evidence section
     identity_rows = [
-        ("App", "Skydive.app inside ChatGPT.app/Contents/Resources"),
+        ("Original app", "Skydive.app inside ChatGPT.app/Contents/Resources"),
         ("Bundle ID", "com.openai.sky.dive"),
         ("Version", "26.1214.1002552 (build 1002552)"),
         ("Mach-O", "18.3 MB, arm64, Swift + AppKit/SwiftUI/Metal"),
@@ -1145,8 +1145,8 @@ def build_index(
 <section class="section section--invert" id="evidence" aria-labelledby="evidence-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="evidence-title">Built from the shipped app, then rebuilt clean.</h2>
-      <p>FINDINGS.md records the reverse-engineered contract. The package follows it with original code, and every figure on this page is measured from the tree.</p>
+      <h2 id="evidence-title">Grounded in the original app, rebuilt clean.</h2>
+      <p>FINDINGS.md records the reverse-engineered contract for the original Mac app. Scubadive follows it with original code, and every figure on this page is measured from the tree.</p>
     </div>
     <div class="evidence-grid">
       <div>
@@ -1163,10 +1163,10 @@ def build_index(
 """
 
     # Run section
-    clone_cmd = f"git clone {REPO_URL}.git\ncd reskydive\npython3 -m pytest skydive/tests -q\npython3 -m skydive platforms"
-    parse_cmd = "python3 -m skydive parse 'move 10,20\\nclick'\npython3 -m skydive exec --platform memory $'move 10,10\\nclick'"
+    clone_cmd = f"git clone {REPO_URL}.git\ncd scubadive\npython3 -m pytest scubadive/tests -q\npython3 -m scubadive platforms"
+    parse_cmd = "python3 -m scubadive parse 'move 10,20\\nclick'\npython3 -m scubadive exec --platform memory $'move 10,10\\nclick'"
     config_cmd = """# copy examples/config.toml, then:
-python3 -m skydive --config examples/config.toml run --model echo --platform memory "open the report\"""".strip()
+python3 -m scubadive --config examples/config.toml run --model echo --platform memory "open the report\"""".strip()
     config_toml = """default_model = "local"
 
 [[models]]
@@ -1176,7 +1176,7 @@ provider = "openai-compatible"
 model = "qwen2.5-vl:7b"
 base_url = "http://localhost:11434/v1"
 api_key_env = "OLLAMA_API_KEY" """.strip()
-    serve_cmd = """python3 -m skydive serve --port 8765 --platform memory
+    serve_cmd = """python3 -m scubadive serve --port 8765 --platform memory
 
 curl -s -X POST http://127.0.0.1:8765/v1/session \\
   -H 'Content-Type: application/json' -d '{}'""".strip()
@@ -1184,7 +1184,7 @@ curl -s -X POST http://127.0.0.1:8765/v1/session \\
 <section class="section" id="run" aria-labelledby="run-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="run-title">Four steps from clone to running loop.</h2>
+      <h2 id="run-title">Four steps from clone to a running Scubadive loop.</h2>
       <p>Python {html.escape(python_req)} is the only requirement. Tests, the memory platform, and the echo model run offline; ffmpeg and PyObjC are optional.</p>
     </div>
     <div class="run-grid">
@@ -1250,8 +1250,8 @@ curl -s -X POST http://127.0.0.1:8765/v1/session \\
 """
     body = hero + language + inside + evidence + run + wiki
     return page_shell(
-        title="Skydive: clean-room desktop computer-use agent in Python",
-        description="A clean-room Python rebuild of the Skydive macOS desktop computer-use agent: line-based commands, an offline-testable executor, pluggable models, and cross-platform backends.",
+        title="Scubadive: clean-room desktop computer-use agent in Python",
+        description="A clean-room Python desktop computer-use agent: line-based commands, an offline-testable executor, pluggable models, and cross-platform backends.",
         body=body,
         out_rel="index.html",
     )
@@ -1318,8 +1318,8 @@ def build_site_outputs() -> dict[str, bytes]:
   </article>
 </div>"""
         html_doc = page_shell(
-            title=f"{re.sub(r'[*`]', '', title_line)} | Skydive wiki",
-            description=descriptions.get(page, "Skydive LLM wiki page"),
+            title=f"{re.sub(r'[*`]', '', title_line)} | Scubadive wiki",
+            description=descriptions.get(page, "Scubadive LLM wiki page"),
             body=f'<main id="main">{body}</main>',
             out_rel=out_rel,
         )
@@ -1343,7 +1343,7 @@ def build_site_outputs() -> dict[str, bytes]:
   </article>
 </div>"""
         html_doc = page_shell(
-            title=f"{re.sub(r'[*`]', '', title_line)} | Skydive",
+            title=f"{re.sub(r'[*`]', '', title_line)} | Scubadive",
             description=label,
             body=f'<main id="main">{body}</main>',
             out_rel=out_rel,

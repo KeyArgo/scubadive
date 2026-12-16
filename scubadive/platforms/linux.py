@@ -224,7 +224,7 @@ class LinuxPlatform:
                 if out.returncode == 0:
                     png = out.stdout
             elif shutil.which("scrot"):
-                tmp = "/tmp/skydive-shot.png"
+                tmp = "/tmp/scubadive-shot.png"
                 out = _run(["scrot", tmp], timeout=15)
                 if out.returncode == 0:
                     try:

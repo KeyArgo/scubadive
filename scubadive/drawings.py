@@ -1,6 +1,6 @@
 """Glass drawings and ink layers (annotations).
 
-Mirrors Skydive's DesktopControl drawing model: each drawing is a node with a
+Mirrors the original DesktopControl drawing model: each drawing is a node with a
 kind (platter, rect, line, polyline, circle, arc, label), geometry in picture
 pixels, styling, and an optional unique id. Drawings live on the desktop or on
 an attached canvas window (at most 32 canvases). Ink strokes are kept as a

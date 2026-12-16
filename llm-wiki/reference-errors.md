@@ -5,13 +5,13 @@ module, with line numbers. These are the user-visible error strings
 that the executor, parser, drawing store, protocol, and model layers
 produce; tests assert many of them verbatim.
 
-## `skydive.codec`
+## `scubadive.codec`
 
-- L37: `Skydive audio requires 48 kHz stereo PCM.`
+- L37: `Scubadive audio requires 48 kHz stereo PCM.`
 - L47: `ffmpeg is required for Opus encoding`
 - L85: `ffmpeg is required for Opus decoding`
 
-## `skydive.commands`
+## `scubadive.commands`
 
 - L166: `Invalid quoting: {exc}`
 - L173: `Invalid {what} {text!r}.`
@@ -112,12 +112,12 @@ produce; tests assert many of them verbatim.
 - L888: `Start with an absolute point.`
 - L892: `Unknown ink tool.`
 - L894: `Start with an absolute point.`
-- L905: `Expected a Skydive app command.`
+- L905: `Expected a Scubadive app command.`
 - L931: `Use text TEXT.`
 - L959: `Use task activate|dismiss|finish TASK_ID.`
 - L968: `Unknown symbolic hotkey.`
 - L972: `Missing hotkey.`
-- L982: `Expected a Skydive app command.`
+- L982: `Expected a Scubadive app command.`
 - L999: `Absolute mouse coordinates must be within the picture. Use + or - in move for relative offsets.`
 - L1005: `Absolute mouse coordinates must be within the picture. Use + or - in move for relative offsets.`
 - L1010: `Use confirm MILLISECONDS X,Y with absolute picture coordinates.`
@@ -128,11 +128,11 @@ produce; tests assert many of them verbatim.
 - L1039: `Coordinates and circle radius must be inside the picture.`
 - L1060: `input exceeds 8192-byte limit`
 
-## `skydive.config`
+## `scubadive.config`
 
 - L112: `unknown model {wanted!r}`
 
-## `skydive.drawings`
+## `scubadive.drawings`
 
 - L164: `Canvas list exceeds 32 entries.`
 - L206: `Unknown canvas {canvas_id!r}.`
@@ -149,10 +149,10 @@ produce; tests assert many of them verbatim.
 - L399: `Start with an absolute point.`
 - L417: `Unknown ink command {action!r}.`
 
-## `skydive.executor`
+## `scubadive.executor`
 
 - L134: `Skipped command without a current display picture.`
-- L143: `Unsupported Skydive command {cmd.name}.`
+- L143: `Unsupported Scubadive command {cmd.name}.`
 - L217: `Mouse move must end within a display.`
 - L218: `Absolute mouse coordinates must be within the picture. Use + or - in move for relative offsets.`
 - L272: `Mouse button is already held.`
@@ -168,12 +168,12 @@ produce; tests assert many of them verbatim.
 - L403: `Use release before text when any keys or modifiers are held.`
 - L407: `Oversized text command.`
 - L411: `The remote keyboard layout is not available for text. Use text for literal characters.`
-- L419: `Symbolic hotkeys are disabled. Enable them in Skydive Settings for the local Mac.`
+- L419: `Symbolic hotkeys are disabled. Enable them in Scubadive Settings for the local Mac.`
 - L423: `Use release before a symbolic hotkey when keys or mouse buttons are held.`
 - L454: `The confirm command requires the local Mac.`
 - L456: `Use release before confirm.`
 
-## `skydive.geometry`
+## `scubadive.geometry`
 
 - L52: `unknown color {token!r}`
 - L60: `invalid drawing id {token!r}`
@@ -183,48 +183,48 @@ produce; tests assert many of them verbatim.
 - L107: `expected X,Y, got {token!r}`
 - L112: `invalid relative coordinates {token!r}`
 
-## `skydive.models`
+## `scubadive.models`
 
-- L149: `model HTTP {exc.code}: {detail}`
-- L151: `model connection failed: {exc.reason}`
-- L155: `unexpected model response: {payload!r}`
-- L167: `command model has no command`
-- L190: `command model failed: {exc}`
-- L192: `command model exited {proc.returncode}: {proc.stderr.decode('utf-8', 'replace')[:500]}`
-- L207: `script model has no callable`
-- L230: `unknown model {model_id!r}`
-- L244: `unknown model provider {spec.provider!r}`
+- L160: `model HTTP {exc.code}: {detail}`
+- L162: `model connection failed: {exc.reason}`
+- L166: `unexpected model response: {payload!r}`
+- L180: `command model has no command`
+- L203: `command model failed: {exc}`
+- L205: `command model exited {proc.returncode}: {proc.stderr.decode('utf-8', 'replace')[:500]}`
+- L220: `script model has no callable`
+- L243: `unknown model {model_id!r}`
+- L257: `unknown model provider {spec.provider!r}`
 
-## `skydive.platforms.__init__`
+## `scubadive.platforms.__init__`
 
 - L72: `unknown platform {name!r}`
 
-## `skydive.platforms.linux`
+## `scubadive.platforms.linux`
 
 - L334: `key {key!r} is unavailable in the current keyboard layout. Use text for literal text.`
 
-## `skydive.platforms.macos`
+## `scubadive.platforms.macos`
 
 - L338: `key {key!r} is unavailable in the current keyboard layout. Use text for literal text.`
 
-## `skydive.platforms.wsl`
+## `scubadive.platforms.wsl`
 
 - L200: `key {key!r} is unavailable in the current keyboard layout. Use text for literal text.`
 
-## `skydive.protocol`
+## `scubadive.protocol`
 
 - L82: `oversized`
-- L86: `invalid_json`
-- L88: `oversized`
-- L92: `invalid_json`
-- L94: `invalid_event`
-- L134: `invalid_event`
+- L88: `invalid_json`
+- L92: `oversized`
+- L96: `invalid_json`
+- L100: `invalid_event`
+- L148: `invalid_event`
 
-## `skydive.session`
+## `scubadive.session`
 
-- L143: `Skydive session closed.`
+- L143: `Scubadive session closed.`
 
-## `skydive.store`
+## `scubadive.store`
 
 - L250: `Invalid task ID {task_id}.`
 - L266: `Invalid task ID {task_id}.`

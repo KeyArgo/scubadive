@@ -45,7 +45,7 @@
     const toggle = $("#theme-toggle");
     const stored = (() => {
       try {
-        return localStorage.getItem("skydive-theme");
+        return localStorage.getItem("scubadive-theme");
       } catch {
         return null;
       }
@@ -63,7 +63,7 @@
       }
       if (persist) {
         try {
-          localStorage.setItem("skydive-theme", theme);
+          localStorage.setItem("scubadive-theme", theme);
         } catch {
           /* Storage can be unavailable on file:// or private mode. */
         }

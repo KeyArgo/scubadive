@@ -1,15 +1,15 @@
-# Skydive clean-room protocol contract
+# Scubadive clean-room protocol contract
 
-This document describes the observable contract re-implemented by `skydive/`
+This document describes the observable contract re-implemented by `scubadive/`
 from the findings in `../FINDINGS.md`.
 
-## 1. Wire events ("Skydive v1")
+## 1. Wire events ("Scubadive v1")
 
 Events are UTF-8 JSON objects with a required `type` field; one event per
 data-channel message, max 65,536 bytes. Optional fields: `event_id`,
 `observed_at_ntp_ms`.
 
-Client -> engine (`skydive.protocol.CLIENT_EVENTS`):
+Client -> engine (`scubadive.protocol.CLIENT_EVENTS`):
 
 | Event | Meaning |
 | --- | --- |
@@ -27,7 +27,7 @@ Client -> engine (`skydive.protocol.CLIENT_EVENTS`):
 | `annotations.clear` | Clear drawings and ink. |
 | `audio_clear` | Clear audio buffer (also sent as `{"type":"audio_clear"}`). |
 
-Engine -> client (`skydive.protocol.SERVER_EVENTS`):
+Engine -> client (`scubadive.protocol.SERVER_EVENTS`):
 
 | Event | Meaning |
 | --- | --- |
@@ -204,7 +204,7 @@ inspect
 
 The `echo` model is the default when no models are configured.
 
-## 5. Local task store (`skydive.store.TaskStore`)
+## 5. Local task store (`scubadive.store.TaskStore`)
 
 SQLite schema modelled on `primary.sqlite3` v2: `state`, `pending`, `tasks`,
 `files`, `file_task_refs`, `history_items`, `file_item_refs`, `history_blobs`,
@@ -215,7 +215,7 @@ activated, deactivated, last_accessed, hidden, source, submission_id, reason`.
 States: `active`, `queued`, `done`. History item ids are
 `session1/window0/item000002`.
 
-## 6. HTTP engine (`skydive.server`)
+## 6. HTTP engine (`scubadive.server`)
 
 | Method | Path | Body / response |
 | --- | --- | --- |
@@ -228,7 +228,7 @@ States: `active`, `queued`, `done`. History item ids are
 
 ## 7. Platforms
 
-`skydive.platforms.get_platform(name)`:
+`scubadive.platforms.get_platform(name)`:
 
 * `macos` – Quartz/PyObjC when present, otherwise screencapture/osascript/pbcopy.
 * `linux` – ydotool/grim for Wayland (Omarchy/Hyprland), xdotool/X11 fallback.
@@ -237,5 +237,5 @@ States: `active`, `queued`, `done`. History item ids are
 * `windows` – same User32 interop as WSL, native Windows capability profile.
 * `memory` – deterministic in-memory platform for tests and offline demos.
 
-`detect_platform()` uses `SKYDIVE_PLATFORM`, then `sys.platform` and WSL
+`detect_platform()` uses `SCUBADIVE_PLATFORM`, then `sys.platform` and WSL
 detection (`WSL_DISTRO_NAME` or "microsoft" in `/proc/version`).

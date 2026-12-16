@@ -32,9 +32,9 @@ def pcm_bytes_to_monotonic_ms(num_bytes: int) -> float:
 
 
 def require_stereo_48k(sample_rate: int, channels: int) -> None:
-    """Mirror the app's check: 'Skydive audio requires 48 kHz stereo PCM.'"""
+    """Require 48 kHz stereo PCM, the app's capture format."""
     if sample_rate != SAMPLE_RATE or channels != CHANNELS:
-        raise MediaError("Skydive audio requires 48 kHz stereo PCM.")
+        raise MediaError("Scubadive audio requires 48 kHz stereo PCM.")
 
 
 def opus_available() -> bool:

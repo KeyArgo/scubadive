@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from skydive.platforms import detect_platform, get_platform
-from skydive.platforms.base import MemoryPlatform
+from scubadive.platforms import detect_platform, get_platform
+from scubadive.platforms.base import MemoryPlatform
 
 
 def test_get_platform_memory():
@@ -14,9 +14,9 @@ def test_get_platform_memory():
 
 
 def test_detect_platform_override(monkeypatch):
-    monkeypatch.setenv("SKYDIVE_PLATFORM", "memory")
+    monkeypatch.setenv("SCUBADIVE_PLATFORM", "memory")
     assert detect_platform() == "memory"
-    monkeypatch.delenv("SKYDIVE_PLATFORM")
+    monkeypatch.delenv("SCUBADIVE_PLATFORM")
     assert detect_platform() in ("macos", "linux", "windows", "wsl", "memory")
 
 

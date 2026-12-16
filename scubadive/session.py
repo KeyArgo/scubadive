@@ -1,4 +1,4 @@
-"""The Skydive session loop: model -> commands -> executor -> picture -> model.
+"""The Scubadive session loop: model -> commands -> executor -> picture -> model.
 
 A Session holds a ChatModel, a Platform, a DesktopExecutor, a Config and a
 TaskStore. `send(text)` appends the user message, asks the model for a reply,
@@ -140,7 +140,7 @@ class Session:
         the model is re-prompted with the fresh picture, up to max_steps turns.
         """
         if self.stopped:
-            raise SessionError("Skydive session closed.")
+            raise SessionError("Scubadive session closed.")
         self._emit("input.text.append", text=text)
         self.history.append(ChatMessage(role="user", content=text, image=image))
         self.store.append_history("user_text", {"text": text})

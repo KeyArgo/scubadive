@@ -1,9 +1,9 @@
 import pytest
 
-from skydive.commands import parse_command
-from skydive.executor import DesktopExecutor, ExecutorError
-from skydive.geometry import Picture
-from skydive.platforms.base import MemoryPlatform
+from scubadive.commands import parse_command
+from scubadive.executor import DesktopExecutor, ExecutorError
+from scubadive.geometry import Picture
+from scubadive.platforms.base import MemoryPlatform
 
 PIC = Picture(1920, 1080)
 
@@ -36,7 +36,9 @@ def test_click_dismisses_annotation(env):
     res = ex.execute(parse_command("click"), PIC)
     assert res.detail.get("message") == "Dismissed annotation."
     assert ex.drawings.nodes == []
-    assert ("click", "left", 1) not in [(e[0], e[1], e[2]) for e in platform.events if e[0] == "click"]
+    assert ("click", "left", 1) not in [
+        (e[0], e[1], e[2]) for e in platform.events if e[0] == "click"
+    ]
 
 
 def test_hold_release_state(env):
@@ -98,14 +100,22 @@ def test_confirm_requires_local(env):
 
 def test_reply_skips_rest_on_error(env):
     platform, ex = env
-    cmds = [parse_command("move 10,10"), parse_command("press command+c"),
-            parse_command("hold command"), parse_command("move 20,20")]
+    cmds = [
+        parse_command("move 10,10"),
+        parse_command("press command+c"),
+        parse_command("hold command"),
+        parse_command("move 20,20"),
+    ]
     # hold command after press is fine; make an error with a second hold
     ex.execute(parse_command("hold shift"), PIC)
     results = ex.execute_reply(cmds, PIC)
     assert results[0].ok and results[1].ok and results[2].ok and results[3].ok
     ex.execute(parse_command("release"), PIC)
-    cmds = [parse_command("hold shift"), parse_command("hold shift"), parse_command("click")]
+    cmds = [
+        parse_command("hold shift"),
+        parse_command("hold shift"),
+        parse_command("click"),
+    ]
     results = ex.execute_reply(cmds, PIC)
     assert [r.ok for r in results] == [True, False, False]
     assert "skipped" in results[2].detail
@@ -166,7 +176,7 @@ def test_drawing_id_conflict_across_canvas(env):
     platform, ex = env
     ex.execute(parse_command("platter 10,10,100,100 id box"), PIC)
     ex.drawings.add_canvas("c1")
-    from skydive.drawings import DrawingError
+    from scubadive.drawings import DrawingError
 
     with pytest.raises(DrawingError):
         ex.drawings.apply_command(parse_command("rect 0,0,10,10 id box"), "c1")
@@ -179,7 +189,7 @@ def test_hangup_sets_stopped(env):
 
 
 def test_negative_relative_move():
-    from skydive.geometry import parse_coord_pair
+    from scubadive.geometry import parse_coord_pair
 
     assert parse_coord_pair("-10,-5") == ("rel", -10.0, -5.0)
     platform, ex = env = (MemoryPlatform(), None)

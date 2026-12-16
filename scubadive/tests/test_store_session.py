@@ -1,12 +1,12 @@
 import pytest
 
-from skydive.config import Config, ModelSpec
-from skydive.geometry import Picture
-from skydive.models import ChatMessage
-from skydive.platforms.base import MemoryPlatform
-from skydive.protocol import WireEvent, ProtocolError, computer_commands, event
-from skydive.session import Session
-from skydive.store import TaskStore, TaskStoreError
+from scubadive.config import Config, ModelSpec
+from scubadive.geometry import Picture
+from scubadive.models import ChatMessage
+from scubadive.platforms.base import MemoryPlatform
+from scubadive.protocol import WireEvent, ProtocolError, computer_commands, event
+from scubadive.session import Session
+from scubadive.store import TaskStore, TaskStoreError
 
 
 def test_task_store_lifecycle():
@@ -32,9 +32,9 @@ def test_task_store_lifecycle():
 def test_task_store_notes_memory():
     store = TaskStore()
     store.set_note(0, "preferences.md", "likes dark mode")
-    store.set_note(0, "memory.md", "name is Skydiver")
+    store.set_note(0, "memory.md", "name is Scuba")
     store.set_note(1, "notes.md", "task note")
-    assert store.get_note(0, "memory.md") == "name is Skydiver"
+    assert store.get_note(0, "memory.md") == "name is Scuba"
     assert len(store.list_notes(0)) == 2
     assert len(store.list_notes()) == 3
     store.clear_memory()
@@ -63,7 +63,7 @@ def test_protocol_event_roundtrip():
 
 
 def test_protocol_event_directions():
-    from skydive.protocol import CLIENT_EVENTS, SERVER_EVENTS
+    from scubadive.protocol import CLIENT_EVENTS, SERVER_EVENTS
 
     assert "session.history" in SERVER_EVENTS
     assert "session.history" not in CLIENT_EVENTS
@@ -152,7 +152,7 @@ def test_session_parse_error_skips():
 
 
 def test_session_model_error():
-    from skydive.models import ModelError
+    from scubadive.models import ModelError
 
     class Failing:
         spec = ModelSpec(id="f", provider="script")

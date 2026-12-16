@@ -1,13 +1,13 @@
 # Platforms
 
-`skydive/platforms/` defines one `Platform` protocol (`base.py`) and five
+`scubadive/platforms/` defines one `Platform` protocol (`base.py`) and five
 backends. Selection: explicit `--platform` / `Config.platform` /
-`SKYDIVE_PLATFORM`, else `detect_platform()`.
+`SCUBADIVE_PLATFORM`, else `detect_platform()`.
 
 ## Detection (`platforms/__init__.py`)
 
 ```
-SKYDIVE_PLATFORM env  -> that name
+SCUBADIVE_PLATFORM env  -> that name
 sys.platform darwin   -> macos
 sys.platform win*     -> windows
 WSL_DISTRO_NAME env or "microsoft" in /proc/version -> wsl
@@ -109,6 +109,6 @@ offline demos, and `--platform memory`.
 
 ## Testing platforms
 
-`python3 -m skydive platforms` lists all five backends with display counts
+`python3 -m scubadive platforms` lists all five backends with display counts
 and capability flags and marks the detected one with `*`.
-Tests (`skydive/tests/test_platforms.py`) exercise each backend in dry-run mode.
+Tests (`scubadive/tests/test_platforms.py`) exercise each backend in dry-run mode.

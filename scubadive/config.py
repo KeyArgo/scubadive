@@ -15,8 +15,8 @@ from typing import Any
 class ModelSpec:
     """One user-defined model option.
 
-    `id` is the option name shown to users (like "fast" in Skydive's
-    skydive.startupModels); `model` is the upstream model or command.
+    `id` is the option name shown to users (like "fast" in the app's
+    startupModels); `model` is the upstream model or command.
     """
 
     id: str
@@ -45,7 +45,7 @@ class Config:
     default_model: str = "echo"
     models: list[ModelSpec] = field(default_factory=list)
     data_dir: Path = field(default_factory=lambda: default_data_dir())
-    # Command-language limits (cf. Skydive's 10 MiB offer / 8192-byte input limits).
+    # Command-language limits (cf. the app's 10 MiB offer / 8192-byte input limits).
     max_command_bytes: int = 8192
     max_reply_bytes: int = 10 * 1024 * 1024
     # Drawing size limits described in the drawing instructions.
@@ -71,8 +71,8 @@ class Config:
     def load(cls, path: "str | Path | None" = None) -> "Config":
         """Load config from JSON or TOML (or the default config directory)."""
         if path is None:
-            path = os.environ.get("SKYDIVE_CONFIG") or (
-                Path.home() / ".config" / "skydive" / "config.toml"
+            path = os.environ.get("SCUBADIVE_CONFIG") or (
+                Path.home() / ".config" / "scubadive" / "config.toml"
             )
         p = Path(path)
         if not p.exists():
@@ -112,7 +112,7 @@ class Config:
         raise KeyError(f"unknown model {wanted!r}")
 
     def store_path(self) -> Path:
-        return Path(self.data_dir) / "skydive.sqlite3"
+        return Path(self.data_dir) / "scubadive.sqlite3"
 
 
 def field_names(dc: Any) -> set[str]:
@@ -120,7 +120,7 @@ def field_names(dc: Any) -> set[str]:
 
 
 def default_data_dir() -> Path:
-    env = os.environ.get("SKYDIVE_DATA_DIR")
+    env = os.environ.get("SCUBADIVE_DATA_DIR")
     if env:
         return Path(env)
-    return Path.home() / ".local" / "share" / "skydive"
+    return Path.home() / ".local" / "share" / "scubadive"

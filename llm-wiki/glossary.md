@@ -2,11 +2,12 @@
 
 | Term | Meaning |
 | --- | --- |
-| **Skydive** | The macOS desktop computer-use agent this repo re-implements (`com.openai.sky.dive`) |
+| **Scubadive** | This clean-room desktop computer-use agent project |
+| **Original app** | The shipped macOS agent this repo re-implements (`com.openai.sky.dive`) |
 | **Reply** | Model output containing line-based desktop commands |
 | **Picture** | Current screen frame in points; the coordinate space for commands |
 | **Picture points / pixels** | Units for coordinates and drawing sizes (same units for click coordinates) |
-| **Command** | `skydive.commands.Command` flat dataclass for one parsed line |
+| **Command** | `scubadive.commands.Command` flat dataclass for one parsed line |
 | **parse_reply** | Lenient parser: returns valid prefix + first error; enforces 8192-byte limit |
 | **parse_commands** | Strict parser: raises `CommandError` on the first bad line |
 | **Executor** | `DesktopExecutor`; runs commands and tracks holds, confirmations, screenshots |
@@ -21,9 +22,9 @@
 | **Preset speed** | `deliberate` 600, `balanced` 1200, `fast` 3000 points/second |
 | **ModelSpec** | User-defined model option (provider, endpoint, model, key, temperature, command, extra) |
 | **Provider** | Model transport: `echo`, `openai-compatible`, `command`, `script` |
-| **Session** | One model -> commands -> executor -> picture loop (`skydive.session.Session`) |
+| **Session** | One model -> commands -> executor -> picture loop (`scubadive.session.Session`) |
 | **SessionEvent** | Event emitted by `Session` (`input.text.append`, `computer.commands`, ...) |
-| **Skydive v1** | Wire event protocol; JSON events with `type`, max 65,536 bytes |
+| **Scubadive v1** | Wire event protocol; JSON events with `type`, max 65,536 bytes |
 | **CLIENT_EVENTS / SERVER_EVENTS** | Event vocabularies, client -> engine vs engine -> client |
 | **TaskStore** | SQLite-backed store modelled on `primary.sqlite3` v2 |
 | **Task record** | JSON blob with id, title, state (active/queued/done), request, timestamps, hidden |

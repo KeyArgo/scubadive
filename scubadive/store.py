@@ -1,4 +1,4 @@
-"""Local task store (SQLite), modelled on Skydive's primary.sqlite3 v2 schema.
+"""Local task store (SQLite), modelled on the original primary.sqlite3 v2 schema.
 
 Tables: state, pending, tasks, files, file_task_refs, history_items,
 history_blobs, history_session, file_item_refs. Also a separate simple notes

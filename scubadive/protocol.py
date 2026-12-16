@@ -1,4 +1,4 @@
-"""Skydive v1 wire protocol event vocabulary.
+"""Scubadive v1 wire protocol event vocabulary.
 
 Events are JSON objects with a `type` field. The vocabulary mirrors the
 observed app-server event names; this module provides constructors, validation
@@ -48,7 +48,7 @@ SERVER_EVENTS = (
 
 
 class ProtocolError(Exception):
-    """Raised for an invalid Skydive v1 event."""
+    """Raised for an invalid Scubadive v1 event."""
 
     def __init__(self, code: str, message: str):
         super().__init__(message)
@@ -79,20 +79,32 @@ class WireEvent:
     def decode(cls, data: bytes | str) -> "WireEvent":
         if isinstance(data, bytes):
             if len(data) > MAX_EVENT_BYTES:
-                raise ProtocolError("oversized", "Skydive event exceeds 65,536 bytes.")
+                raise ProtocolError(
+                    "oversized", "Scubadive event exceeds 65,536 bytes."
+                )
             try:
                 data = data.decode("utf-8")
             except UnicodeDecodeError as exc:
-                raise ProtocolError("invalid_json", "Skydive event contains invalid JSON.") from exc
+                raise ProtocolError(
+                    "invalid_json", "Scubadive event contains invalid JSON."
+                ) from exc
         elif len(data.encode("utf-8")) > MAX_EVENT_BYTES:
-            raise ProtocolError("oversized", "Skydive event exceeds 65,536 bytes.")
+            raise ProtocolError("oversized", "Scubadive event exceeds 65,536 bytes.")
         try:
             obj = json.loads(data)
         except json.JSONDecodeError as exc:
-            raise ProtocolError("invalid_json", "Skydive event contains invalid JSON.") from exc
+            raise ProtocolError(
+                "invalid_json", "Scubadive event contains invalid JSON."
+            ) from exc
         if not isinstance(obj, dict) or not isinstance(obj.get("type"), str):
-            raise ProtocolError("invalid_event", "Skydive event does not match the v1 protocol.")
-        payload = {k: v for k, v in obj.items() if k not in ("type", "event_id", "observed_at_ntp_ms")}
+            raise ProtocolError(
+                "invalid_event", "Scubadive event does not match the v1 protocol."
+            )
+        payload = {
+            k: v
+            for k, v in obj.items()
+            if k not in ("type", "event_id", "observed_at_ntp_ms")
+        }
         return cls(
             type=obj["type"],
             payload=payload,
@@ -129,7 +141,9 @@ def telemetry_report(**fields: Any) -> WireEvent:
     return event("telemetry.report", **fields)
 
 
-def task_event(action: str, task_id: str = "", reason: str = "", **fields: Any) -> WireEvent:
+def task_event(
+    action: str, task_id: str = "", reason: str = "", **fields: Any
+) -> WireEvent:
     if action not in ("activate", "dismiss", "finish"):
         raise ProtocolError("invalid_event", f"Unsupported task action {action!r}.")
     return event(f"task.{action}", taskID=task_id, reason=reason, **fields)
@@ -143,7 +157,9 @@ class EventDecoder:
         self.unsupported: list[str] = []
         self.errors: list[ProtocolError] = []
 
-    def decode_line(self, line: str, known_types: Optional[Iterable[str]] = None) -> Optional[WireEvent]:
+    def decode_line(
+        self, line: str, known_types: Optional[Iterable[str]] = None
+    ) -> Optional[WireEvent]:
         try:
             ev = WireEvent.decode(line)
         except ProtocolError as exc:

@@ -19,18 +19,18 @@ It is plain Markdown, deterministic, and regenerable.
 ## Ground rules for agents editing this repo
 
 - **Do not change error strings casually.** They mirror the original app and
-  are asserted in `skydive/tests/`. See `reference-errors.md`.
+  are asserted in `scubadive/tests/`. See `reference-errors.md`.
 - **Keep it stdlib-only** (`pyproject.toml` has `dependencies = []`). Optional
   external tools (`ffmpeg`, `screencapture`, `osascript`, `ydotool`, `grim`,
   `powershell.exe`, PyObjC) must have graceful fallbacks.
 - **No OpenAI code or assets.** Behavior and wording follow `FINDINGS.md` and
   `docs/PROTOCOL.md`.
 - **Not a git repo upstream of you?** Check `git status` before edits; the
-  repo is hosted at `scubamount/reskydive`.
+  repo is hosted at `scubamount/scubadive`.
 - **Run before finishing**:
   ```sh
-  python3 -m pytest skydive/tests -q
-  python3 -m compileall -q skydive
+  python3 -m pytest scubadive/tests -q
+  python3 -m compileall -q scubadive
   python3 tools/build_wiki.py --check
   ```
 - **If you change the CLI, config dataclasses, event tuples, schema, error

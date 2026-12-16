@@ -1,6 +1,6 @@
 # Reference: wire events
 
-Skydive v1 JSON event vocabulary from `skydive.protocol`.
+Scubadive v1 JSON event vocabulary from `scubadive.protocol`.
 
 - `MAX_EVENT_BYTES` = 65536 bytes
 - Event shape: JSON object with string `type`; optional `event_id`, `observed_at_ntp_ms`.
@@ -52,6 +52,6 @@ Skydive v1 JSON event vocabulary from `skydive.protocol`.
 ## Implementation notes
 
 - `WireEvent.decode` rejects payloads larger than 65,536 bytes with
-  `ProtocolError("oversized", "Skydive event exceeds 65,536 bytes.")`.
+  `ProtocolError("oversized", "Scubadive event exceeds 65,536 bytes.")`.
 - Invalid JSON yields `invalid_json`; a JSON value without a string `type`
   yields `invalid_event`.

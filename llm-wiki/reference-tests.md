@@ -1,11 +1,11 @@
 # Reference: tests
 
 Generated inventory of test modules and test functions under
-`skydive/tests/`. Run them with `python3 -m pytest skydive/tests -q`.
+`scubadive/tests/`. Run them with `python3 -m pytest scubadive/tests -q`.
 Total tests: **91**
 
 
-## `skydive/tests/test_cli_server.py` (9 tests)
+## `scubadive/tests/test_cli_server.py` (9 tests)
 
 - `test_cli_platforms`
 - `test_cli_models`
@@ -17,7 +17,7 @@ Total tests: **91**
 - `test_cli_run_echo`
 - `test_server_endpoints`
 
-## `skydive/tests/test_codec_drawings_protocol.py` (11 tests)
+## `scubadive/tests/test_codec_drawings_protocol.py` (11 tests)
 
 - `test_pcm_duration_and_48k_check`
 - `test_annex_b_parsing`
@@ -31,7 +31,7 @@ Total tests: **91**
 - `test_ink_errors`
 - `test_protocol_helpers_and_decoder`
 
-## `skydive/tests/test_commands.py` (17 tests)
+## `scubadive/tests/test_commands.py` (17 tests)
 
 - `test_move_absolute_and_relative`
 - `test_move_invalid_speed`
@@ -51,7 +51,7 @@ Total tests: **91**
 - `test_parse_commands_max_bytes`
 - `test_geometry_helpers`
 
-## `skydive/tests/test_executor.py` (22 tests)
+## `scubadive/tests/test_executor.py` (22 tests)
 
 - `test_move_and_relative_move`
 - `test_move_out_of_picture`
@@ -76,7 +76,7 @@ Total tests: **91**
 - `test_cursor_speed_preset`
 - `test_confirmation_flow`
 
-## `skydive/tests/test_models.py` (8 tests)
+## `scubadive/tests/test_models.py` (8 tests)
 
 - `test_echo_model_reply_and_queue`
 - `test_registry_providers`
@@ -87,7 +87,7 @@ Total tests: **91**
 - `test_openai_compatible_image_message`
 - `test_openai_compatible_http_error`
 
-## `skydive/tests/test_platforms.py` (7 tests)
+## `scubadive/tests/test_platforms.py` (7 tests)
 
 - `test_get_platform_memory`
 - `test_detect_platform_override`
@@ -97,7 +97,7 @@ Total tests: **91**
 - `test_wsl_platform_dry_run`
 - `test_windows_platform_dry_run`
 
-## `skydive/tests/test_store_session.py` (13 tests)
+## `scubadive/tests/test_store_session.py` (13 tests)
 
 - `test_task_store_lifecycle`
 - `test_task_store_notes_memory`
@@ -113,7 +113,7 @@ Total tests: **91**
 - `test_session_system_prompt_includes_notes`
 - `test_config_from_dict_and_defaults`
 
-## `skydive/tests/test_wiki.py` (4 tests)
+## `scubadive/tests/test_wiki.py` (4 tests)
 
 - `test_wiki_is_generated_and_current`
 - `test_site_is_generated_and_current`

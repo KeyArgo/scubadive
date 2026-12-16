@@ -10,7 +10,7 @@ built-in providers are:
   stdout text is the model reply
 * ``script``    -- Python callable registered in-process (for tests/embedding)
 
-Models are described by ``ModelSpec`` in skydive.config.
+Models are described by ``ModelSpec`` in scubadive.config.
 """
 
 from __future__ import annotations
@@ -66,7 +66,9 @@ class ModelResponse:
 
 
 class _Provider(Protocol):
-    def __call__(self, spec: ModelSpec, messages: list[ChatMessage], **kwargs: Any) -> ModelResponse: ...
+    def __call__(
+        self, spec: ModelSpec, messages: list[ChatMessage], **kwargs: Any
+    ) -> ModelResponse: ...
 
 
 class EchoModel(ChatModel):
@@ -99,7 +101,10 @@ def _messages_to_openai(messages: list[ChatMessage]) -> list[dict[str, Any]]:
                     "role": "user",
                     "content": [
                         {"type": "text", "text": m.content},
-                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{m.image}"}},
+                        {
+                            "type": "image_url",
+                            "image_url": {"url": f"data:image/png;base64,{m.image}"},
+                        },
                     ],
                 }
             )
@@ -115,7 +120,11 @@ class OpenAICompatibleModel(ChatModel):
         self.spec = spec
 
     def _endpoint(self) -> str:
-        base = (self.spec.base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        base = (
+            self.spec.base_url
+            or os.environ.get("OPENAI_BASE_URL")
+            or "https://api.openai.com/v1"
+        ).rstrip("/")
         if base.endswith("/chat/completions"):
             return base
         return base + "/chat/completions"
@@ -139,7 +148,9 @@ class OpenAICompatibleModel(ChatModel):
         key = self.spec.resolved_api_key()
         if key:
             headers["Authorization"] = f"Bearer {key}"
-        req = urllib.request.Request(self._endpoint(), data=data, headers=headers, method="POST")
+        req = urllib.request.Request(
+            self._endpoint(), data=data, headers=headers, method="POST"
+        )
         timeout = float(kwargs.get("timeout") or self.spec.extra.get("timeout") or 120)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -154,7 +165,9 @@ class OpenAICompatibleModel(ChatModel):
         except (KeyError, IndexError, TypeError) as exc:
             raise ModelError(f"unexpected model response: {payload!r}") from exc
         if isinstance(content, list):
-            content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
+            content = "".join(
+                part.get("text", "") for part in content if isinstance(part, dict)
+            )
         return content or ""
 
 
@@ -168,7 +181,7 @@ class CommandModel(ChatModel):
         prompt = "\n\n".join(f"{m.role}: {m.content}" for m in messages)
         env = dict(os.environ)
         if self.spec.resolved_api_key():
-            env.setdefault("SKYDIVE_MODEL_API_KEY", self.spec.resolved_api_key())
+            env.setdefault("SCUBADIVE_MODEL_API_KEY", self.spec.resolved_api_key())
         payload = json.dumps(
             {
                 "model": self.spec.model or self.spec.id,
@@ -243,5 +256,7 @@ class ModelRegistry:
             return ScriptModel(spec)
         raise ModelError(f"unknown model provider {spec.provider!r}")
 
-    def complete(self, model_id: str, messages: list[ChatMessage], **kwargs: Any) -> str:
+    def complete(
+        self, model_id: str, messages: list[ChatMessage], **kwargs: Any
+    ) -> str:
         return self.get(model_id).complete(messages, **kwargs)

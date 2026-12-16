@@ -4,9 +4,9 @@ import urllib.request
 
 import pytest
 
-from skydive.cli import main
-from skydive.config import Config, ModelSpec
-from skydive.server import make_server
+from scubadive.cli import main
+from scubadive.config import Config, ModelSpec
+from scubadive.server import make_server
 
 
 def test_cli_platforms(capsys):
@@ -80,8 +80,9 @@ def test_cli_run_echo(capsys, tmp_path):
 
 def _http(method, url, body=None):
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(url, data=data, method=method,
-                                 headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(
+        url, data=data, method=method, headers={"Content-Type": "application/json"}
+    )
     with urllib.request.urlopen(req, timeout=10) as resp:
         return resp.status, json.loads(resp.read())
 
@@ -90,7 +91,9 @@ def _http(method, url, body=None):
 def http_server():
     cfg = Config(
         default_model="echo",
-        models=[ModelSpec(id="echo", provider="echo", extra={"reply": "move 5,5\nclick"})],
+        models=[
+            ModelSpec(id="echo", provider="echo", extra={"reply": "move 5,5\nclick"})
+        ],
     )
     httpd = make_server(cfg, host="127.0.0.1", port=0, platform_name="memory")
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -112,7 +115,9 @@ def test_server_endpoints(http_server):
     assert status == 200 and created["id"]
     sid = created["id"]
 
-    status, out = _http("POST", f"{http_server}/v1/session/{sid}/input", {"text": "click"})
+    status, out = _http(
+        "POST", f"{http_server}/v1/session/{sid}/input", {"text": "click"}
+    )
     assert status == 200
     names = [r["commandType"] for r in out["results"]]
     assert names == ["move", "click"]

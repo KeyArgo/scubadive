@@ -1,4 +1,4 @@
-"""System prompt for the model: the Skydive desktop command language contract.
+"""System prompt for the model: the Scubadive desktop command language contract.
 
 Text is paraphrased from the documented command syntax and validation strings
 observed in the app so custom models can produce executable replies.
@@ -92,13 +92,21 @@ def build_system_prompt(
         COMMAND_LANGUAGE.strip(),
     ]
     if picture_width and picture_height:
-        lines += ["", f"Picture size: {picture_width:g} x {picture_height:g} picture points."]
+        lines += [
+            "",
+            f"Picture size: {picture_width:g} x {picture_height:g} picture points.",
+        ]
     lines += ["", f"The Cursor speed preset at session start is {cursor_speed}."]
     if enabled_tools:
-        lines += ["", "Enabled drawing tools: " + ", ".join(enabled_tools) + ". Only use enabled tools."]
+        lines += [
+            "",
+            "Enabled drawing tools: "
+            + ", ".join(enabled_tools)
+            + ". Only use enabled tools.",
+        ]
     if notes:
         for path, contents in notes.items():
-            lines += ["", f"<note path=\"{path}\">", contents.strip(), "</note>"]
+            lines += ["", f'<note path="{path}">', contents.strip(), "</note>"]
     if extra:
         lines += ["", extra.strip()]
     return "\n".join(lines)

@@ -1,10 +1,10 @@
 .PHONY: test compile wiki wiki-check site site-check check
 
 test:
-	python3 -m pytest skydive/tests -q
+	python3 -m pytest scubadive/tests -q
 
 compile:
-	python3 -m compileall -q skydive
+	python3 -m compileall -q scubadive
 
 wiki:
 	python3 tools/build_wiki.py

@@ -4,8 +4,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from skydive.config import Config, ModelSpec
-from skydive.models import (
+from scubadive.config import Config, ModelSpec
+from scubadive.models import (
     ChatMessage,
     CommandModel,
     EchoModel,
@@ -17,7 +17,9 @@ from skydive.models import (
 
 
 def test_echo_model_reply_and_queue():
-    spec = ModelSpec(id="echo", provider="echo", extra={"replies": ["move 1,1", "click"]})
+    spec = ModelSpec(
+        id="echo", provider="echo", extra={"replies": ["move 1,1", "click"]}
+    )
     m = EchoModel(spec)
     assert m.complete([]) == "move 1,1"
     assert m.complete([]) == "click"
@@ -25,11 +27,13 @@ def test_echo_model_reply_and_queue():
 
 
 def test_registry_providers():
-    reg = ModelRegistry([
-        ModelSpec(id="e", provider="echo", extra={"reply": "move 5,5"}),
-        ModelSpec(id="c", provider="command", command=["cat"]),
-        ModelSpec(id="s", provider="script", extra={"fn": lambda msgs: "click"}),
-    ])
+    reg = ModelRegistry(
+        [
+            ModelSpec(id="e", provider="echo", extra={"reply": "move 5,5"}),
+            ModelSpec(id="c", provider="command", command=["cat"]),
+            ModelSpec(id="s", provider="script", extra={"fn": lambda msgs: "click"}),
+        ]
+    )
     assert reg.complete("e", []) == "move 5,5"
     assert reg.complete("s", []) == "click"
     with pytest.raises(KeyError):
@@ -37,14 +41,26 @@ def test_registry_providers():
 
 
 def test_command_model_pipes_json():
-    spec = ModelSpec(id="c", provider="command", command=["python3", "-c", "import sys,json; d=json.load(sys.stdin); print(d['messages'][-1]['content'])"])
+    spec = ModelSpec(
+        id="c",
+        provider="command",
+        command=[
+            "python3",
+            "-c",
+            "import sys,json; d=json.load(sys.stdin); print(d['messages'][-1]['content'])",
+        ],
+    )
     m = CommandModel(spec)
     out = m.complete([ChatMessage(role="user", content="move 1,2")])
     assert out.strip() == "move 1,2"
 
 
 def test_command_model_failure():
-    spec = ModelSpec(id="c", provider="command", command=["python3", "-c", "import sys; sys.stderr.write('boom'); sys.exit(2)"])
+    spec = ModelSpec(
+        id="c",
+        provider="command",
+        command=["python3", "-c", "import sys; sys.stderr.write('boom'); sys.exit(2)"],
+    )
     with pytest.raises(ModelError, match="exited 2"):
         CommandModel(spec).complete([ChatMessage(role="user", content="x")])
 
@@ -67,7 +83,11 @@ class _Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(b"server error")
             return
-        payload = {"choices": [{"message": {"role": "assistant", "content": "move 10,20\nclick"}}]}
+        payload = {
+            "choices": [
+                {"message": {"role": "assistant", "content": "move 10,20\nclick"}}
+            ]
+        }
         data = json.dumps(payload).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -90,10 +110,21 @@ def server():
 
 
 def test_openai_compatible_roundtrip(server):
-    spec = ModelSpec(id="m", provider="openai-compatible", model="test-model",
-                     base_url=server, api_key="sekret", temperature=0.2)
+    spec = ModelSpec(
+        id="m",
+        provider="openai-compatible",
+        model="test-model",
+        base_url=server,
+        api_key="sekret",
+        temperature=0.2,
+    )
     m = OpenAICompatibleModel(spec)
-    out = m.complete([ChatMessage(role="system", content="sys"), ChatMessage(role="user", content="do it")])
+    out = m.complete(
+        [
+            ChatMessage(role="system", content="sys"),
+            ChatMessage(role="user", content="do it"),
+        ]
+    )
     assert out == "move 10,20\nclick"
     path, auth, body = _Handler.received[-1]
     assert path == "/v1/chat/completions"
@@ -104,7 +135,9 @@ def test_openai_compatible_roundtrip(server):
 
 
 def test_openai_compatible_image_message(server):
-    spec = ModelSpec(id="m", provider="openai-compatible", model="vision", base_url=server)
+    spec = ModelSpec(
+        id="m", provider="openai-compatible", model="vision", base_url=server
+    )
     m = OpenAICompatibleModel(spec)
     m.complete([ChatMessage(role="user", content="look", image="QUJD")])
     body = _Handler.received[-1][2]
@@ -113,6 +146,8 @@ def test_openai_compatible_image_message(server):
 
 
 def test_openai_compatible_http_error(server):
-    spec = ModelSpec(id="m", provider="openai-compatible", model="fail", base_url=server)
+    spec = ModelSpec(
+        id="m", provider="openai-compatible", model="fail", base_url=server
+    )
     with pytest.raises(ModelError, match="HTTP 500"):
         OpenAICompatibleModel(spec).complete([ChatMessage(role="user", content="x")])

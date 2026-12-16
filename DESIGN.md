@@ -2,7 +2,7 @@
 
 Direction for the project site under `site/`, built by `tools/build_site.py`.
 The site is an editorial field manual with a live capture viewport, because
-Skydive works on screens in picture points and speaks in plain command lines.
+Scubadive works on screens in picture points and speaks in plain command lines.
 
 ## Reading
 

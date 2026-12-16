@@ -1,6 +1,6 @@
 # Reference: task store schema
 
-SQLite schema (`skydive.store.SCHEMA_V2`) and task record fields.
+SQLite schema (`scubadive.store.SCHEMA_V2`) and task record fields.
 
 ## `TaskRecord`
 

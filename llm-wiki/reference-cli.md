@@ -1,35 +1,35 @@
 # Reference: CLI
 
-Generated from `skydive.cli.build_parser()`.
+Generated from `scubadive.cli.build_parser()`.
 
-`skydive`: Clean-room Skydive: computer-use agent with user-supplied models
+`scubadive`: Clean-room Scubadive: computer-use agent with user-supplied models
 
 ## Global options
 
 - `-h`, `--help`: show this help message and exit
 - `--config`: config file (JSON or TOML)
 
-## `skydive platforms`
+## `scubadive platforms`
 
 (no options)
 
-## `skydive models`
+## `scubadive models`
 
 (no options)
 
-## `skydive parse`
+## `scubadive parse`
 
 - positional `text`
 - `--width` <width>, type `float`
 - `--height` <height>, type `float`
 - `--strict` <strict> (default `False`)
 
-## `skydive exec`
+## `scubadive exec`
 
 - positional `text`
 - `--platform` <platform>
 
-## `skydive run`
+## `scubadive run`
 
 - positional `prompt`
 - `--model` <model>
@@ -38,12 +38,12 @@ Generated from `skydive.cli.build_parser()`.
 - `--persist` <persist> (default `False`)
 - `--verbose` <verbose> (default `False`)
 
-## `skydive prompt`
+## `scubadive prompt`
 
 - `--width` <width>, type `float`
 - `--height` <height>, type `float`
 
-## `skydive serve`
+## `scubadive serve`
 
 - `--host` <host>
 - `--port` <port>, type `int`

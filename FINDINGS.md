@@ -1,4 +1,4 @@
-# Skydive: Reverse-Engineering Findings
+# Scubadive: Reverse-Engineering Findings
 
 Clean-room notes produced from the installed macOS build using REA (`rea analyze`,
 `rea inspect-macho`, `rea search`, `rea inspect-native-dispatch-metadata`), Kuna
@@ -44,7 +44,7 @@ Carbon hot keys and ObjC protocols `SkydiveShortcutAgent` / `SkydiveShortcutClie
                  command results + fresh picture ──▶ next model turn
 ```
 
-Key evidence: `rea-evidence/skydive-strings.txt` lines 53150–53152
+Key evidence: `rea-evidence/original-strings.txt` lines 53150–53152
 (`https+skydive-v1://chatgpt.com/realtime/sd`, `X-Skydive-Preview`), 59678–59679
 (`/realtime/sd`, `/v1/connect`), 53414 (`Skydive audio requires 48 kHz stereo PCM.`),
 49147 (`Skydive app server confirmed session.created`), 53286
@@ -176,7 +176,7 @@ canvases, ...`):
 
 ## 3. Clean-room reimplementation scope
 
-`skydive/` in this repo rebuilds the same loop natively with **user-supplied models**
+`scubadive/` in this repo rebuilds the same loop natively with **user-supplied models**
 (OpenAI-compatible chat APIs, local Ollama/vLLM/LM Studio/llama.cpp, CLI commands,
 offline echo) and platform backends for **macOS, Linux/Omarchy, WSL, Windows**.
 It re-implements the documented pieces that define observable behavior: the

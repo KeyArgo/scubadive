@@ -1,4 +1,4 @@
-"""The Skydive desktop command language (parser + validator).
+"""The Scubadive desktop command language (parser + validator).
 
 The language is line-based: "Start each command on its own line. release takes
 no arguments and clears all holds." This module parses a model reply into
@@ -902,7 +902,7 @@ def parse_command(line: str) -> Command:
     """Parse one command line (without validation against a picture)."""
     stripped = line.strip()
     if not stripped:
-        raise CommandError("Expected a Skydive app command.")
+        raise CommandError("Expected a Scubadive app command.")
     if _INK_RE.match(stripped):
         toks = _tokens(stripped)
         return _parse_ink(toks, stripped)
@@ -979,7 +979,7 @@ def parse_command(line: str) -> Command:
         return cmd
     if low in DRAWING_NAMES:
         return _parse_drawing(toks, stripped)
-    raise CommandError("Expected a Skydive app command.")
+    raise CommandError("Expected a Scubadive app command.")
 
 
 def validate_command(cmd: Command, picture: Optional[Picture]) -> None:
@@ -1052,7 +1052,7 @@ def parse_commands(
     If `picture` is given, each command is validated against it. A line that
     fails to parse raises CommandError unless `stop_on_error` is False, in
     which case parsing stops at the failing line and the commands before it
-    are returned... (Skydive skips "the rest of the affected reply"). We
+    are returned... (Scubadive skips "the rest of the affected reply"). We
     expose the strict mode by default for callers that want an error, and a
     resilient parse via `parse_reply`.
     """

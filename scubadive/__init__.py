@@ -1,4 +1,4 @@
-"""Clean-room Skydive rebuild: computer-use agent with custom model support.
+"""Clean-room Scubadive rebuild: computer-use agent with custom model support.
 
 Public surface:
     Config        -- settings (models, engine, platform, limits)

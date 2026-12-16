@@ -1,7 +1,7 @@
 """Platform backends: macOS, Linux/Omarchy, WSL, Windows, and in-memory.
 
 Platform selection:
-  * explicit `platform` argument or SKYDIVE_PLATFORM env override
+  * explicit `platform` argument or SCUBADIVE_PLATFORM env override
   * otherwise derived from sys.platform / /proc/version (WSL detection)
 """
 
@@ -34,7 +34,7 @@ def _is_wsl() -> bool:
 
 
 def detect_platform() -> str:
-    override = os.environ.get("SKYDIVE_PLATFORM", "").strip().lower()
+    override = os.environ.get("SCUBADIVE_PLATFORM", "").strip().lower()
     if override:
         return override
     if sys.platform == "darwin":

@@ -1,13 +1,13 @@
 import pytest
 
-from skydive.commands import (
+from scubadive.commands import (
     CommandError,
     parse_command,
     parse_commands,
     parse_reply,
     validate_command,
 )
-from skydive.geometry import Picture, parse_color, parse_coord_pair, parse_speed
+from scubadive.geometry import Picture, parse_color, parse_coord_pair, parse_speed
 
 PIC = Picture(1920, 1080)
 
@@ -59,7 +59,12 @@ def test_drag():
 
 def test_press_hold_release():
     c = parse_command("press command+c 50")
-    assert c.name == "press" and c.key == "c" and c.modifiers == ["command"] and c.duration_ms == 50
+    assert (
+        c.name == "press"
+        and c.key == "c"
+        and c.modifiers == ["command"]
+        and c.duration_ms == 50
+    )
     c = parse_command("hold shift")
     assert c.name == "hold" and c.key == "shift"
     c = parse_command("hold left")
@@ -117,9 +122,18 @@ def test_screenshot_commands():
 
 def test_drawing_commands():
     c = parse_command("platter 10,10,100,80 tint red radius 8 id box")
-    assert c.name == "platter" and c.tint == "#FF0000FF" and c.radius == 8.0 and c.id == "box"
-    c = parse_command('label 10,20 white style headline : Hello there')
-    assert c.color == "#FFFFFFFF" and c.style == "headline" and c.label_text == "Hello there"
+    assert (
+        c.name == "platter"
+        and c.tint == "#FF0000FF"
+        and c.radius == 8.0
+        and c.id == "box"
+    )
+    c = parse_command("label 10,20 white style headline : Hello there")
+    assert (
+        c.color == "#FFFFFFFF"
+        and c.style == "headline"
+        and c.label_text == "Hello there"
+    )
     c = parse_command("polyline 0,0 10,10 20,0 red width 2")
     assert len(c.points) == 3 and c.color == "#FF0000FF" and c.width == 2.0
     c = parse_command("circle 50,50,10 blue fill #112233")
@@ -138,7 +152,12 @@ def test_drawing_commands():
 
 def test_ink_commands():
     c = parse_command("pen2 down 10,10")
-    assert c.name == "ink" and c.tool == "pen2" and c.action == "down" and c.ink_points == [(10, 10)]
+    assert (
+        c.name == "ink"
+        and c.tool == "pen2"
+        and c.action == "down"
+        and c.ink_points == [(10, 10)]
+    )
     c = parse_command("pen4 red @6 move 20,20")
     assert c.ink_color == "#FF0000FF" and c.ink_size == 6.0 and c.action == "move"
     c = parse_command("text1 red 16 10,10:Hello")
@@ -173,7 +192,7 @@ def test_validate_picture():
 
 def test_parse_reply_stops_at_error():
     cmds, err = parse_reply("move 10,10\nbogus line\nclick")
-    assert len(cmds) == 1 and err == "Expected a Skydive app command."
+    assert len(cmds) == 1 and err == "Expected a Scubadive app command."
     cmds, err = parse_reply("# comment\nmove 10,10\n```")
     assert err is None and len(cmds) == 1
 

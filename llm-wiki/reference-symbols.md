@@ -1,22 +1,22 @@
 # Reference: symbols
 
-Generated index of every module, class, and function in `skydive/`
+Generated index of every module, class, and function in `scubadive/`
 (excluding tests). Signatures are shown in Python form. Line numbers
 refer to the source file at generation time.
 
-## `skydive.__init__`
+## `scubadive.__init__`
 
-Source: `skydive/__init__.py` (module docstring: Clean-room Skydive rebuild: computer-use agent with custom model support.)
-
-
-## `skydive.__main__`
-
-Source: `skydive/__main__.py` (module docstring: none)
+Source: `scubadive/__init__.py` (module docstring: Clean-room Scubadive rebuild: computer-use agent with custom model support.)
 
 
-## `skydive.cli`
+## `scubadive.__main__`
 
-Source: `skydive/cli.py` (module docstring: Command-line interface for the clean-room Skydive rebuild.)
+Source: `scubadive/__main__.py` (module docstring: none)
+
+
+## `scubadive.cli`
+
+Source: `scubadive/cli.py` (module docstring: Command-line interface for the clean-room Scubadive rebuild.)
 
 - `cmd_platforms(args: argparse.Namespace) -> int` (line 26)
 - `cmd_models(args: argparse.Namespace) -> int` (line 42)
@@ -28,16 +28,16 @@ Source: `skydive/cli.py` (module docstring: Command-line interface for the clean
 - `build_parser() -> argparse.ArgumentParser` (line 194)
 - `main(argv: Optional[list[str]]=None) -> int` (line 243)
 
-## `skydive.codec`
+## `scubadive.codec`
 
-Source: `skydive/codec.py` (module docstring: Media codec helpers.)
+Source: `scubadive/codec.py` (module docstring: Media codec helpers.)
 
 ### `class MediaError`(Exception)
 
 - Line 25. 
 
 - `pcm_bytes_to_monotonic_ms(num_bytes: int) -> float` (line 29): Duration in ms of `num_bytes` of 48 kHz stereo 16-bit PCM.
-- `require_stereo_48k(sample_rate: int, channels: int) -> None` (line 34): Mirror the app's check: 'Skydive audio requires 48 kHz stereo PCM.'
+- `require_stereo_48k(sample_rate: int, channels: int) -> None` (line 34): Require 48 kHz stereo PCM, the app's capture format.
 - `opus_available() -> bool` (line 40)
 - `encode_opus(pcm: bytes, bitrate: int=64000, frame_ms: int=20) -> bytes` (line 44): Encode interleaved 16-bit stereo 48 kHz PCM to Opus in an Ogg container.
 - `decode_opus(ogg: bytes) -> bytes` (line 82): Decode an Ogg Opus stream to interleaved 16-bit stereo 48 kHz PCM.
@@ -54,9 +54,9 @@ Source: `skydive/codec.py` (module docstring: Media codec helpers.)
 - `frame_tokens(width: int, height: int) -> int` (line 239): A rough token cost for one frame (patch-grid estimate).
 - `estimate_bits_per_second(points: int, hz: float) -> float` (line 251)
 
-## `skydive.commands`
+## `scubadive.commands`
 
-Source: `skydive/commands.py` (module docstring: The Skydive desktop command language (parser + validator).)
+Source: `scubadive/commands.py` (module docstring: The Scubadive desktop command language (parser + validator).)
 
 ### `class CommandError`(ValueError)
 
@@ -72,9 +72,9 @@ Source: `skydive/commands.py` (module docstring: The Skydive desktop command lan
 - `parse_reply(text: str, picture: Optional[Picture]=None, max_bytes: int=8192) -> tuple[list[Command], Optional[str]]` (line 1074): Resilient reply parser.
 - `format_command(cmd: Command) -> str` (line 1101): Render a command back to its canonical line form.
 
-## `skydive.config`
+## `scubadive.config`
 
-Source: `skydive/config.py` (module docstring: Configuration: config file, environment, user model specs.)
+Source: `scubadive/config.py` (module docstring: Configuration: config file, environment, user model specs.)
 
 ### `class ModelSpec`
 
@@ -94,9 +94,9 @@ Source: `skydive/config.py` (module docstring: Configuration: config file, envir
 - `field_names(dc: Any) -> set[str]` (line 118)
 - `default_data_dir() -> Path` (line 122)
 
-## `skydive.drawings`
+## `scubadive.drawings`
 
-Source: `skydive/drawings.py` (module docstring: Glass drawings and ink layers (annotations).)
+Source: `scubadive/drawings.py` (module docstring: Glass drawings and ink layers (annotations).)
 
 ### `class DrawingNode`
 
@@ -138,9 +138,9 @@ Source: `skydive/drawings.py` (module docstring: Glass drawings and ink layers (
   - `ink_stats(self) -> dict[str, Any]` (line 444)
 
 
-## `skydive.executor`
+## `scubadive.executor`
 
-Source: `skydive/executor.py` (module docstring: Desktop-control executor.)
+Source: `scubadive/executor.py` (module docstring: Desktop-control executor.)
 
 ### `class ExecutorError`(Exception)
 
@@ -166,9 +166,9 @@ Source: `skydive/executor.py` (module docstring: Desktop-control executor.)
 
 - `platform_picture(platform: Platform) -> Picture` (line 577)
 
-## `skydive.geometry`
+## `scubadive.geometry`
 
-Source: `skydive/geometry.py` (module docstring: Shared geometry: picture size, coordinate parsing, color parsing.)
+Source: `scubadive/geometry.py` (module docstring: Shared geometry: picture size, coordinate parsing, color parsing.)
 
 ### `class Picture`
 
@@ -183,9 +183,9 @@ Source: `skydive/geometry.py` (module docstring: Shared geometry: picture size, 
 - `parse_coord_pair(token: str) -> tuple[str, float, float]` (line 98): Parse `X,Y` into (mode, x, y) where mode is 'abs' | 'rel'.
 - `clamp_optional(x: Optional[float], lo: float, hi: float) -> Optional[float]` (line 117)
 
-## `skydive.models`
+## `scubadive.models`
 
-Source: `skydive/models.py` (module docstring: Chat model providers with pluggable user-supplied models.)
+Source: `scubadive/models.py` (module docstring: Chat model providers with pluggable user-supplied models.)
 
 ### `class ModelError`(Exception)
 
@@ -213,48 +213,48 @@ Source: `skydive/models.py` (module docstring: Chat model providers with pluggab
 
 ### `class EchoModel`(ChatModel)
 
-- Line 72. Deterministic offline model.
-  - `complete(self, messages: list[ChatMessage], **kwargs: Any) -> str` (line 81)
+- Line 74. Deterministic offline model.
+  - `complete(self, messages: list[ChatMessage], **kwargs: Any) -> str` (line 83)
 
 ### `class OpenAICompatibleModel`(ChatModel)
 
-- Line 111. POST /v1/chat/completions to any OpenAI-compatible server.
-  - `__init__(self, spec: ModelSpec)` (line 114)
-  - `complete(self, messages: list[ChatMessage], **kwargs: Any) -> str` (line 123)
+- Line 116. POST /v1/chat/completions to any OpenAI-compatible server.
+  - `__init__(self, spec: ModelSpec)` (line 119)
+  - `complete(self, messages: list[ChatMessage], **kwargs: Any) -> str` (line 132)
 
 ### `class CommandModel`(ChatModel)
 
-- Line 161. Run a local command. Prompt is passed as JSON on stdin, reply on stdout.
-  - `complete(self, messages: list[ChatMessage], **kwargs: Any) -> str` (line 164)
+- Line 174. Run a local command. Prompt is passed as JSON on stdin, reply on stdout.
+  - `complete(self, messages: list[ChatMessage], **kwargs: Any) -> str` (line 177)
 
 ### `class ScriptModel`(ChatModel)
 
-- Line 198. In-process Python callable: fn(messages, **kwargs) -> str.
-  - `__init__(self, spec: ModelSpec, fn: Callable[..., str] | None=None)` (line 201)
-  - `complete(self, messages: list[ChatMessage], **kwargs: Any) -> str` (line 205)
+- Line 211. In-process Python callable: fn(messages, **kwargs) -> str.
+  - `__init__(self, spec: ModelSpec, fn: Callable[..., str] | None=None)` (line 214)
+  - `complete(self, messages: list[ChatMessage], **kwargs: Any) -> str` (line 218)
 
 ### `class ModelRegistry`
 
-- Line 214. Resolves ModelSpec ids to ChatModel instances.
-  - `__init__(self, specs: Optional[Iterable[ModelSpec]]=None)` (line 217)
-  - `register(self, spec: ModelSpec) -> None` (line 222)
-  - `specs(self) -> list[ModelSpec]` (line 225)
-  - `spec(self, model_id: str) -> ModelSpec` (line 228)
-  - `get(self, model_id: str) -> ChatModel` (line 233)
-  - `complete(self, model_id: str, messages: list[ChatMessage], **kwargs: Any) -> str` (line 246)
+- Line 227. Resolves ModelSpec ids to ChatModel instances.
+  - `__init__(self, specs: Optional[Iterable[ModelSpec]]=None)` (line 230)
+  - `register(self, spec: ModelSpec) -> None` (line 235)
+  - `specs(self) -> list[ModelSpec]` (line 238)
+  - `spec(self, model_id: str) -> ModelSpec` (line 241)
+  - `get(self, model_id: str) -> ChatModel` (line 246)
+  - `complete(self, model_id: str, messages: list[ChatMessage], **kwargs: Any) -> str` (line 259)
 
 
-## `skydive.platforms.__init__`
+## `scubadive.platforms.__init__`
 
-Source: `skydive/platforms/__init__.py` (module docstring: Platform backends: macOS, Linux/Omarchy, WSL, Windows, and in-memory.)
+Source: `scubadive/platforms/__init__.py` (module docstring: Platform backends: macOS, Linux/Omarchy, WSL, Windows, and in-memory.)
 
 - `detect_platform() -> str` (line 36)
 - `get_platform(name: str | None=None, **kwargs)` (line 51): Return a Platform implementation for `name` (or the detected one).
 - `has_tool(name: str) -> bool` (line 75)
 
-## `skydive.platforms.base`
+## `scubadive.platforms.base`
 
-Source: `skydive/platforms/base.py` (module docstring: Platform abstraction: everything a desktop executor needs from the OS.)
+Source: `scubadive/platforms/base.py` (module docstring: Platform abstraction: everything a desktop executor needs from the OS.)
 
 ### `class DisplayInfo`
 
@@ -313,9 +313,9 @@ Source: `skydive/platforms/base.py` (module docstring: Platform abstraction: eve
   - `sleep_ms(self, ms: float) -> None` (line 169)
 
 
-## `skydive.platforms.linux`
+## `scubadive.platforms.linux`
 
-Source: `skydive/platforms/linux.py` (module docstring: Linux / Omarchy desktop backend.)
+Source: `scubadive/platforms/linux.py` (module docstring: Linux / Omarchy desktop backend.)
 
 ### `class LinuxPlatform`
 
@@ -338,9 +338,9 @@ Source: `skydive/platforms/linux.py` (module docstring: Linux / Omarchy desktop 
   - `sleep_ms(self, ms: float) -> None` (line 400)
 
 
-## `skydive.platforms.macos`
+## `scubadive.platforms.macos`
 
-Source: `skydive/platforms/macos.py` (module docstring: macOS desktop backend.)
+Source: `scubadive/platforms/macos.py` (module docstring: macOS desktop backend.)
 
 ### `class MacOSPlatform`
 
@@ -364,9 +364,9 @@ Source: `skydive/platforms/macos.py` (module docstring: macOS desktop backend.)
   - `sleep_ms(self, ms: float) -> None` (line 416)
 
 
-## `skydive.platforms.windows`
+## `scubadive.platforms.windows`
 
-Source: `skydive/platforms/windows.py` (module docstring: Windows desktop backend (native PowerShell/User32 interop).)
+Source: `scubadive/platforms/windows.py` (module docstring: Windows desktop backend (native PowerShell/User32 interop).)
 
 ### `class WindowsPlatform`(WSLPlatform)
 
@@ -374,9 +374,9 @@ Source: `skydive/platforms/windows.py` (module docstring: Windows desktop backen
   - `__init__(self, **kwargs: Any)` (line 18)
 
 
-## `skydive.platforms.wsl`
+## `scubadive.platforms.wsl`
 
-Source: `skydive/platforms/wsl.py` (module docstring: WSL backend: drives Windows through PowerShell / User32 interop.)
+Source: `scubadive/platforms/wsl.py` (module docstring: WSL backend: drives Windows through PowerShell / User32 interop.)
 
 ### `class WSLPlatform`
 
@@ -399,19 +399,19 @@ Source: `skydive/platforms/wsl.py` (module docstring: WSL backend: drives Window
   - `sleep_ms(self, ms: float) -> None` (line 235)
 
 
-## `skydive.prompts`
+## `scubadive.prompts`
 
-Source: `skydive/prompts.py` (module docstring: System prompt for the model: the Skydive desktop command language contract.)
+Source: `scubadive/prompts.py` (module docstring: System prompt for the model: the Scubadive desktop command language contract.)
 
 - `build_system_prompt(*, picture_width: Optional[float]=None, picture_height: Optional[float]=None, cursor_speed: str='balanced', extra: str='', notes: Optional[dict[str, str]]=None, enabled_tools: Optional[list[str]]=None) -> str` (line 79)
 
-## `skydive.protocol`
+## `scubadive.protocol`
 
-Source: `skydive/protocol.py` (module docstring: Skydive v1 wire protocol event vocabulary.)
+Source: `scubadive/protocol.py` (module docstring: Scubadive v1 wire protocol event vocabulary.)
 
 ### `class ProtocolError`(Exception)
 
-- Line 50. Raised for an invalid Skydive v1 event.
+- Line 50. Raised for an invalid Scubadive v1 event.
   - `__init__(self, code: str, message: str)` (line 53)
 
 ### `class WireEvent`
@@ -421,37 +421,37 @@ Source: `skydive/protocol.py` (module docstring: Skydive v1 wire protocol event 
   - `encode(self) -> bytes` (line 75)
   - `decode(cls, data: bytes | str) -> 'WireEvent'` (line 79)
 
-- `event(event_type: str, **fields: Any) -> WireEvent` (line 104)
-- `session_created(session_id: str, **fields: Any) -> WireEvent` (line 108)
-- `computer_commands(commands: Iterable[dict[str, Any]], **fields: Any) -> WireEvent` (line 112)
-- `command_results(results: Iterable[dict[str, Any]], **fields: Any) -> WireEvent` (line 116)
-- `input_text_append(text: str, **fields: Any) -> WireEvent` (line 120)
-- `tool_result_submit(result: Any, **fields: Any) -> WireEvent` (line 124)
-- `telemetry_report(**fields: Any) -> WireEvent` (line 128)
-- `task_event(action: str, task_id: str='', reason: str='', **fields: Any) -> WireEvent` (line 132)
+- `event(event_type: str, **fields: Any) -> WireEvent` (line 116)
+- `session_created(session_id: str, **fields: Any) -> WireEvent` (line 120)
+- `computer_commands(commands: Iterable[dict[str, Any]], **fields: Any) -> WireEvent` (line 124)
+- `command_results(results: Iterable[dict[str, Any]], **fields: Any) -> WireEvent` (line 128)
+- `input_text_append(text: str, **fields: Any) -> WireEvent` (line 132)
+- `tool_result_submit(result: Any, **fields: Any) -> WireEvent` (line 136)
+- `telemetry_report(**fields: Any) -> WireEvent` (line 140)
+- `task_event(action: str, task_id: str='', reason: str='', **fields: Any) -> WireEvent` (line 144)
 ### `class EventDecoder`
 
-- Line 138. Decodes a stream of length-prefixed or newline-delimited events.
-  - `__init__(self, max_bytes: int=MAX_EVENT_BYTES)` (line 141)
-  - `decode_line(self, line: str, known_types: Optional[Iterable[str]]=None) -> Optional[WireEvent]` (line 146)
+- Line 152. Decodes a stream of length-prefixed or newline-delimited events.
+  - `__init__(self, max_bytes: int=MAX_EVENT_BYTES)` (line 155)
+  - `decode_line(self, line: str, known_types: Optional[Iterable[str]]=None) -> Optional[WireEvent]` (line 160)
 
 
-## `skydive.server`
+## `scubadive.server`
 
-Source: `skydive/server.py` (module docstring: Minimal HTTP engine endpoint for the clean-room Skydive rebuild.)
+Source: `scubadive/server.py` (module docstring: Minimal HTTP engine endpoint for the clean-room Scubadive rebuild.)
 
 ### `class _App`
 
 - Line 30. 
   - `__init__(self, config: Config, platform_name: Optional[str]=None)` (line 31)
-  - `new_session(self) -> str` (line 40)
+  - `new_session(self) -> str` (line 42)
 
-- `make_server(config: Config, host: str='127.0.0.1', port: int=8765, platform_name: Optional[str]=None) -> ThreadingHTTPServer` (line 145)
-- `serve(config: Config, host: str='127.0.0.1', port: int=8765, platform_name: Optional[str]=None) -> int` (line 152)
+- `make_server(config: Config, host: str='127.0.0.1', port: int=8765, platform_name: Optional[str]=None) -> ThreadingHTTPServer` (line 158)
+- `serve(config: Config, host: str='127.0.0.1', port: int=8765, platform_name: Optional[str]=None) -> int` (line 170)
 
-## `skydive.session`
+## `scubadive.session`
 
-Source: `skydive/session.py` (module docstring: The Skydive session loop: model -> commands -> executor -> picture -> model.)
+Source: `scubadive/session.py` (module docstring: The Scubadive session loop: model -> commands -> executor -> picture -> model.)
 
 ### `class SessionEvent`
 
@@ -472,9 +472,9 @@ Source: `skydive/session.py` (module docstring: The Skydive session loop: model 
   - `list_canvases(self) -> list[dict[str, Any]]` (line 231)
 
 
-## `skydive.store`
+## `scubadive.store`
 
-Source: `skydive/store.py` (module docstring: Local task store (SQLite), modelled on Skydive's primary.sqlite3 v2 schema.)
+Source: `scubadive/store.py` (module docstring: Local task store (SQLite), modelled on the original primary.sqlite3 v2 schema.)
 
 ### `class TaskRecord`
 

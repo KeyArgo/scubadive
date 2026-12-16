@@ -1,8 +1,8 @@
 # Command language
 
 The model replies with **one desktop command per line**. Parser and validator
-live in `skydive/commands.py`; geometry helpers in `skydive/geometry.py`;
-execution in `skydive/executor.py`.
+live in `scubadive/commands.py`; geometry helpers in `scubadive/geometry.py`;
+execution in `scubadive/executor.py`.
 
 Rules:
 
@@ -67,7 +67,7 @@ mission_control, show_desktop, look_up_word, space_left, space_right, help`.
 Hold errors: `"<key> is already held. Use release before tapping it."`,
 `Use release before text when any keys or modifiers are held.`,
 `Use release before a symbolic hotkey when keys or mouse buttons are held.`,
-`Symbolic hotkeys are disabled. Enable them in Skydive Settings for the local Mac.`
+`Symbolic hotkeys are disabled. Enable them in Scubadive Settings for the local Mac.`
 
 ## Timing / confirmation
 
@@ -138,7 +138,7 @@ cutting.`, `Copy or cut ink on this display before pasting.` Strokes errors:
 ## Parse vs validate
 
 - `parse_command(line)` -> `Command`; raises `CommandError` (e.g.
-  `Expected a Skydive app command.`, `Use move X,Y [SPEED].`).
+  `Expected a Scubadive app command.`, `Use move X,Y [SPEED].`).
 - `validate_command(cmd, picture)` -> checks bounds; `None` picture skips.
 - `parse_commands(text, picture=None, max_bytes=None)` strict; raises.
 - `parse_reply(text, picture=None, max_bytes=8192)` lenient; returns

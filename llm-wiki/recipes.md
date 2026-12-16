@@ -1,15 +1,15 @@
 # Recipes
 
-All commands assume the repository root as cwd. `python3 -m skydive` is
-equivalent to the installed `skydive` script.
+All commands assume the repository root as cwd. `python3 -m scubadive` is
+equivalent to the installed `scubadive` script.
 
 ## Offline: parse and execute a reply
 
 ```sh
-python3 -m skydive parse 'move 10,20\nclick'                 # two JSON commands
-python3 -m skydive parse --strict --width 1920 --height 1080 'move 10,20\nclick'
-python3 -m skydive exec --platform memory $'move 10,10\nclick'
-printf 'move 5,5\nscroll -10\n' | python3 -m skydive parse --width 1920 --height 1080
+python3 -m scubadive parse 'move 10,20\nclick'                 # two JSON commands
+python3 -m scubadive parse --strict --width 1920 --height 1080 'move 10,20\nclick'
+python3 -m scubadive exec --platform memory $'move 10,10\nclick'
+printf 'move 5,5\nscroll -10\n' | python3 -m scubadive parse --width 1920 --height 1080
 ```
 
 `parse`/`exec` expand literal `\n` when the argument has no real newline, and
@@ -19,7 +19,7 @@ execution errors; commands before the error still print.
 ## Print the system prompt
 
 ```sh
-python3 -m skydive prompt --width 1920 --height 1080
+python3 -m scubadive prompt --width 1920 --height 1080
 ```
 
 ## Run with a custom model (TOML config)
@@ -27,14 +27,14 @@ python3 -m skydive prompt --width 1920 --height 1080
 `examples/config.toml` contains an Ollama-style local model and an echo model.
 
 ```sh
-python3 -m skydive --config examples/config.toml models
-python3 -m skydive --config examples/config.toml run --model echo --platform memory --steps 1 "click"
-python3 -m skydive --config examples/config.toml run --model local --platform memory "open the terminal"
+python3 -m scubadive --config examples/config.toml models
+python3 -m scubadive --config examples/config.toml run --model echo --platform memory --steps 1 "click"
+python3 -m scubadive --config examples/config.toml run --model local --platform memory "open the terminal"
 ```
 
 `run <prompt>` sends one turn (up to `--steps` model calls); without a prompt
 it reads lines from stdin as an interactive loop (`:quit` to exit). `--persist`
-writes history/tasks to `Config.store_path()` (`<data_dir>/skydive.sqlite3`)
+writes history/tasks to `Config.store_path()` (`<data_dir>/scubadive.sqlite3`)
 instead of `:memory:`. `--verbose` logs emitted events to stderr.
 
 ## Run with a command-provider model
@@ -56,9 +56,9 @@ reasoning = "low"
 ## Python embedding
 
 ```python
-from skydive import Config, Session
-from skydive.platforms.base import MemoryPlatform
-from skydive.config import ModelSpec
+from scubadive import Config, Session
+from scubadive.platforms.base import MemoryPlatform
+from scubadive.config import ModelSpec
 
 model_spec = ModelSpec(id="echo", provider="echo", extra={"reply": "move 10,20\nclick"})
 platform = MemoryPlatform()
@@ -76,8 +76,8 @@ Use `on_event=events.append` to collect `SessionEvent`s.
 Custom callable model:
 
 ```python
-from skydive.config import ModelSpec
-from skydive.models import ScriptModel
+from scubadive.config import ModelSpec
+from scubadive.models import ScriptModel
 
 spec = ModelSpec(id="scripted", provider="script", reasoning="low")
 model = ScriptModel(spec, fn=lambda messages, **kw: "move 5,5\nclick")
@@ -86,7 +86,7 @@ model = ScriptModel(spec, fn=lambda messages, **kw: "move 5,5\nclick")
 ## HTTP engine
 
 ```sh
-python3 -m skydive --config examples/config.toml serve --host 127.0.0.1 --port 8765 --platform memory
+python3 -m scubadive --config examples/config.toml serve --host 127.0.0.1 --port 8765 --platform memory
 ```
 
 ```sh
@@ -102,8 +102,8 @@ curl -s -X DELETE localhost:8765/v1/session/$SID
 ## Glass drawings and ink via Session
 
 ```python
-from skydive.commands import parse_commands
-from skydive.drawings import DrawingStore
+from scubadive.commands import parse_commands
+from scubadive.drawings import DrawingStore
 
 reply = """\
 rect 10,10,110,60 #FF0000 fill #00FF0040 id box
@@ -125,7 +125,7 @@ print(store.find("box").bounding_box(), store.dismiss_at(50,30))
 ## Working with the task store
 
 ```python
-from skydive.store import TaskStore
+from scubadive.store import TaskStore
 
 store = TaskStore(":memory:")
 t = store.create_task(title="Demo", request="do something")
@@ -139,7 +139,7 @@ print(store.snapshot()["revision"], store.list_notes())
 ## Protocol helpers
 
 ```python
-from skydive.protocol import computer_commands, WireEvent, MAX_EVENT_BYTES
+from scubadive.protocol import computer_commands, WireEvent, MAX_EVENT_BYTES
 
 ev = computer_commands([{"type": "move", "x": 1, "y": 2}])
 raw = ev.encode()
@@ -150,7 +150,7 @@ back = WireEvent.decode(raw)
 ## Codec helpers (optional ffmpeg)
 
 ```python
-from skydive import codec
+from scubadive import codec
 
 assert codec.pcm_bytes_to_monotonic_ms(48000 * 2 * 2) == 1000.0
 codec.require_stereo_48k(48000, 2)
@@ -161,7 +161,7 @@ print(codec.frame_tokens(1920, 1080))
 ## Verify changes
 
 ```sh
-python3 -m pytest skydive/tests -q
-python3 -m compileall -q skydive
+python3 -m pytest scubadive/tests -q
+python3 -m compileall -q scubadive
 python3 tools/build_wiki.py --check
 ```

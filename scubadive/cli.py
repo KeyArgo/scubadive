@@ -1,4 +1,4 @@
-"""Command-line interface for the clean-room Skydive rebuild."""
+"""Command-line interface for the clean-room Scubadive rebuild."""
 
 from __future__ import annotations
 
@@ -144,7 +144,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             )
         return 0
     print(
-        f"Skydive ({name}, model={model_id}). Type a request, or :quit to exit.",
+        f"Scubadive ({name}, model={model_id}). Type a request, or :quit to exit.",
         file=sys.stderr,
     )
     for line in sys.stdin:
@@ -193,8 +193,8 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="skydive",
-        description="Clean-room Skydive: computer-use agent with user-supplied models",
+        prog="scubadive",
+        description="Clean-room Scubadive: computer-use agent with user-supplied models",
     )
     p.add_argument("--config", help="config file (JSON or TOML)")
     sub = p.add_subparsers(dest="command")

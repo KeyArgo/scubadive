@@ -1,6 +1,6 @@
 # Models (user supplied)
 
-`skydive/models.py` + `skydive/config.py`. The package never talks to an
+`scubadive/models.py` + `scubadive/config.py`. The package never talks to an
 OpenAI-hosted service unless you configure one. All models implement
 `ChatModel.complete(messages: list[ChatMessage], **kwargs) -> str`.
 
@@ -37,7 +37,7 @@ PNG/JPEG for vision-capable providers.
 - `spec.command` is argv (`["my-cli", "--flag"]`).
 - Stdin payload (JSON):
   `{"model", "messages": [{"role","content", optional "name"}], "prompt": "role: content\n\n...", "reasoning": spec.reasoning}`.
-- Env: `SKYDIVE_MODEL_API_KEY` is set from the resolved API key if present.
+- Env: `SCUBADIVE_MODEL_API_KEY` is set from the resolved API key if present.
 - Non-zero exit raises `ModelError("command model exited <code>: <stderr[:500]>")`;
   empty command `ModelError("command model has no command")`.
 
@@ -78,6 +78,6 @@ reply = "move 10,10\nclick"
 
 1. Subclass `ChatModel` and implement `complete(messages, **kwargs) -> str`.
 2. Register its name in `ModelRegistry.get` (map to your class).
-3. Add a test in `skydive/tests/test_models.py` (local `HTTPServer` fixture
+3. Add a test in `scubadive/tests/test_models.py` (local `HTTPServer` fixture
    pattern avoids network).
 4. Re-run `python3 tools/build_wiki.py` if you changed `ModelSpec`/`Config`.

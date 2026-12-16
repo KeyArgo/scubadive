@@ -1,6 +1,6 @@
 # Architecture
 
-Clean-room module map for `skydive/`. Every module is stdlib-only.
+Clean-room module map for `scubadive/`. Every module is stdlib-only.
 
 ## Module graph
 
@@ -100,13 +100,13 @@ is strict; `parse_reply` is lenient and returns `(commands, error)`.
   `eraser`, `selection`, `bg`. `selection up` promotes the current stroke to
   the selection; paste appends offset copies to strokes.
 
-## Platforms (`skydive/platforms`)
+## Platforms (`scubadive/platforms`)
 
 `Platform` protocol: `displays, picture, screenshot, pointer, move_to, click,
 mouse_down, mouse_up, scroll, key_down, key_up, type_text, symbolic_hotkey,
 set_clipboard, sleep_ms`. `PlatformCapabilities` flags: `name,
 symbolic_hotkeys, confirm, local_mac, ink, drawings, screenshots, key_names,
-can_key_text`. `detect_platform()` prefers `SKYDIVE_PLATFORM`, then
+can_key_text`. `detect_platform()` prefers `SCUBADIVE_PLATFORM`, then
 `sys.platform` and WSL detection. `get_platform(name, dry_run=True)` returns a
 backend that records actions instead of touching the OS.
 

@@ -276,7 +276,7 @@ a:hover {
 .hero-copy h1 {
   font-family: var(--font-display);
   font-weight: 640;
-  font-size: clamp(4.2rem, 9.4vw, 8.6rem);
+  font-size: clamp(3.6rem, 7.8vw, 7.4rem);
   line-height: 0.86;
   letter-spacing: -0.045em;
   margin: 0 0 var(--space-5);
@@ -1239,7 +1239,7 @@ a:hover {
   }
 
   .hero-copy h1 {
-    font-size: clamp(3.4rem, 20vw, 5rem);
+    font-size: clamp(2.8rem, 16.5vw, 4.4rem);
   }
 
   .bench {

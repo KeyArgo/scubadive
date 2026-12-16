@@ -1,15 +1,15 @@
 # Architecture
 
-Implementation walkthrough for the clean-room `skydive/` package. The
+Implementation walkthrough for the clean-room `scubadive/` package. The
 user-facing contract lives in [`PROTOCOL.md`](PROTOCOL.md); reverse-engineering
 evidence lives in [`../FINDINGS.md`](../FINDINGS.md).
 
 ## Package layout
 
 ```
-skydive/
+scubadive/
   __init__.py          public exports, __version__
-  __main__.py          python -m skydive entry
+  __main__.py          python -m scubadive entry
   config.py            ModelSpec, Config, config file loading (TOML/JSON)
   geometry.py          Picture, color/coord/speed/int parsing
   commands.py          command dataclass, parser, validation, reply parsing
@@ -19,7 +19,7 @@ skydive/
   prompts.py           system prompt (command language contract)
   session.py           Session loop, SessionEvent, SessionError
   store.py             TaskStore (SQLite v2 schema), TaskRecord, notes, history
-  protocol.py          Skydive v1 events, WireEvent codec, EventDecoder
+  protocol.py          Scubadive v1 events, WireEvent codec, EventDecoder
   codec.py             PCM/Opus, Annex B AVC/HEVC, frame-token estimate
   cli.py               argparse CLI (platforms/models/parse/exec/run/prompt/serve)
   server.py            stdlib HTTP engine (ThreadingHTTPServer)
@@ -31,7 +31,7 @@ skydive/
     linux.py           ydotool/grim (Wayland/Omarchy) + xdotool/xrandr fallback
     wsl.py             PowerShell/User32 interop, System.Drawing screenshots
     windows.py         WSLPlatform subclass with native Windows profile
-  tests/               pytest suite (offline; 89 tests)
+  tests/               pytest suite (offline; 91 tests)
 ```
 
 ## Dependency direction
@@ -81,7 +81,7 @@ and an in-memory `TaskStore`.
 ## Executor semantics
 
 - Dispatch is `_exec_<command.name>`; missing handler raises
-  `ExecutorError("Unsupported Skydive command ...")`.
+  `ExecutorError("Unsupported Scubadive command ...")`.
 - `execute_reply` runs commands in order. On the first `ExecutorError`:
   `release_all()`, record the failed command, then append skipped results for
   the remaining commands with `detail={"skipped": True}` and the standard
@@ -152,7 +152,7 @@ and an in-memory `TaskStore`.
   `ProtocolError(code, message)` with codes `oversized`, `invalid_json`,
   `invalid_event`. `EventDecoder` collects unknown types in `unsupported` and
   failures in `errors`.
-- `CLIENT_EVENTS` and `SERVER_EVENTS` are the Skydive v1 vocabularies
+- `CLIENT_EVENTS` and `SERVER_EVENTS` are the Scubadive v1 vocabularies
   (see `llm-wiki/reference-events.md`).
 - `codec.py`: `pcm_bytes_to_monotonic_ms`, `require_stereo_48k`, `encode_opus`
   / `decode_opus` (ffmpeg, Ogg), `split_annex_b`, `parse_annex_b` (AVC/HEVC
@@ -193,4 +193,4 @@ revision increments on every mutation via `_bump_state`.
 - CLI/HTTP tests (`test_cli_server.py`).
 - Dry-run platform tests (`test_platforms.py`).
 
-All 89 tests run offline and finish in a few seconds.
+All 91 tests run offline and finish in a few seconds.

@@ -1,6 +1,6 @@
 """Desktop-control executor.
 
-Executes parsed Skydive commands against a Platform, keeping the hold/release
+Executes parsed Scubadive commands against a Platform, keeping the hold/release
 state (keys, modifiers, mouse buttons), the drawing/ink stores, the pending
 confirmation, and the screenshot state. Error messages mirror the strings
 observed in the original app.
@@ -140,7 +140,7 @@ class DesktopExecutor:
         self.last_error = None
         handler = getattr(self, f"_exec_{cmd.name}", None)
         if handler is None:
-            raise ExecutorError(f"Unsupported Skydive command {cmd.name}.")
+            raise ExecutorError(f"Unsupported Scubadive command {cmd.name}.")
         try:
             detail = handler(cmd, picture) or {}
         except ExecutorError as exc:
@@ -417,7 +417,7 @@ class DesktopExecutor:
     def _exec_hotkey(self, cmd: Command, picture: Optional[Picture]) -> dict:
         if not self.symbolic_hotkeys_enabled:
             raise ExecutorError(
-                "Symbolic hotkeys are disabled. Enable them in Skydive Settings for the local Mac."
+                "Symbolic hotkeys are disabled. Enable them in Scubadive Settings for the local Mac."
             )
         if self.any_held:
             raise ExecutorError(

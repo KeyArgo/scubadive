@@ -1,4 +1,4 @@
-"""Minimal HTTP engine endpoint for the clean-room Skydive rebuild.
+"""Minimal HTTP engine endpoint for the clean-room Scubadive rebuild.
 
 Endpoints:
   GET  /health                    -> {"ok": true, "platform": ...}
@@ -33,7 +33,9 @@ class _App:
         self.platform_name = platform_name or config.platform or detect_platform()
         self.registry = ModelRegistry(config.models)
         if not any(m.id == "echo" for m in self.registry.specs()):
-            self.registry.register(ModelSpec(id="echo", provider="echo", extra={"reply": ""}))
+            self.registry.register(
+                ModelSpec(id="echo", provider="echo", extra={"reply": ""})
+            )
         self.sessions: dict[str, dict[str, Any]] = {}
         self.lock = threading.Lock()
 
@@ -81,16 +83,25 @@ def _make_handler(app: _App):
                 self._send(200, {"ok": True, "platform": app.platform_name})
                 return
             if path == "/v1/models":
-                self._send(200, {
-                    "default": app.config.default_model,
-                    "models": [
-                        {"id": m.id, "provider": m.provider, "model": m.model, "label": m.label, "caption": m.caption}
-                        for m in app.registry.specs()
-                    ],
-                })
+                self._send(
+                    200,
+                    {
+                        "default": app.config.default_model,
+                        "models": [
+                            {
+                                "id": m.id,
+                                "provider": m.provider,
+                                "model": m.model,
+                                "label": m.label,
+                                "caption": m.caption,
+                            }
+                            for m in app.registry.specs()
+                        ],
+                    },
+                )
                 return
             if path.startswith("/v1/session/") and path.endswith("/events"):
-                sid = path[len("/v1/session/"):-len("/events")]
+                sid = path[len("/v1/session/") : -len("/events")]
                 entry = app.sessions.get(sid)
                 if entry is None:
                     self._send(404, {"error": "unknown session"})
@@ -109,7 +120,7 @@ def _make_handler(app: _App):
                 self._send(200, {"id": sid})
                 return
             if path.startswith("/v1/session/") and path.endswith("/input"):
-                sid = path[len("/v1/session/"):-len("/input")]
+                sid = path[len("/v1/session/") : -len("/input")]
                 entry = app.sessions.get(sid)
                 if entry is None:
                     self._send(404, {"error": "unknown session"})
@@ -119,7 +130,9 @@ def _make_handler(app: _App):
                     self._send(400, {"error": "text is required"})
                     return
                 try:
-                    results = entry["session"].send(text, max_steps=int(body.get("max_steps", 1)))
+                    results = entry["session"].send(
+                        text, max_steps=int(body.get("max_steps", 1))
+                    )
                 except Exception as exc:  # noqa: BLE001
                     self._send(500, {"error": str(exc)})
                     return
@@ -130,7 +143,7 @@ def _make_handler(app: _App):
         def do_DELETE(self) -> None:  # noqa: N802
             path = urlparse(self.path).path
             if path.startswith("/v1/session/"):
-                sid = path[len("/v1/session/"):]
+                sid = path[len("/v1/session/") :]
                 app.sessions.pop(sid, None)
                 self._send(200, {"ok": True})
                 return
@@ -142,16 +155,29 @@ def _make_handler(app: _App):
     return Handler
 
 
-def make_server(config: Config, host: str = "127.0.0.1", port: int = 8765, platform_name: Optional[str] = None) -> ThreadingHTTPServer:
+def make_server(
+    config: Config,
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    platform_name: Optional[str] = None,
+) -> ThreadingHTTPServer:
     app = _App(config, platform_name)
     httpd = ThreadingHTTPServer((host, port), _make_handler(app))
     httpd.app = app  # type: ignore[attr-defined]
     return httpd
 
 
-def serve(config: Config, host: str = "127.0.0.1", port: int = 8765, platform_name: Optional[str] = None) -> int:
+def serve(
+    config: Config,
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    platform_name: Optional[str] = None,
+) -> int:
     httpd = make_server(config, host, port, platform_name)
-    print(f"Skydive engine listening on http://{host}:{port} (platform={httpd.app.platform_name})", flush=True)
+    print(
+        f"Scubadive engine listening on http://{host}:{port} (platform={httpd.app.platform_name})",
+        flush=True,
+    )
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

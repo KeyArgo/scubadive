@@ -1,6 +1,6 @@
 import pytest
 
-from skydive.codec import (
+from scubadive.codec import (
     MediaError,
     annex_b_start_code_lengths,
     decode_opus,
@@ -13,10 +13,10 @@ from skydive.codec import (
     require_stereo_48k,
     split_annex_b,
 )
-from skydive.commands import parse_command
-from skydive.drawings import DrawingError, DrawingStore
-from skydive.geometry import Picture
-from skydive.protocol import (
+from scubadive.commands import parse_command
+from scubadive.drawings import DrawingError, DrawingStore
+from scubadive.geometry import Picture
+from scubadive.protocol import (
     EventDecoder,
     ProtocolError,
     event,
@@ -37,7 +37,9 @@ def test_annex_b_parsing():
     sps = b"\x67\x42\x00\x1f"
     pps = b"\x68\xce\x3c\x80"
     idr = b"\x65\x88\x84\x21"
-    stream = b"\x00\x00\x00\x01" + sps + b"\x00\x00\x01" + pps + b"\x00\x00\x00\x01" + idr
+    stream = (
+        b"\x00\x00\x00\x01" + sps + b"\x00\x00\x01" + pps + b"\x00\x00\x00\x01" + idr
+    )
     units = parse_annex_b(stream, "avc")
     assert [u.kind for u in units] == ["sps", "pps", "idr"]
     assert is_keyframe(units)
@@ -82,7 +84,7 @@ def test_drawings_update_by_id_and_label():
     store.apply_command(parse_command("rect 0,0,10,10 id r"))
     store.apply_command(parse_command("rect 20,20,30,30 id r"))
     assert len(store.nodes) == 1 and store.nodes[0].points == [(20, 20), (30, 30)]
-    node = store.apply_command(parse_command('label 10,20 red style title1 : Hi'))
+    node = store.apply_command(parse_command("label 10,20 red style title1 : Hi"))
     assert node.kind == "label" and node.text == "Hi" and node.text_style == "title1"
 
 
@@ -115,7 +117,7 @@ def test_ink_selection_copy_paste():
 
 
 def test_ink_errors():
-    from skydive.commands import CommandError
+    from scubadive.commands import CommandError
 
     store = DrawingStore(Picture(1000, 1000))
     with pytest.raises(DrawingError, match="Select ink before"):
@@ -136,7 +138,12 @@ def test_protocol_helpers_and_decoder():
     with pytest.raises(ProtocolError):
         task_event("bogus")
     dec = EventDecoder()
-    assert dec.decode_line(event("telemetry.report").encode().decode(), ["telemetry.report"]) is not None
+    assert (
+        dec.decode_line(
+            event("telemetry.report").encode().decode(), ["telemetry.report"]
+        )
+        is not None
+    )
     assert dec.decode_line('{"type":"unknown.event"}', ["telemetry.report"]) is None
     assert dec.unsupported == ["unknown.event"]
     assert dec.decode_line("not json") is None
