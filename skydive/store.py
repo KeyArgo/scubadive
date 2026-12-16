@@ -129,8 +129,7 @@ class TaskStore:
     def close(self) -> None:
         self.conn.close()
 
-    # -- state -------------------------------------------------------------
-
+    # State
     @_locked
     def revision(self) -> int:
         return int(self.conn.execute("SELECT revision FROM state WHERE singleton=1").fetchone()[0])
@@ -149,8 +148,7 @@ class TaskStore:
     def next_task_id(self) -> int:
         return int(self.conn.execute("SELECT next_task_id FROM state WHERE singleton=1").fetchone()[0])
 
-    # -- tasks -------------------------------------------------------------
-
+    # Tasks
     @_locked
     def create_task(
         self,
@@ -265,8 +263,7 @@ class TaskStore:
             "UPDATE tasks SET record=?, wire_bytes=? WHERE id=?", (blob, len(blob), rec.id)
         )
 
-    # -- notes (memory) ----------------------------------------------------
-
+    # Notes
     @_locked
     def set_note(self, task_id: int, path: str, contents: str) -> None:
         self.conn.execute(
@@ -303,8 +300,7 @@ class TaskStore:
         self.conn.execute("DELETE FROM note_files WHERE task_id=0")
         self.conn.commit()
 
-    # -- history -----------------------------------------------------------
-
+    # History
     @_locked
     def append_history(self, kind: str, record: dict[str, Any], retention_seconds: float = 30 * 86400) -> str:
         now = time.time()
@@ -340,7 +336,7 @@ class TaskStore:
             out.append({"id": r["id"], "kind": r["kind"], "created": r["created"], "record": rec})
         return out
 
-    # -- snapshot ----------------------------------------------------------
+    # Snapshot
 
     @_locked
     def snapshot(self) -> dict[str, Any]:

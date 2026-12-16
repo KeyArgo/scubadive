@@ -5,15 +5,15 @@ It is plain Markdown, deterministic, and regenerable.
 
 ## Reading order
 
-1. `overview.md` — what the project is and how to run it.
-2. `architecture.md` — module map and data flow.
-3. `command-language.md` — the exact command grammar and semantics.
+1. `overview.md`: what the project is and how to run it.
+2. `architecture.md`: module map and data flow.
+3. `command-language.md`: the exact command grammar and semantics.
 4. `command-language.md` (and `../docs/PROTOCOL.md` §2 for the raw contract).
-5. `reference-errors.md` — exact error strings; check here before changing
+5. `reference-errors.md`: exact error strings; check here before changing
    messages, because tests assert them verbatim.
-6. `reference-config.md` / `reference-cli.md` — user-facing surface.
-7. `reference-symbols.md` — signatures and docstrings for every public symbol.
-8. `reference-events.md`, `reference-schema.md` — protocol and persistence.
+6. `reference-config.md` / `reference-cli.md`: user-facing surface.
+7. `reference-symbols.md`: signatures and docstrings for every public symbol.
+8. `reference-events.md`, `reference-schema.md`: protocol and persistence.
 9. `models.md`, `platforms.md`, `recipes.md`, `glossary.md` as needed.
 
 ## Ground rules for agents editing this repo
@@ -26,7 +26,7 @@ It is plain Markdown, deterministic, and regenerable.
 - **No OpenAI code or assets.** Behavior and wording follow `FINDINGS.md` and
   `docs/PROTOCOL.md`.
 - **Not a git repo upstream of you?** Check `git status` before edits; the
-  repo is hosted privately at `scubamount/reskydive`.
+  repo is hosted at `scubamount/reskydive`.
 - **Run before finishing**:
   ```sh
   python3 -m pytest skydive/tests -q
@@ -46,7 +46,7 @@ It is plain Markdown, deterministic, and regenerable.
 - `move` uses `X,Y` with commas; relative uses explicit signs (`move +10,-5`).
   Drawing commands use a single four-value tuple (`line 0,0,10,10`).
 - `click X,Y` moves first. A **plain left click** on a drawing dismisses it and
-  returns `{"dismissed": [...], "message": "Dismissed annotation."}` — and does
+  returns `{"dismissed": [...], "message": "Dismissed annotation."}` and does
   **not** send the click to the OS.
 - `hold` on a mouse button stays `name="hold", action="mouse"` (not `down`).
 - `sleep` alone is a no-op; `sleep 250` and `sleep250` are 250 ms.

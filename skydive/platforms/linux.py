@@ -62,8 +62,7 @@ class LinuxPlatform:
         self._x = 0.0
         self._y = 0.0
 
-    # -- displays ----------------------------------------------------------
-
+    # Displays
     def _wayland_outputs(self) -> list[DisplayInfo]:
         if self._has_grim:
             try:
@@ -156,8 +155,7 @@ class LinuxPlatform:
                             pass
         return Screenshot(picture=pic, png=png, display_id=display_id or "main", source="grim" if self._has_grim else "x11")
 
-    # -- input helpers -----------------------------------------------------
-
+    # Input helpers
     def _ydo(self, *args: str) -> None:
         if self.dry_run or not self._has_ydotool:
             return
@@ -168,8 +166,7 @@ class LinuxPlatform:
             return
         _run(["xdotool", *args])
 
-    # -- pointer -----------------------------------------------------------
-
+    # Pointer
     def pointer(self) -> PointerState:
         if self._has_xdotool and not self.dry_run:
             out = _run(["xdotool", "getmouselocation", "--shell"])
@@ -227,7 +224,7 @@ class LinuxPlatform:
             if dy:
                 self._xdo("click", "--repeat", str(abs(dy) // 60 + 1), "4" if dy > 0 else "5")
 
-    # -- keyboard ----------------------------------------------------------
+    # Keyboard
 
     def _code(self, key: str) -> int:
         low = key.lower()

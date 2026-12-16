@@ -26,7 +26,7 @@ Clean-room module map for `skydive/`. Every module is stdlib-only.
 
    cli.py ─▶ commands / executor / session / server
    server.py ─▶ Session over HTTP (stdlib ThreadingHTTPServer)
-   codec.py — standalone media helpers (no internal deps)
+   codec.py: standalone media helpers (no internal deps)
 ```
 
 ## Data flow of one turn (`Session.send`)
@@ -83,7 +83,7 @@ is strict; `parse_reply` is lenient and returns `(commands, error)`.
   immediate.
 - Preset (`deliberate`=600, `balanced`=1200, `fast`=3000): `fast` is
   immediate; otherwise `base * log1p(distance/600)/log(2)` where
-  `base = 600/preset*1000` ms — logarithmic timing calibrated at 600 points.
+ `base = 600/preset*1000` ms, logarithmic timing calibrated at 600 points.
 
 ## Drawings (`DrawingStore`)
 

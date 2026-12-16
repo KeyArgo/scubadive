@@ -2,7 +2,7 @@
 
 Generated inventory of test modules and test functions under
 `skydive/tests/`. Run them with `python3 -m pytest skydive/tests -q`.
-Total tests: **89**
+Total tests: **91**
 
 
 ## `skydive/tests/test_cli_server.py` (9 tests)
@@ -113,7 +113,9 @@ Total tests: **89**
 - `test_session_system_prompt_includes_notes`
 - `test_config_from_dict_and_defaults`
 
-## `skydive/tests/test_wiki.py` (2 tests)
+## `skydive/tests/test_wiki.py` (4 tests)
 
 - `test_wiki_is_generated_and_current`
+- `test_site_is_generated_and_current`
+- `test_site_has_no_home_paths`
 - `test_wiki_manifest_and_links`

@@ -1,4 +1,4 @@
-.PHONY: test compile wiki wiki-check check
+.PHONY: test compile wiki wiki-check site site-check check
 
 test:
 	python3 -m pytest skydive/tests -q
@@ -12,4 +12,10 @@ wiki:
 wiki-check:
 	python3 tools/build_wiki.py --check
 
-check: test compile wiki-check
+site:
+	python3 tools/build_site.py
+
+site-check:
+	python3 tools/build_site.py --check
+
+check: test compile wiki-check site-check

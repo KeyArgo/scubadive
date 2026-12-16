@@ -18,8 +18,7 @@ SAMPLE_RATE = 48000
 CHANNELS = 2
 BYTES_PER_SAMPLE = 2  # 16-bit signed PCM
 
-# (sampling frequency index, channels) per Opus TOC byte: config 16..31 are
-# CELT-only / hybrid 48 kHz; we accept any Opus packet in tests.
+# Opus TOC configs 16..31 are 48 kHz CELT or hybrid; tests accept any packet.
 OPUS_SILENCE_PACKET = bytes([0xF8, 0xFF, 0xFE])
 
 
@@ -80,9 +79,7 @@ def decode_opus(ogg: bytes) -> bytes:
     return proc.stdout
 
 
-# ---------------------------------------------------------------------------
 # H.264 / H.265 Annex B
-
 
 ANNEX_B_START_CODES = (b"\x00\x00\x00\x01", b"\x00\x00\x01")
 
@@ -192,7 +189,6 @@ def first_frame_type(data: bytes, codec: str = "avc") -> Optional[int]:
     return 5 if codec == "avc" and units[0].nal_type == 5 else (units[0].nal_type if codec == "hevc" else units[0].nal_type)
 
 
-# ---------------------------------------------------------------------------
 # Frame-token estimate
 
 

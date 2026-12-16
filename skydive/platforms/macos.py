@@ -76,8 +76,7 @@ class MacOSPlatform:
         )
         self._events: list[tuple] = []
 
-    # -- displays / picture ------------------------------------------------
-
+    # Displays and picture
     def displays(self) -> list[DisplayInfo]:
         if _have_quartz():
             import Quartz
@@ -141,8 +140,7 @@ class MacOSPlatform:
                 png = proc.stdout
         return Screenshot(picture=pic, png=png, display_id=display_id or "main", source="screencapture")
 
-    # -- pointer -----------------------------------------------------------
-
+    # Pointer
     def pointer(self) -> PointerState:
         if _have_quartz():
             import Quartz
@@ -219,8 +217,7 @@ class MacOSPlatform:
             ev = Quartz.CGEventCreateScrollWheelEvent(None, Quartz.kCGScrollEventUnitPixel, 2, int(dy), int(dx))
             Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
 
-    # -- keyboard ----------------------------------------------------------
-
+    # Keyboard
     def _key_code(self, key: str) -> int:
         low = key.lower()
         if low in KEY_CODES:
@@ -292,7 +289,7 @@ class MacOSPlatform:
                     ev = Quartz.CGEventCreateKeyboardEvent(None, code, is_down)
                     Quartz.CGEventPost(Quartz.kCGHIDEventTap, ev)
 
-    # -- clipboard / sleep -------------------------------------------------
+    # Clipboard and sleep
 
     def set_clipboard(self, text: str) -> None:
         self._events.append(("clipboard", text))

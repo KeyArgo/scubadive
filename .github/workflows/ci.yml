@@ -23,3 +23,5 @@ jobs:
         run: python -m pytest skydive/tests -q
       - name: Wiki is up to date
         run: python tools/build_wiki.py --check
+      - name: Site is up to date
+        run: python tools/build_site.py --check

@@ -86,8 +86,7 @@ class Session:
             self.model = registry.get(model_id)
         self._system_prompt: Optional[str] = None
 
-    # -- events ------------------------------------------------------------
-
+    # Events
     def _emit(self, event_type: str, **payload: Any) -> SessionEvent:
         ev = SessionEvent(type=event_type, payload=payload)
         self.events.append(ev)
@@ -98,8 +97,7 @@ class Session:
                 pass
         return ev
 
-    # -- prompts -----------------------------------------------------------
-
+    # Prompts
     def picture(self) -> Picture:
         try:
             return self.platform.picture()
@@ -128,8 +126,7 @@ class Session:
         msgs.extend(self.history[-keep:])
         return msgs
 
-    # -- main loop ---------------------------------------------------------
-
+    # Main loop
     def send(self, text: str, image: Optional[str] = None, *, max_steps: int = 1) -> list[CommandResult]:
         """Submit user text, get a model reply, execute it, return results.
 
@@ -174,7 +171,6 @@ class Session:
                 break
             if step + 1 >= max_steps or not commands:
                 break
-            # Feed back the fresh picture and ask again.
             shot = self.platform.screenshot()
             self.history.append(
                 ChatMessage(
@@ -210,7 +206,7 @@ class Session:
         spec = getattr(self.model, "spec", None)
         return spec if isinstance(spec, ModelSpec) else ModelSpec(id="custom", provider="custom")
 
-    # -- tasks -------------------------------------------------------------
+    # Tasks
 
     def list_canvases(self) -> list[dict[str, Any]]:
         return self.drawings.canvas_list()

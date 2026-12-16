@@ -132,7 +132,6 @@ def cmd_run(args: argparse.Namespace) -> int:
         for r in results:
             print(("ok    " if r.ok else "error ") + (r.command.raw or r.command.name) + (("  " + r.error) if r.error else ""))
         return 0
-    # Interactive loop.
     print(f"Skydive ({name}, model={model_id}). Type a request, or :quit to exit.", file=sys.stderr)
     for line in sys.stdin:
         line = line.strip()

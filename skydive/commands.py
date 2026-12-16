@@ -146,8 +146,7 @@ class Command:
     ink_text: str = ""
 
 
-# ---------------------------------------------------------------------------
-# low-level token helpers
+# Low-level token helpers
 
 
 def _tokens(line: str) -> list[str]:
@@ -193,8 +192,7 @@ def _parse_duration_ms(tokens: list[str], i: int) -> tuple[float, int]:
     return v, i + 1
 
 
-# ---------------------------------------------------------------------------
-# per-command parsers
+# Per-command parsers
 
 
 def _parse_move(toks: list[str], raw: str) -> Command:
@@ -450,8 +448,7 @@ def _parse_release(toks: list[str], raw: str) -> Command:
     return Command("release", raw=raw)
 
 
-# ---------------------------------------------------------------------------
-# drawing commands
+# Drawing commands
 
 
 def _drawing_common(cmd: Command, tail: list[str], i: int) -> int:
@@ -565,7 +562,7 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
                 + ", ".join(TEXT_STYLES) + "."
             )
         head, _, text = raw.partition(":")
-        # split the ":" only at the first colon that is not inside quotes
+        # The first colon separates the label head from its text.
         text = text.lstrip()
         cmd.label_text = text
         head_toks = _tokens(head)
@@ -693,9 +690,7 @@ def _parse_drawing(toks: list[str], raw: str) -> Command:
     raise CommandError("Unknown drawing command.")
 
 
-# ---------------------------------------------------------------------------
-# ink commands
-
+# Ink commands
 
 _INK_RE = re.compile(r"^(pen[2-7]|eraser|selection|text1|bg)\b")
 _AT_SIZE = re.compile(r"^@(\d+)$")
@@ -743,7 +738,7 @@ def _parse_ink(toks: list[str], raw: str) -> Command:
                     else:
                         raise CommandError(f"Unexpected ink token {t!r}.")
         return cmd
-    # generic ink token stream
+    # Remaining ink tools share a flat token stream.
     while i < len(rest):
         t = rest[i]
         low = t.lower()
@@ -798,8 +793,7 @@ def _parse_ink(toks: list[str], raw: str) -> Command:
     return cmd
 
 
-# ---------------------------------------------------------------------------
-# top-level parse / validate
+# Top-level parse and validation
 
 
 def parse_command(line: str) -> Command:

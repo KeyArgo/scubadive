@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Models (user supplied) | Skydive wiki</title>
+  <meta name="description" content="User-supplied model providers and how to configure or add one.">
+  <meta property="og:title" content="Models (user supplied) | Skydive wiki">
+  <meta property="og:description" content="User-supplied model providers and how to configure or add one.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="../index.html" aria-label="Skydive home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 10V4h6M22 4h6v6M28 22v6h-6M10 28H4v-6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8v16M8 16h16" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="12.5" y="12.5" width="7" height="7" fill="#FF6B45"/></svg><span>Skydive</span></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="../index.html#language">Language</a>
+      <a href="../index.html#inside">Inside</a>
+      <a href="../index.html#evidence">Evidence</a>
+      <a href="../index.html#run">Run</a>
+      <a href="../index.html#wiki">Wiki</a>
+      <a href="https://github.com/scubamount/reskydive" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Night mode</button>
+  </div>
+</header>
+<main id="main">
+<div class="container wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Documentation"><h2>Guides</h2><ul><li><a href="overview.html">overview<span class="page-desc">What the project is, how it is laid out, and how to run it.</span></a></li><li><a href="agent-guide.html">agent-guide<span class="page-desc">How an LLM/agent should read this wiki and use the package.</span></a></li><li><a href="architecture.html">architecture<span class="page-desc">Module map, data flow, and the session loop.</span></a></li><li><a href="command-language.html">command-language<span class="page-desc">The line-based desktop command language and its semantics.</span></a></li></ul><h2>Topics</h2><ul><li><a href="models.html" aria-current="page">models<span class="page-desc">User-supplied model providers and how to configure or add one.</span></a></li><li><a href="platforms.html">platforms<span class="page-desc">Platform backends, capabilities, and platform dependencies.</span></a></li><li><a href="recipes.html">recipes<span class="page-desc">Copy-paste usage recipes for CLI, Python, HTTP, and models.</span></a></li><li><a href="glossary.html">glossary<span class="page-desc">Terms used across the codebase and findings.</span></a></li></ul><h2>Reference</h2><ul><li><a href="reference-cli.html">reference-cli<span class="page-desc">Auto-generated CLI command and option reference (from skydive.cli).</span></a></li><li><a href="reference-config.html">reference-config<span class="page-desc">Auto-generated Config / ModelSpec fields and defaults.</span></a></li><li><a href="reference-events.html">reference-events<span class="page-desc">Auto-generated Skydive v1 event vocabulary and limits.</span></a></li><li><a href="reference-errors.html">reference-errors<span class="page-desc">Auto-generated user-facing error strings with source locations.</span></a></li><li><a href="reference-schema.html">reference-schema<span class="page-desc">Auto-generated SQLite schema and TaskRecord fields.</span></a></li><li><a href="reference-tests.html">reference-tests<span class="page-desc">Auto-generated test inventory grouped by test module.</span></a></li><li><a href="reference-symbols.html">reference-symbols<span class="page-desc">Auto-generated module, class, and function index with docstrings.</span></a></li></ul><h2>Documents</h2><ul><li><a href="../docs/protocol.html">Protocol contract<span class="page-desc">docs/PROTOCOL.md</span></a></li><li><a href="../docs/architecture.html">Architecture<span class="page-desc">docs/ARCHITECTURE.md</span></a></li><li><a href="../findings.html">Reverse-engineering findings<span class="page-desc">FINDINGS.md</span></a></li></ul><h2>Site</h2><ul><li><a href="../index.html">Home<span class="page-desc">Overview, bench, and source facts</span></a></li></ul></nav>
+  <article class="wiki-article">
+    <p class="wiki-back"><a href="../index.html#wiki">Back to the wiki index</a></p>
+    <h1 id="models-user-supplied">Models (user supplied)</h1>
+<p><code>skydive/models.py</code> + <code>skydive/config.py</code>. The package never talks to an OpenAI-hosted service unless you configure one. All models implement <code>ChatModel.complete(messages: list[ChatMessage], **kwargs) -&gt; str</code>.</p>
+<p><code>ChatMessage(role, content="", image=None, name="")</code> where <code>image</code> is base64 PNG/JPEG for vision-capable providers.</p>
+<h2 id="providers">Providers</h2>
+<div class="table-scroll"><table><thead><tr><th><code>provider</code> value</th><th>Class</th><th>Behaviour</th></tr></thead><tbody><tr><td><code>echo</code></td><td><code>EchoModel</code></td><td>Pops <code>spec.extra["replies"]</code> (list) or returns <code>spec.extra["reply"]</code>; otherwise <code>""</code>. Offline, deterministic.</td></tr><tr><td><code>openai-compatible</code> (also <code>openai</code>, <code>openai_compatible</code>, <code>http</code>)</td><td><code>OpenAICompatibleModel</code></td><td>POST <code>&lt;base_url&gt;/chat/completions</code>, OpenAI chat body, optional <code>Authorization: Bearer &lt;key&gt;</code>, returns <code>choices[0].message.content</code></td></tr><tr><td><code>command</code> (also <code>cli</code>, <code>exec</code>)</td><td><code>CommandModel</code></td><td>Runs <code>spec.command</code>; JSON prompt on stdin; stdout is the reply</td></tr><tr><td><code>script</code> (also <code>python</code>)</td><td><code>ScriptModel</code></td><td>Calls <code>spec.extra["fn"]</code> in-process; returns <code>str</code> or <code>ModelResponse</code></td></tr></tbody></table></div>
+<h3 id="openai-compatible-details">OpenAI-compatible details</h3>
+<ul><li>Endpoint: <code>base_url</code> (or <code>OPENAI_BASE_URL</code> env, or <code>https://api.openai.com/v1</code>) + <code>/chat/completions</code>; a base already ending in <code>/chat/completions</code> is used as-is.</li><li>Body: <code>{"model", "messages", "stream": false}</code>; <code>temperature</code> if set; extra <code>spec.extra</code> keys other than <code>replies</code>/<code>reply</code> are merged with <code>setdefault</code> (so raw provider options pass through).</li><li>Vision: a <code>ChatMessage</code> with <code>image</code> and role <code>user</code> becomes content parts <code>[{"type":"text","text":...},{"type":"image_url","image_url":{"url": "data:image/png;base64,&lt;image&gt;"}}]</code>.</li><li>Errors: HTTP failures raise <code>ModelError("model HTTP &lt;code&gt;: &lt;body[:500]&gt;")</code>; connection errors <code>ModelError("model connection failed: ...")</code>; unexpected JSON <code>ModelError("unexpected model response: ...")</code>.</li><li>Timeout: <code>kwargs["timeout"]</code> or <code>spec.extra["timeout"]</code> or 120 s.</li></ul>
+<h3 id="command-model-details">Command model details</h3>
+<ul><li><code>spec.command</code> is argv (<code>["my-cli", "--flag"]</code>).</li><li>Stdin payload (JSON): <code>{"model", "messages": [{"role","content", optional "name"}], "prompt": "role: content\n\n...", "reasoning": spec.reasoning}</code>.</li><li>Env: <code>SKYDIVE_MODEL_API_KEY</code> is set from the resolved API key if present.</li><li>Non-zero exit raises <code>ModelError("command model exited &lt;code&gt;: &lt;stderr[:500]&gt;")</code>; empty command <code>ModelError("command model has no command")</code>.</li></ul>
+<h2 id="configuration-modelspec">Configuration (<code>ModelSpec</code>)</h2>
+<p>Fields: <code>id, provider, model, label, caption, base_url, api_key, api_key_env, command, reasoning, temperature, extra</code>.</p>
+<ul><li><code>id</code> is the option name used in <code>--model</code>, <code>default_model</code>, and the HTTP <code>/v1/models</code> response.</li><li><code>api_key</code> wins; otherwise <code>os.environ[api_key_env]</code>.</li><li><code>Config.default_model</code> defaults to <code>"echo"</code>. With no models configured, <code>Config.model()</code> returns the built-in echo spec.</li><li><code>ModelRegistry(specs)</code> provides <code>register, specs, spec(id), get(id), complete(id, messages)</code>; unknown provider -&gt; <code>ModelError("unknown model provider ...")</code>.</li></ul>
+<p>Example TOML (also in <code>examples/config.toml</code>):</p>
+<pre><code class="language-toml">default_model = &quot;local&quot;
+
+[[models]]
+id = &quot;local&quot;
+provider = &quot;openai-compatible&quot;
+model = &quot;qwen2.5-vl:7b&quot;
+base_url = &quot;http://localhost:11434/v1&quot;
+api_key_env = &quot;OLLAMA_API_KEY&quot;
+temperature = 0.2
+
+[[models]]
+id = &quot;echo&quot;
+provider = &quot;echo&quot;
+[models.extra]
+reply = &quot;move 10,10\nclick&quot;</code></pre>
+<h2 id="adding-a-provider">Adding a provider</h2>
+<ol><li>Subclass <code>ChatModel</code> and implement <code>complete(messages, **kwargs) -&gt; str</code>.</li><li>Register its name in <code>ModelRegistry.get</code> (map to your class).</li><li>Add a test in <code>skydive/tests/test_models.py</code> (local <code>HTTPServer</code> fixture pattern avoids network).</li><li>Re-run <code>python3 tools/build_wiki.py</code> if you changed <code>ModelSpec</code>/<code>Config</code>.</li></ol>
+  </article>
+</div></main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Clean-room rebuild. MIT licensed. Built from this repository by <code>tools/build_site.py</code>.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/scubamount/reskydive" target="_blank" rel="noopener">Repository</a>
+      <a href="../docs/protocol.html">Protocol</a>
+      <a href="../findings.html">Findings</a>
+      <a href="../index.html#wiki">Wiki</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

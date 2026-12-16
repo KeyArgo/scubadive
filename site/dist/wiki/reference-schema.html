@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: task store schema | Skydive wiki</title>
+  <meta name="description" content="Auto-generated SQLite schema and TaskRecord fields.">
+  <meta property="og:title" content="Reference: task store schema | Skydive wiki">
+  <meta property="og:description" content="Auto-generated SQLite schema and TaskRecord fields.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="../index.html" aria-label="Skydive home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 10V4h6M22 4h6v6M28 22v6h-6M10 28H4v-6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8v16M8 16h16" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="12.5" y="12.5" width="7" height="7" fill="#FF6B45"/></svg><span>Skydive</span></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="../index.html#language">Language</a>
+      <a href="../index.html#inside">Inside</a>
+      <a href="../index.html#evidence">Evidence</a>
+      <a href="../index.html#run">Run</a>
+      <a href="../index.html#wiki">Wiki</a>
+      <a href="https://github.com/scubamount/reskydive" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Night mode</button>
+  </div>
+</header>
+<main id="main">
+<div class="container wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Documentation"><h2>Guides</h2><ul><li><a href="overview.html">overview<span class="page-desc">What the project is, how it is laid out, and how to run it.</span></a></li><li><a href="agent-guide.html">agent-guide<span class="page-desc">How an LLM/agent should read this wiki and use the package.</span></a></li><li><a href="architecture.html">architecture<span class="page-desc">Module map, data flow, and the session loop.</span></a></li><li><a href="command-language.html">command-language<span class="page-desc">The line-based desktop command language and its semantics.</span></a></li></ul><h2>Topics</h2><ul><li><a href="models.html">models<span class="page-desc">User-supplied model providers and how to configure or add one.</span></a></li><li><a href="platforms.html">platforms<span class="page-desc">Platform backends, capabilities, and platform dependencies.</span></a></li><li><a href="recipes.html">recipes<span class="page-desc">Copy-paste usage recipes for CLI, Python, HTTP, and models.</span></a></li><li><a href="glossary.html">glossary<span class="page-desc">Terms used across the codebase and findings.</span></a></li></ul><h2>Reference</h2><ul><li><a href="reference-cli.html">reference-cli<span class="page-desc">Auto-generated CLI command and option reference (from skydive.cli).</span></a></li><li><a href="reference-config.html">reference-config<span class="page-desc">Auto-generated Config / ModelSpec fields and defaults.</span></a></li><li><a href="reference-events.html">reference-events<span class="page-desc">Auto-generated Skydive v1 event vocabulary and limits.</span></a></li><li><a href="reference-errors.html">reference-errors<span class="page-desc">Auto-generated user-facing error strings with source locations.</span></a></li><li><a href="reference-schema.html" aria-current="page">reference-schema<span class="page-desc">Auto-generated SQLite schema and TaskRecord fields.</span></a></li><li><a href="reference-tests.html">reference-tests<span class="page-desc">Auto-generated test inventory grouped by test module.</span></a></li><li><a href="reference-symbols.html">reference-symbols<span class="page-desc">Auto-generated module, class, and function index with docstrings.</span></a></li></ul><h2>Documents</h2><ul><li><a href="../docs/protocol.html">Protocol contract<span class="page-desc">docs/PROTOCOL.md</span></a></li><li><a href="../docs/architecture.html">Architecture<span class="page-desc">docs/ARCHITECTURE.md</span></a></li><li><a href="../findings.html">Reverse-engineering findings<span class="page-desc">FINDINGS.md</span></a></li></ul><h2>Site</h2><ul><li><a href="../index.html">Home<span class="page-desc">Overview, bench, and source facts</span></a></li></ul></nav>
+  <article class="wiki-article">
+    <p class="wiki-back"><a href="../index.html#wiki">Back to the wiki index</a></p>
+    <h1 id="reference-task-store-schema">Reference: task store schema</h1>
+<p>SQLite schema (<code>skydive.store.SCHEMA_V2</code>) and task record fields.</p>
+<h2 id="taskrecord"><code>TaskRecord</code></h2>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Default</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>(required)</code></td></tr><tr><td><code>title</code></td><td><code>''</code></td></tr><tr><td><code>state</code></td><td><code>'active'</code></td></tr><tr><td><code>request</code></td><td><code>''</code></td></tr><tr><td><code>created</code></td><td><code>0.0</code></td></tr><tr><td><code>changed</code></td><td><code>0.0</code></td></tr><tr><td><code>activated</code></td><td><code>0.0</code></td></tr><tr><td><code>deactivated</code></td><td><code>0.0</code></td></tr><tr><td><code>last_accessed</code></td><td><code>0.0</code></td></tr><tr><td><code>hidden</code></td><td><code>False</code></td></tr><tr><td><code>source</code></td><td><code>'user'</code></td></tr><tr><td><code>submission_id</code></td><td><code>''</code></td></tr><tr><td><code>reason</code></td><td><code>''</code></td></tr></tbody></table></div>
+<h2 id="sql">SQL</h2>
+<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS state (
+  singleton INTEGER PRIMARY KEY CHECK(singleton=1), revision INTEGER NOT NULL,
+  last_update_id TEXT, last_digest BLOB, writer_epoch TEXT, next_task_id INTEGER NOT NULL,
+  import_id TEXT, import_started REAL, last_receipt_id TEXT, last_receipt_revision INTEGER);
+INSERT OR IGNORE INTO state(singleton,revision,next_task_id) VALUES(1,0,1);
+CREATE TABLE IF NOT EXISTS pending (
+  sequence INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, kind TEXT NOT NULL, payload BLOB NOT NULL,
+  accepted INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS tasks (
+  id INTEGER PRIMARY KEY CHECK(id&gt;0), record BLOB NOT NULL, wire_bytes INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS files (
+  id TEXT PRIMARY KEY NOT NULL CHECK(length(id)&gt;0), owner_task_id INTEGER REFERENCES tasks(id) ON DELETE CASCADE,
+  revision INTEGER NOT NULL CHECK(revision&gt;=1), ciphertext TEXT NOT NULL CHECK(length(ciphertext)&gt;0),
+  wire_bytes INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS file_task_refs (
+  file_id TEXT NOT NULL REFERENCES files(id) ON DELETE CASCADE,
+  task_id INTEGER NOT NULL REFERENCES tasks(id) DEFERRABLE INITIALLY DEFERRED,
+  PRIMARY KEY(file_id,task_id)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS history_items (
+  id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL, created REAL NOT NULL, expires_at REAL NOT NULL,
+  revision INTEGER NOT NULL, record BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS file_item_refs (
+  file_id TEXT NOT NULL REFERENCES files(id) ON DELETE CASCADE,
+  item_id TEXT NOT NULL REFERENCES history_items(id) DEFERRABLE INITIALLY DEFERRED,
+  PRIMARY KEY(file_id,item_id)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS history_blobs (
+  id TEXT PRIMARY KEY NOT NULL, item_id TEXT NOT NULL REFERENCES history_items(id) ON DELETE CASCADE,
+  media_type TEXT NOT NULL, byte_count INTEGER NOT NULL CHECK(byte_count BETWEEN 1 AND 8388608),
+  sealed BLOB NOT NULL CHECK(length(sealed)=byte_count));
+CREATE TABLE IF NOT EXISTS history_session (
+  singleton INTEGER PRIMARY KEY CHECK(singleton=1), number INTEGER NOT NULL DEFAULT 0, id TEXT,
+  confirmed INTEGER NOT NULL DEFAULT 0, activity REAL NOT NULL DEFAULT 0, writer_pid INTEGER, writer_process TEXT);
+INSERT OR IGNORE INTO history_session(singleton) VALUES(1);
+CREATE TABLE IF NOT EXISTS note_files (
+  task_id INTEGER NOT NULL, path TEXT NOT NULL, contents TEXT NOT NULL, touched REAL NOT NULL,
+  PRIMARY KEY(task_id, path));
+PRAGMA user_version=2;</code></pre>
+<h2 id="notes-on-operations">Notes on operations</h2>
+<ul><li><code>create_task</code> assigns the next id from <code>state.next_task_id</code> and bumps <code>state.revision</code>.</li><li><code>activate_task</code> queues any other active task, marks the target active and unhidden.</li><li><code>dismiss_task</code> sets state <code>done</code>, <code>hidden=True</code>; <code>finish_task</code> sets <code>done</code> without hiding.</li><li>All public methods hold a re-entrant lock, so a store can be shared across threads.</li><li>History ids follow <code>&lt;session&gt;/window0/itemNNNNNN</code>, starting at <code>item000001</code>.</li><li>Note paths used by the app convention: <code>memory.md</code>, <code>preferences.md</code> at task id 0 (permanent memory), <code>task1/notes.md</code> style for task notes.</li></ul>
+  </article>
+</div></main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Clean-room rebuild. MIT licensed. Built from this repository by <code>tools/build_site.py</code>.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/scubamount/reskydive" target="_blank" rel="noopener">Repository</a>
+      <a href="../docs/protocol.html">Protocol</a>
+      <a href="../findings.html">Findings</a>
+      <a href="../index.html#wiki">Wiki</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

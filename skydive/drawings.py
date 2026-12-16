@@ -153,8 +153,7 @@ class DrawingStore:
         self.ink: dict[str, InkState] = {"desktop": InkState()}
         self._next_id = 1
 
-    # -- canvases ---------------------------------------------------------
-
+    # Canvases
     def add_canvas(self, canvas_id: str, owner: str = "", window: int = 0) -> Canvas:
         if len(self.canvases) >= MAX_CANVASES:
             raise DrawingError("Canvas list exceeds 32 entries.")
@@ -186,8 +185,7 @@ class DrawingStore:
     def _canvas_drawing_count(self, canvas_id: str) -> int:
         return sum(1 for n in self.nodes if n.canvas_id == canvas_id)
 
-    # -- drawing nodes ----------------------------------------------------
-
+    # Drawing nodes
     def _fresh_id(self, prefix: str) -> str:
         while True:
             candidate = f"{prefix}-{self._next_id}"
@@ -269,8 +267,7 @@ class DrawingStore:
     def find(self, drawing_id: str) -> Optional[DrawingNode]:
         return next((n for n in self.nodes if n.id == drawing_id), None)
 
-    # -- ink --------------------------------------------------------------
-
+    # Ink
     def apply_ink(self, cmd: Command, canvas_id: str = "desktop") -> InkState:
         state = self.ink.setdefault(canvas_id, InkState())
         tool = cmd.tool
@@ -342,17 +339,17 @@ class DrawingStore:
                     state.current = InkStroke("selection", points, canvas_id=canvas_id)
                     state.tool_down = action == "down"
             return state
-        # pens and eraser
+        # Pens and eraser
         if tool == "eraser":
             if action == "move" and not points:
                 raise DrawingError("Start with an absolute point.")
             if points:
-                # erase strokes whose points fall near the eraser path
                 for s in list(state.strokes):
                     if any(self._near(s, p) for p in points):
                         state.strokes.remove(s)
             return state
         # pen2..pen7
+
         if action in ("move", "down", "up", "", None):
             if action == "down" or (action in ("", None) and points and not state.tool_down):
                 if state.current is not None:

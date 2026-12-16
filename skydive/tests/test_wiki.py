@@ -17,6 +17,24 @@ def test_wiki_is_generated_and_current():
     assert proc.returncode == 0, proc.stderr
 
 
+def test_site_is_generated_and_current():
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "build_site.py"), "--check"],
+        capture_output=True,
+        text=True,
+        cwd=ROOT,
+    )
+    assert proc.returncode == 0, proc.stderr
+
+
+def test_site_has_no_home_paths():
+    dist = ROOT / "site" / "dist"
+    for path in dist.rglob("*"):
+        if path.suffix in (".html", ".css", ".js"):
+            text = path.read_text(encoding="utf-8")
+            assert "/Users/" not in text and "/home/" not in text, path
+
+
 def test_wiki_manifest_and_links():
     manifest = json.loads((WIKI / "manifest.json").read_text(encoding="utf-8"))
     pages = {p["path"] for p in manifest["pages"]}

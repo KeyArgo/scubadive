@@ -20,13 +20,13 @@ Source: `skydive/cli.py` (module docstring: Command-line interface for the clean
 
 - `cmd_platforms(args: argparse.Namespace) -> int` (line 26)
 - `cmd_models(args: argparse.Namespace) -> int` (line 42)
-- `cmd_parse(args: argparse.Namespace) -> int` (line 61)
-- `cmd_exec(args: argparse.Namespace) -> int` (line 85)
-- `cmd_run(args: argparse.Namespace) -> int` (line 102)
-- `cmd_prompt(args: argparse.Namespace) -> int` (line 155)
-- `cmd_serve(args: argparse.Namespace) -> int` (line 165)
-- `build_parser() -> argparse.ArgumentParser` (line 172)
-- `main(argv: Optional[list[str]]=None) -> int` (line 218)
+- `cmd_parse(args: argparse.Namespace) -> int` (line 63)
+- `cmd_exec(args: argparse.Namespace) -> int` (line 87)
+- `cmd_run(args: argparse.Namespace) -> int` (line 106)
+- `cmd_prompt(args: argparse.Namespace) -> int` (line 172)
+- `cmd_serve(args: argparse.Namespace) -> int` (line 182)
+- `build_parser() -> argparse.ArgumentParser` (line 194)
+- `main(argv: Optional[list[str]]=None) -> int` (line 243)
 
 ## `skydive.codec`
 
@@ -34,25 +34,25 @@ Source: `skydive/codec.py` (module docstring: Media codec helpers.)
 
 ### `class MediaError`(Exception)
 
-- Line 26. 
+- Line 25. 
 
-- `pcm_bytes_to_monotonic_ms(num_bytes: int) -> float` (line 30) — Duration in ms of `num_bytes` of 48 kHz stereo 16-bit PCM.
-- `require_stereo_48k(sample_rate: int, channels: int) -> None` (line 35) — Mirror the app's check: 'Skydive audio requires 48 kHz stereo PCM.'
-- `opus_available() -> bool` (line 41)
-- `encode_opus(pcm: bytes, bitrate: int=64000, frame_ms: int=20) -> bytes` (line 45) — Encode interleaved 16-bit stereo 48 kHz PCM to Opus in an Ogg container.
-- `decode_opus(ogg: bytes) -> bytes` (line 65) — Decode an Ogg Opus stream to interleaved 16-bit stereo 48 kHz PCM.
+- `pcm_bytes_to_monotonic_ms(num_bytes: int) -> float` (line 29): Duration in ms of `num_bytes` of 48 kHz stereo 16-bit PCM.
+- `require_stereo_48k(sample_rate: int, channels: int) -> None` (line 34): Mirror the app's check: 'Skydive audio requires 48 kHz stereo PCM.'
+- `opus_available() -> bool` (line 40)
+- `encode_opus(pcm: bytes, bitrate: int=64000, frame_ms: int=20) -> bytes` (line 44): Encode interleaved 16-bit stereo 48 kHz PCM to Opus in an Ogg container.
+- `decode_opus(ogg: bytes) -> bytes` (line 82): Decode an Ogg Opus stream to interleaved 16-bit stereo 48 kHz PCM.
 ### `class NalUnit`
 
-- Line 91. 
-  - `kind(self) -> str` (line 99)
+- Line 118. 
+  - `kind(self) -> str` (line 126)
 
-- `split_annex_b(data: bytes) -> list[bytes]` (line 108) — Split an Annex B byte stream into NAL units (without start codes).
-- `parse_annex_b(data: bytes, codec: str='avc') -> list[NalUnit]` (line 131) — Parse NAL units with type/keyframe information.
-- `annex_b_start_code_lengths(data: bytes) -> list[int]` (line 163) — Return lengths (3 or 4) of the start codes in an Annex B stream.
-- `is_keyframe(units: list[NalUnit]) -> bool` (line 184)
-- `first_frame_type(data: bytes, codec: str='avc') -> Optional[int]` (line 188)
-- `frame_tokens(width: int, height: int) -> int` (line 199) — A rough token cost for one frame (patch-grid estimate).
-- `estimate_bits_per_second(points: int, hz: float) -> float` (line 211)
+- `split_annex_b(data: bytes) -> list[bytes]` (line 143): Split an Annex B byte stream into NAL units (without start codes).
+- `parse_annex_b(data: bytes, codec: str='avc') -> list[NalUnit]` (line 166): Parse NAL units with type/keyframe information.
+- `annex_b_start_code_lengths(data: bytes) -> list[int]` (line 200): Return lengths (3 or 4) of the start codes in an Annex B stream.
+- `is_keyframe(units: list[NalUnit]) -> bool` (line 221)
+- `first_frame_type(data: bytes, codec: str='avc') -> Optional[int]` (line 225)
+- `frame_tokens(width: int, height: int) -> int` (line 239): A rough token cost for one frame (patch-grid estimate).
+- `estimate_bits_per_second(points: int, hz: float) -> float` (line 251)
 
 ## `skydive.commands`
 
@@ -60,17 +60,17 @@ Source: `skydive/commands.py` (module docstring: The Skydive desktop command lan
 
 ### `class CommandError`(ValueError)
 
-- Line 95. A reply line could not be parsed or failed validation.
+- Line 105. A reply line could not be parsed or failed validation.
 
 ### `class Command`
 
-- Line 100. 
+- Line 110. 
 
-- `parse_command(line: str) -> Command` (line 805) — Parse one command line (without validation against a picture).
-- `validate_command(cmd: Command, picture: Optional[Picture]) -> None` (line 889) — Validate coordinate ranges and per-command constraints against a picture.
-- `parse_commands(text: str, picture: Optional[Picture]=None, max_bytes: Optional[int]=None, stop_on_error: bool=False) -> list[Command]` (line 932) — Parse a model reply into commands.
-- `parse_reply(text: str, picture: Optional[Picture]=None, max_bytes: int=8192) -> tuple[list[Command], Optional[str]]` (line 962) — Resilient reply parser.
-- `format_command(cmd: Command) -> str` (line 989) — Render a command back to its canonical line form.
+- `parse_command(line: str) -> Command` (line 901): Parse one command line (without validation against a picture).
+- `validate_command(cmd: Command, picture: Optional[Picture]) -> None` (line 985): Validate coordinate ranges and per-command constraints against a picture.
+- `parse_commands(text: str, picture: Optional[Picture]=None, max_bytes: Optional[int]=None, stop_on_error: bool=False) -> list[Command]` (line 1044): Parse a model reply into commands.
+- `parse_reply(text: str, picture: Optional[Picture]=None, max_bytes: int=8192) -> tuple[list[Command], Optional[str]]` (line 1074): Resilient reply parser.
+- `format_command(cmd: Command) -> str` (line 1101): Render a command back to its canonical line form.
 
 ## `skydive.config`
 
@@ -85,7 +85,7 @@ Source: `skydive/config.py` (module docstring: Configuration: config file, envir
 
 - Line 44. 
   - `default(cls) -> 'Config'` (line 67)
-  - `load(cls, path: 'str | Path | None'=None) -> 'Config'` (line 71) — Load config from JSON or TOML (or the default config directory).
+  - `load(cls, path: 'str | Path | None'=None) -> 'Config'` (line 71): Load config from JSON or TOML (or the default config directory).
   - `from_dict(cls, data: dict[str, Any]) -> 'Config'` (line 88)
   - `to_dict(self) -> dict[str, Any]` (line 100)
   - `model(self, model_id: str | None=None) -> ModelSpec` (line 105)
@@ -101,41 +101,41 @@ Source: `skydive/drawings.py` (module docstring: Glass drawings and ink layers (
 ### `class DrawingNode`
 
 - Line 22. 
-  - `bounding_box(self) -> tuple[float, float, float, float]` (line 44) — (x0, y0, x1, y1) in picture points (approximate for circles/labels).
+  - `bounding_box(self) -> tuple[float, float, float, float]` (line 44): (x0, y0, x1, y1) in picture points (approximate for circles/labels).
   - `contains(self, x: float, y: float) -> bool` (line 60)
   - `to_dict(self) -> dict[str, Any]` (line 64)
 
 ### `class Canvas`
 
-- Line 95. 
+- Line 100. 
 
 ### `class InkStroke`
 
-- Line 103. 
+- Line 108. 
 
 ### `class InkState`
 
-- Line 114. Per-canvas ink tool state (mirrors DesktopControl ink overlay).
-  - `reset(self) -> None` (line 129)
+- Line 119. Per-canvas ink tool state (mirrors DesktopControl ink overlay).
+  - `reset(self) -> None` (line 134)
 
 ### `class DrawingError`(ValueError)
 
-- Line 142. Raised when a drawing command cannot be applied.
+- Line 147. Raised when a drawing command cannot be applied.
 
 ### `class DrawingStore`
 
-- Line 146. Tracks drawings, canvases and ink for the desktop and attached canvases.
-  - `__init__(self, picture: Optional[Picture]=None)` (line 149)
-  - `add_canvas(self, canvas_id: str, owner: str='', window: int=0) -> Canvas` (line 158)
-  - `close_canvas(self, canvas_id: str) -> None` (line 168)
-  - `canvas_list(self) -> list[dict[str, Any]]` (line 174)
-  - `apply_command(self, cmd: Command, canvas_id: str='desktop') -> Optional[DrawingNode]` (line 198) — Apply one drawing command and return the created/updated node.
-  - `clear(self, canvas_id: Optional[str]=None) -> None` (line 252)
-  - `dismiss_at(self, x: float, y: float, canvas_id: str='desktop') -> list[DrawingNode]` (line 262) — A plain left click dismisses the annotation under the point.
-  - `find(self, drawing_id: str) -> Optional[DrawingNode]` (line 269)
-  - `apply_ink(self, cmd: Command, canvas_id: str='desktop') -> InkState` (line 274)
-  - `strokes_append(state: InkState, stroke: InkStroke, offset: list[tuple[float, float]]) -> None` (line 386)
-  - `ink_stats(self) -> dict[str, Any]` (line 404)
+- Line 151. Tracks drawings, canvases and ink for the desktop and attached canvases.
+  - `__init__(self, picture: Optional[Picture]=None)` (line 154)
+  - `add_canvas(self, canvas_id: str, owner: str='', window: int=0) -> Canvas` (line 162)
+  - `close_canvas(self, canvas_id: str) -> None` (line 172)
+  - `canvas_list(self) -> list[dict[str, Any]]` (line 178)
+  - `apply_command(self, cmd: Command, canvas_id: str='desktop') -> Optional[DrawingNode]` (line 201): Apply one drawing command and return the created/updated node.
+  - `clear(self, canvas_id: Optional[str]=None) -> None` (line 257)
+  - `dismiss_at(self, x: float, y: float, canvas_id: str='desktop') -> list[DrawingNode]` (line 267): A plain left click dismisses the annotation under the point.
+  - `find(self, drawing_id: str) -> Optional[DrawingNode]` (line 276)
+  - `apply_ink(self, cmd: Command, canvas_id: str='desktop') -> InkState` (line 280)
+  - `strokes_append(state: InkState, stroke: InkStroke, offset: list[tuple[float, float]]) -> None` (line 420)
+  - `ink_stats(self) -> dict[str, Any]` (line 444)
 
 
 ## `skydive.executor`
@@ -159,12 +159,12 @@ Source: `skydive/executor.py` (module docstring: Desktop-control executor.)
 
 - Line 63. Executes commands against a Platform and tracks input state.
   - `__init__(self, platform: Platform, drawings: Optional[DrawingStore]=None, *, clock: Callable[[], float]=time.monotonic, local_mac: Optional[bool]=None, symbolic_hotkeys_enabled: Optional[bool]=None, cursor_speed: str='balanced')` (line 66)
-  - `any_held(self) -> bool` (line 99)
-  - `release_all(self) -> None` (line 102)
-  - `execute(self, cmd: Command, picture: Optional[Picture]=None) -> CommandResult` (line 136) — Execute one command. Raises ExecutorError on failure.
-  - `execute_reply(self, commands: list[Command], picture: Optional[Picture]=None) -> list[CommandResult]` (line 155) — Execute a reply's commands in order.
+  - `any_held(self) -> bool` (line 102)
+  - `release_all(self) -> None` (line 105)
+  - `execute(self, cmd: Command, picture: Optional[Picture]=None) -> CommandResult` (line 138): Execute one command. Raises ExecutorError on failure.
+  - `execute_reply(self, commands: list[Command], picture: Optional[Picture]=None) -> list[CommandResult]` (line 157): Execute a reply's commands in order.
 
-- `platform_picture(platform: Platform) -> Picture` (line 510)
+- `platform_picture(platform: Platform) -> Picture` (line 577)
 
 ## `skydive.geometry`
 
@@ -175,13 +175,13 @@ Source: `skydive/geometry.py` (module docstring: Shared geometry: picture size, 
 - Line 11. The current picture (screen frame) in points; a.k.a. picture coordinates.
   - `contains(self, x: float, y: float) -> bool` (line 17)
 
-- `parse_color(token: str) -> str` (line 42) — Normalize a COLOR token (name, #RRGGBB, #RRGGBBAA) to #RRGGBBAA.
-- `parse_identifier(token: str) -> str` (line 57) — Drawing IDs are [A-Za-z0-9][A-Za-z0-9._:-]{0,255}.
-- `parse_speed(token: str) -> float` (line 75) — A speed token is either a preset name or a finite rate >= 1 pt/s.
-- `parse_number(token: str) -> float` (line 86)
-- `parse_int(token: str, what: str='integer') -> int` (line 93)
-- `parse_coord_pair(token: str) -> tuple[str, float, float]` (line 99) — Parse `X,Y` into (mode, x, y) where mode is 'abs' | 'rel'.
-- `clamp_optional(x: Optional[float], lo: float, hi: float) -> Optional[float]` (line 118)
+- `parse_color(token: str) -> str` (line 42): Normalize a COLOR token (name, #RRGGBB, #RRGGBBAA) to #RRGGBBAA.
+- `parse_identifier(token: str) -> str` (line 57): Drawing IDs are [A-Za-z0-9][A-Za-z0-9._:-]{0,255}.
+- `parse_speed(token: str) -> float` (line 74): A speed token is either a preset name or a finite rate >= 1 pt/s.
+- `parse_number(token: str) -> float` (line 85)
+- `parse_int(token: str, what: str='integer') -> int` (line 92)
+- `parse_coord_pair(token: str) -> tuple[str, float, float]` (line 98): Parse `X,Y` into (mode, x, y) where mode is 'abs' | 'rel'.
+- `clamp_optional(x: Optional[float], lo: float, hi: float) -> Optional[float]` (line 117)
 
 ## `skydive.models`
 
@@ -249,7 +249,7 @@ Source: `skydive/models.py` (module docstring: Chat model providers with pluggab
 Source: `skydive/platforms/__init__.py` (module docstring: Platform backends: macOS, Linux/Omarchy, WSL, Windows, and in-memory.)
 
 - `detect_platform() -> str` (line 36)
-- `get_platform(name: str | None=None, **kwargs)` (line 51) — Return a Platform implementation for `name` (or the detected one).
+- `get_platform(name: str | None=None, **kwargs)` (line 51): Return a Platform implementation for `name` (or the detected one).
 - `has_tool(name: str) -> bool` (line 75)
 
 ## `skydive.platforms.base`
@@ -319,23 +319,23 @@ Source: `skydive/platforms/linux.py` (module docstring: Linux / Omarchy desktop 
 
 ### `class LinuxPlatform`
 
-- Line 41. 
-  - `__init__(self, *, dry_run: bool=False, **_: Any)` (line 44)
-  - `displays(self) -> list[DisplayInfo]` (line 117)
-  - `picture(self, display_id: str='') -> Picture` (line 125)
-  - `screenshot(self, display_id: str='') -> Screenshot` (line 130)
-  - `pointer(self) -> PointerState` (line 173)
-  - `move_to(self, x: float, y: float, duration_ms: float=0.0) -> None` (line 186)
-  - `click(self, button: str='left', count: int=1) -> None` (line 194)
-  - `mouse_down(self, button: str='left') -> None` (line 203)
-  - `mouse_up(self, button: str='left') -> None` (line 211)
-  - `scroll(self, dy: int, dx: int=0) -> None` (line 219)
-  - `key_down(self, key: str, modifiers: list[str] | None=None) -> None` (line 240)
-  - `key_up(self, key: str, modifiers: list[str] | None=None) -> None` (line 249)
-  - `type_text(self, text: str) -> None` (line 258)
-  - `symbolic_hotkey(self, name: str) -> None` (line 265) — Linux has no Carbon symbolic hotkeys; map the common ones.
-  - `set_clipboard(self, text: str) -> None` (line 281)
-  - `sleep_ms(self, ms: float) -> None` (line 297)
+- Line 108. 
+  - `__init__(self, *, dry_run: bool=False, **_: Any)` (line 111)
+  - `displays(self) -> list[DisplayInfo]` (line 192)
+  - `picture(self, display_id: str='') -> Picture` (line 203)
+  - `screenshot(self, display_id: str='') -> Screenshot` (line 210)
+  - `pointer(self) -> PointerState` (line 256)
+  - `move_to(self, x: float, y: float, duration_ms: float=0.0) -> None` (line 275)
+  - `click(self, button: str='left', count: int=1) -> None` (line 283)
+  - `mouse_down(self, button: str='left') -> None` (line 297)
+  - `mouse_up(self, button: str='left') -> None` (line 305)
+  - `scroll(self, dy: int, dx: int=0) -> None` (line 313)
+  - `key_down(self, key: str, modifiers: list[str] | None=None) -> None` (line 338)
+  - `key_up(self, key: str, modifiers: list[str] | None=None) -> None` (line 347)
+  - `type_text(self, text: str) -> None` (line 356)
+  - `symbolic_hotkey(self, name: str) -> None` (line 363): Linux has no Carbon symbolic hotkeys; map the common ones.
+  - `set_clipboard(self, text: str) -> None` (line 379)
+  - `sleep_ms(self, ms: float) -> None` (line 400)
 
 
 ## `skydive.platforms.macos`
@@ -344,24 +344,24 @@ Source: `skydive/platforms/macos.py` (module docstring: macOS desktop backend.)
 
 ### `class MacOSPlatform`
 
-- Line 61. 
-  - `__init__(self, *, dry_run: bool=False, **_: Any)` (line 64)
-  - `displays(self) -> list[DisplayInfo]` (line 81)
-  - `picture(self, display_id: str='') -> Picture` (line 126)
-  - `screenshot(self, display_id: str='') -> Screenshot` (line 132)
-  - `pointer(self) -> PointerState` (line 146)
-  - `move_to(self, x: float, y: float, duration_ms: float=0.0) -> None` (line 154)
-  - `click(self, button: str='left', count: int=1) -> None` (line 166)
-  - `mouse_down(self, button: str='left') -> None` (line 186)
-  - `mouse_up(self, button: str='left') -> None` (line 199)
-  - `scroll(self, dy: int, dx: int=0) -> None` (line 212)
-  - `key_down(self, key: str, modifiers: list[str] | None=None) -> None` (line 233)
-  - `key_up(self, key: str, modifiers: list[str] | None=None) -> None` (line 248)
-  - `type_text(self, text: str) -> None` (line 263)
-  - `symbolic_hotkey(self, name: str) -> None` (line 282)
-  - `set_clipboard(self, text: str) -> None` (line 297)
-  - `set_clipboard_image(self, shot: Screenshot) -> None` (line 303)
-  - `sleep_ms(self, ms: float) -> None` (line 307)
+- Line 138. 
+  - `__init__(self, *, dry_run: bool=False, **_: Any)` (line 141)
+  - `displays(self) -> list[DisplayInfo]` (line 157)
+  - `picture(self, display_id: str='') -> Picture` (line 217)
+  - `screenshot(self, display_id: str='') -> Screenshot` (line 223)
+  - `pointer(self) -> PointerState` (line 241)
+  - `move_to(self, x: float, y: float, duration_ms: float=0.0) -> None` (line 249)
+  - `click(self, button: str='left', count: int=1) -> None` (line 265)
+  - `mouse_down(self, button: str='left') -> None` (line 288)
+  - `mouse_up(self, button: str='left') -> None` (line 303)
+  - `scroll(self, dy: int, dx: int=0) -> None` (line 318)
+  - `key_down(self, key: str, modifiers: list[str] | None=None) -> None` (line 342)
+  - `key_up(self, key: str, modifiers: list[str] | None=None) -> None` (line 357)
+  - `type_text(self, text: str) -> None` (line 372)
+  - `symbolic_hotkey(self, name: str) -> None` (line 391)
+  - `set_clipboard(self, text: str) -> None` (line 406)
+  - `set_clipboard_image(self, shot: Screenshot) -> None` (line 412)
+  - `sleep_ms(self, ms: float) -> None` (line 416)
 
 
 ## `skydive.platforms.windows`
@@ -466,10 +466,10 @@ Source: `skydive/session.py` (module docstring: The Skydive session loop: model 
 
 - Line 42. One desktop-control conversation.
   - `__init__(self, model: ChatModel | ModelSpec | str | None=None, *, config: Optional[Config]=None, platform: Any=None, executor: Optional[DesktopExecutor]=None, store: Optional[TaskStore]=None, registry: Optional[ModelRegistry]=None, on_event: Optional[Callable[[SessionEvent], None]]=None, platform_name: Optional[str]=None, system_prompt_extra: str='')` (line 45)
-  - `picture(self) -> Picture` (line 103)
-  - `system_prompt(self) -> str` (line 109)
-  - `send(self, text: str, image: Optional[str]=None, *, max_steps: int=1) -> list[CommandResult]` (line 133) — Submit user text, get a model reply, execute it, return results.
-  - `list_canvases(self) -> list[dict[str, Any]]` (line 215)
+  - `picture(self) -> Picture` (line 105)
+  - `system_prompt(self) -> str` (line 111)
+  - `send(self, text: str, image: Optional[str]=None, *, max_steps: int=1) -> list[CommandResult]` (line 134): Submit user text, get a model reply, execute it, return results.
+  - `list_canvases(self) -> list[dict[str, Any]]` (line 231)
 
 
 ## `skydive.store`
@@ -490,21 +490,21 @@ Source: `skydive/store.py` (module docstring: Local task store (SQLite), modelle
 - Line 115. SQLite-backed task store.
   - `__init__(self, path: 'str | Path'=':memory:')` (line 118)
   - `close(self) -> None` (line 129)
-  - `revision(self) -> int` (line 135)
-  - `next_task_id(self) -> int` (line 149)
-  - `create_task(self, title: str='', request: str='', state: str='active', source: str='user', submission_id: str='') -> TaskRecord` (line 155)
-  - `get_task(self, task_id: int) -> Optional[TaskRecord]` (line 181)
-  - `list_tasks(self, include_hidden: bool=False) -> list[TaskRecord]` (line 202)
-  - `save_task(self, rec: TaskRecord) -> TaskRecord` (line 208)
-  - `activate_task(self, task_id: int) -> TaskRecord` (line 220)
-  - `dismiss_task(self, task_id: int, reason: str='') -> TaskRecord` (line 236)
-  - `finish_task(self, task_id: int, reason: str='') -> TaskRecord` (line 247)
-  - `delete_task(self, task_id: int) -> None` (line 257)
-  - `set_note(self, task_id: int, path: str, contents: str) -> None` (line 271)
-  - `get_note(self, task_id: int, path: str) -> Optional[str]` (line 279)
-  - `list_notes(self, task_id: Optional[int]=None) -> list[dict[str, Any]]` (line 286)
-  - `delete_note(self, task_id: int, path: str) -> None` (line 296)
-  - `clear_memory(self) -> None` (line 301) — Clear saved permanent memory (task_id 0 notes).
-  - `append_history(self, kind: str, record: dict[str, Any], retention_seconds: float=30 * 86400) -> str` (line 309)
-  - `history(self) -> list[dict[str, Any]]` (line 330)
-  - `snapshot(self) -> dict[str, Any]` (line 346)
+  - `revision(self) -> int` (line 134)
+  - `next_task_id(self) -> int` (line 156)
+  - `create_task(self, title: str='', request: str='', state: str='active', source: str='user', submission_id: str='') -> TaskRecord` (line 165)
+  - `get_task(self, task_id: int) -> Optional[TaskRecord]` (line 198)
+  - `list_tasks(self, include_hidden: bool=False) -> list[TaskRecord]` (line 228)
+  - `save_task(self, rec: TaskRecord) -> TaskRecord` (line 234)
+  - `activate_task(self, task_id: int) -> TaskRecord` (line 247)
+  - `dismiss_task(self, task_id: int, reason: str='') -> TaskRecord` (line 263)
+  - `finish_task(self, task_id: int, reason: str='') -> TaskRecord` (line 274)
+  - `delete_task(self, task_id: int) -> None` (line 284)
+  - `set_note(self, task_id: int, path: str, contents: str) -> None` (line 298)
+  - `get_note(self, task_id: int, path: str) -> Optional[str]` (line 306)
+  - `list_notes(self, task_id: Optional[int]=None) -> list[dict[str, Any]]` (line 314)
+  - `delete_note(self, task_id: int, path: str) -> None` (line 327)
+  - `clear_memory(self) -> None` (line 334): Clear saved permanent memory (task_id 0 notes).
+  - `append_history(self, kind: str, record: dict[str, Any], retention_seconds: float=30 * 86400) -> str` (line 341)
+  - `history(self) -> list[dict[str, Any]]` (line 368)
+  - `snapshot(self) -> dict[str, Any]` (line 395)

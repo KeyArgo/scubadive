@@ -1,4 +1,4 @@
-# Skydive — Reverse-Engineering Findings
+# Skydive: Reverse-Engineering Findings
 
 Clean-room notes produced from the installed macOS build using REA (`rea analyze`,
 `rea inspect-macho`, `rea search`, `rea inspect-native-dispatch-metadata`), Kuna
@@ -117,7 +117,7 @@ canvases, ...`):
   any keys or modifiers are held.", "Symbolic hotkeys are disabled."
 * Timing: `sleep` / `sleepMILLISECONDS`; `wait TIMESTAMP` ("one finite, nonnegative
   monotonic reference timestamp in seconds").
-* `confirm MILLISECONDS X,Y` — local Mac only ("The confirm command requires the
+* `confirm MILLISECONDS X,Y`: local Mac only ("The confirm command requires the
   local Mac.", "Use release before confirm.", `cancelConfirmation`).
 * Screenshots: `screenshot`, `screenshotToClipboard`, `screenshotRegion`,
   `screenshotRegionToClipboard`, `screenshot_region`.
@@ -179,8 +179,8 @@ canvases, ...`):
 `skydive/` in this repo rebuilds the same loop natively with **user-supplied models**
 (OpenAI-compatible chat APIs, local Ollama/vLLM/LM Studio/llama.cpp, CLI commands,
 offline echo) and platform backends for **macOS, Linux/Omarchy, WSL, Windows**.
-It re-implements the documented pieces that define observable behavior — the
+It re-implements the documented pieces that define observable behavior: the
 line-based command language and its semantics, the desktop-control executor with
 hold/release state and annotation dismissal, the glass drawing node model, the
-event vocabulary, and task/state snapshots — with an original implementation and
+event vocabulary, and task/state snapshots, with an original implementation and
 no OpenAI-hosted code or assets. See `docs/PROTOCOL.md` for the wire contract.

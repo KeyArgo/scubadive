@@ -7,10 +7,10 @@ macOS), rebuilt in Python 3.11+ with **no runtime dependencies** and
 
 It has two halves:
 
-1. `FINDINGS.md` + `rea-evidence/` — the reverse-engineering record of the
+1. `FINDINGS.md` + `rea-evidence/`: the reverse-engineering record of the
    installed macOS app (bundle layout, architecture, wire protocol, command
    language, models/auth/telemetry, local persistence).
-2. `skydive/` — the clean-room implementation that reproduces the documented,
+2. `skydive/`: the clean-room implementation that reproduces the documented,
    observable behavior: the line-based desktop command language, the
    desktop-control executor, the glass drawing/ink model, the Skydive v1 event
    vocabulary, and the task store. `docs/PROTOCOL.md` is the wire contract.

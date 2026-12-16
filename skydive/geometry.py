@@ -66,9 +66,8 @@ _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,255}$")
 SpeedPreset = float
 
 
-# Preset speeds expressed in desktop points per second. The exact values
-# from the original app's prompt are configurable; these defaults follow the
-# documented presets: deliberate, balanced, fast.
+# Preset speeds in desktop points per second; values match the documented presets.
+
 SPEED_PRESETS = {"deliberate": 600.0, "balanced": 1200.0, "fast": 3000.0}
 
 

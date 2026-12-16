@@ -130,7 +130,7 @@ def build_reference_symbols() -> str:
                         doc = _doc_first(item)
                         lines.append(
                             f"  - `{item.name}{_sig(item)}` (line {item.lineno})"
-                            + (f" — {doc}" if doc else "")
+                            + (f": {doc}" if doc else "")
                         )
                 lines.append("")
             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -139,7 +139,7 @@ def build_reference_symbols() -> str:
                 doc = _doc_first(node)
                 lines.append(
                     f"- `{node.name}{_sig(node)}` (line {node.lineno})"
-                    + (f" — {doc}" if doc else "")
+                    + (f": {doc}" if doc else "")
                 )
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
@@ -244,7 +244,7 @@ def build_reference_events() -> str:
         "",
         "## Helpers",
         "",
-        "- `WireEvent(type, payload, event_id, observed_at_ntp_ms)` — `to_dict()`, `encode()`, `decode(data)`",
+        "- `WireEvent(type, payload, event_id, observed_at_ntp_ms)`: `to_dict()`, `encode()`, `decode(data)`",
         "- `event`, `session_created`, `computer_commands`, `command_results`,",
         "  `input_text_append`, `tool_result_submit`, `telemetry_report`, `task_event`",
         "- `EventDecoder.decode_line(line, known_types)` collects `errors` and `unsupported`",
@@ -347,7 +347,7 @@ def build_reference_cli() -> str:
         "",
         "Generated from `skydive.cli.build_parser()`.",
         "",
-        f"`{parser.prog}` — {parser.description}",
+        f"`{parser.prog}`: {parser.description}",
         "",
     ]
     sub_actions = [
@@ -359,7 +359,7 @@ def build_reference_cli() -> str:
     lines.append("")
     for a in parser._actions:
         if a.option_strings and not isinstance(a.choices, dict):
-            lines.append(f"- `{'`, `'.join(a.option_strings)}` — {a.help or ''}")
+            lines.append(f"- `{'`, `'.join(a.option_strings)}`: {a.help or ''}")
     lines.append("")
     if sub_actions:
         choices = sub_actions[0].choices
@@ -373,7 +373,7 @@ def build_reference_cli() -> str:
             if not opts:
                 lines.append("(no options)")
             for a in opts:
-                help_text = f" — {a.help}" if a.help else ""
+                help_text = f": {a.help}" if a.help else ""
                 if a.option_strings:
                     default = "" if a.default is None else f" (default `{a.default}`)"
                     typ = f", type `{a.type.__name__}`" if a.type else ""
@@ -466,7 +466,7 @@ BUILDERS = {
 
 def build_index(pages: list[tuple[str, str]]) -> str:
     lines = [
-        "# LLM wiki — index",
+        "# LLM wiki: index",
         "",
         "Machine-friendly documentation for the clean-room Skydive rebuild. Start",
         "with `overview.md`, then follow the links below. Generated reference",
@@ -476,7 +476,7 @@ def build_index(pages: list[tuple[str, str]]) -> str:
         "",
     ]
     for name, desc in pages:
-        lines.append(f"- [`{name}`]({name}) — {desc}")
+        lines.append(f"- [`{name}`]({name}): {desc}")
     lines += [
         "",
         "Machine-readable metadata: [`manifest.json`](manifest.json)",

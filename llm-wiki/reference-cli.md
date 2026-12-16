@@ -2,12 +2,12 @@
 
 Generated from `skydive.cli.build_parser()`.
 
-`skydive` — Clean-room Skydive: computer-use agent with user-supplied models
+`skydive`: Clean-room Skydive: computer-use agent with user-supplied models
 
 ## Global options
 
-- `-h`, `--help` — show this help message and exit
-- `--config` — config file (JSON or TOML)
+- `-h`, `--help`: show this help message and exit
+- `--config`: config file (JSON or TOML)
 
 ## `skydive platforms`
 

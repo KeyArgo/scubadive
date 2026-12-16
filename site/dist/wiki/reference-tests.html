@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: tests | Skydive wiki</title>
+  <meta name="description" content="Auto-generated test inventory grouped by test module.">
+  <meta property="og:title" content="Reference: tests | Skydive wiki">
+  <meta property="og:description" content="Auto-generated test inventory grouped by test module.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="../index.html" aria-label="Skydive home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 10V4h6M22 4h6v6M28 22v6h-6M10 28H4v-6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8v16M8 16h16" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="12.5" y="12.5" width="7" height="7" fill="#FF6B45"/></svg><span>Skydive</span></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="../index.html#language">Language</a>
+      <a href="../index.html#inside">Inside</a>
+      <a href="../index.html#evidence">Evidence</a>
+      <a href="../index.html#run">Run</a>
+      <a href="../index.html#wiki">Wiki</a>
+      <a href="https://github.com/scubamount/reskydive" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Night mode</button>
+  </div>
+</header>
+<main id="main">
+<div class="container wiki-layout">
+  <nav class="wiki-sidebar" aria-label="Documentation"><h2>Guides</h2><ul><li><a href="overview.html">overview<span class="page-desc">What the project is, how it is laid out, and how to run it.</span></a></li><li><a href="agent-guide.html">agent-guide<span class="page-desc">How an LLM/agent should read this wiki and use the package.</span></a></li><li><a href="architecture.html">architecture<span class="page-desc">Module map, data flow, and the session loop.</span></a></li><li><a href="command-language.html">command-language<span class="page-desc">The line-based desktop command language and its semantics.</span></a></li></ul><h2>Topics</h2><ul><li><a href="models.html">models<span class="page-desc">User-supplied model providers and how to configure or add one.</span></a></li><li><a href="platforms.html">platforms<span class="page-desc">Platform backends, capabilities, and platform dependencies.</span></a></li><li><a href="recipes.html">recipes<span class="page-desc">Copy-paste usage recipes for CLI, Python, HTTP, and models.</span></a></li><li><a href="glossary.html">glossary<span class="page-desc">Terms used across the codebase and findings.</span></a></li></ul><h2>Reference</h2><ul><li><a href="reference-cli.html">reference-cli<span class="page-desc">Auto-generated CLI command and option reference (from skydive.cli).</span></a></li><li><a href="reference-config.html">reference-config<span class="page-desc">Auto-generated Config / ModelSpec fields and defaults.</span></a></li><li><a href="reference-events.html">reference-events<span class="page-desc">Auto-generated Skydive v1 event vocabulary and limits.</span></a></li><li><a href="reference-errors.html">reference-errors<span class="page-desc">Auto-generated user-facing error strings with source locations.</span></a></li><li><a href="reference-schema.html">reference-schema<span class="page-desc">Auto-generated SQLite schema and TaskRecord fields.</span></a></li><li><a href="reference-tests.html" aria-current="page">reference-tests<span class="page-desc">Auto-generated test inventory grouped by test module.</span></a></li><li><a href="reference-symbols.html">reference-symbols<span class="page-desc">Auto-generated module, class, and function index with docstrings.</span></a></li></ul><h2>Documents</h2><ul><li><a href="../docs/protocol.html">Protocol contract<span class="page-desc">docs/PROTOCOL.md</span></a></li><li><a href="../docs/architecture.html">Architecture<span class="page-desc">docs/ARCHITECTURE.md</span></a></li><li><a href="../findings.html">Reverse-engineering findings<span class="page-desc">FINDINGS.md</span></a></li></ul><h2>Site</h2><ul><li><a href="../index.html">Home<span class="page-desc">Overview, bench, and source facts</span></a></li></ul></nav>
+  <article class="wiki-article">
+    <p class="wiki-back"><a href="../index.html#wiki">Back to the wiki index</a></p>
+    <h1 id="reference-tests">Reference: tests</h1>
+<p>Generated inventory of test modules and test functions under <code>skydive/tests/</code>. Run them with <code>python3 -m pytest skydive/tests -q</code>. Total tests: <strong>91</strong></p>
+<h2 id="skydive-tests-testcliserver-py-9-tests"><code>skydive/tests/test_cli_server.py</code> (9 tests)</h2>
+<ul><li><code>test_cli_platforms</code></li><li><code>test_cli_models</code></li><li><code>test_cli_parse</code></li><li><code>test_cli_parse_literal_newlines</code></li><li><code>test_cli_parse_error</code></li><li><code>test_cli_exec_memory</code></li><li><code>test_cli_prompt</code></li><li><code>test_cli_run_echo</code></li><li><code>test_server_endpoints</code></li></ul>
+<h2 id="skydive-tests-testcodecdrawingsprotocol-py-11-tests"><code>skydive/tests/test_codec_drawings_protocol.py</code> (11 tests)</h2>
+<ul><li><code>test_pcm_duration_and_48k_check</code></li><li><code>test_annex_b_parsing</code></li><li><code>test_hevc_nal_types</code></li><li><code>test_frame_tokens</code></li><li><code>test_opus_roundtrip</code></li><li><code>test_drawings_store_basic</code></li><li><code>test_drawings_update_by_id_and_label</code></li><li><code>test_canvases_limit</code></li><li><code>test_ink_selection_copy_paste</code></li><li><code>test_ink_errors</code></li><li><code>test_protocol_helpers_and_decoder</code></li></ul>
+<h2 id="skydive-tests-testcommands-py-17-tests"><code>skydive/tests/test_commands.py</code> (17 tests)</h2>
+<ul><li><code>test_move_absolute_and_relative</code></li><li><code>test_move_invalid_speed</code></li><li><code>test_click_variants</code></li><li><code>test_scroll</code></li><li><code>test_drag</code></li><li><code>test_press_hold_release</code></li><li><code>test_text_preserves_raw</code></li><li><code>test_sleep_wait_confirm</code></li><li><code>test_sleep_is_not_sleep_seconds</code></li><li><code>test_screenshot_commands</code></li><li><code>test_drawing_commands</code></li><li><code>test_ink_commands</code></li><li><code>test_task_hotkey_misc</code></li><li><code>test_validate_picture</code></li><li><code>test_parse_reply_stops_at_error</code></li><li><code>test_parse_commands_max_bytes</code></li><li><code>test_geometry_helpers</code></li></ul>
+<h2 id="skydive-tests-testexecutor-py-22-tests"><code>skydive/tests/test_executor.py</code> (22 tests)</h2>
+<ul><li><code>test_move_and_relative_move</code></li><li><code>test_move_out_of_picture</code></li><li><code>test_click_dismisses_annotation</code></li><li><code>test_hold_release_state</code></li><li><code>test_mouse_button_hold_errors</code></li><li><code>test_press_rejects_held_modifier</code></li><li><code>test_text_requires_release</code></li><li><code>test_symbolic_hotkey</code></li><li><code>test_confirm_requires_local</code></li><li><code>test_reply_skips_rest_on_error</code></li><li><code>test_drag</code></li><li><code>test_scroll</code></li><li><code>test_wait_and_sleep</code></li><li><code>test_screenshots</code></li><li><code>test_clear_annotations</code></li><li><code>test_drawing_and_ink</code></li><li><code>test_drawing_id_conflict_across_canvas</code></li><li><code>test_hangup_sets_stopped</code></li><li><code>test_negative_relative_move</code></li><li><code>test_bare_sleep_is_noop</code></li><li><code>test_cursor_speed_preset</code></li><li><code>test_confirmation_flow</code></li></ul>
+<h2 id="skydive-tests-testmodels-py-8-tests"><code>skydive/tests/test_models.py</code> (8 tests)</h2>
+<ul><li><code>test_echo_model_reply_and_queue</code></li><li><code>test_registry_providers</code></li><li><code>test_command_model_pipes_json</code></li><li><code>test_command_model_failure</code></li><li><code>test_script_model_callable</code></li><li><code>test_openai_compatible_roundtrip</code></li><li><code>test_openai_compatible_image_message</code></li><li><code>test_openai_compatible_http_error</code></li></ul>
+<h2 id="skydive-tests-testplatforms-py-7-tests"><code>skydive/tests/test_platforms.py</code> (7 tests)</h2>
+<ul><li><code>test_get_platform_memory</code></li><li><code>test_detect_platform_override</code></li><li><code>test_get_platform_unknown</code></li><li><code>test_macos_platform_dry_run</code></li><li><code>test_linux_platform_dry_run</code></li><li><code>test_wsl_platform_dry_run</code></li><li><code>test_windows_platform_dry_run</code></li></ul>
+<h2 id="skydive-tests-teststoresession-py-13-tests"><code>skydive/tests/test_store_session.py</code> (13 tests)</h2>
+<ul><li><code>test_task_store_lifecycle</code></li><li><code>test_task_store_notes_memory</code></li><li><code>test_task_store_history_and_snapshot</code></li><li><code>test_protocol_event_roundtrip</code></li><li><code>test_protocol_event_directions</code></li><li><code>test_task_store_concurrent_creates</code></li><li><code>test_protocol_errors</code></li><li><code>test_session_send_executes_commands</code></li><li><code>test_session_parse_error_skips</code></li><li><code>test_session_model_error</code></li><li><code>test_session_multi_step_and_hangup</code></li><li><code>test_session_system_prompt_includes_notes</code></li><li><code>test_config_from_dict_and_defaults</code></li></ul>
+<h2 id="skydive-tests-testwiki-py-4-tests"><code>skydive/tests/test_wiki.py</code> (4 tests)</h2>
+<ul><li><code>test_wiki_is_generated_and_current</code></li><li><code>test_site_is_generated_and_current</code></li><li><code>test_site_has_no_home_paths</code></li><li><code>test_wiki_manifest_and_links</code></li></ul>
+  </article>
+</div></main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Clean-room rebuild. MIT licensed. Built from this repository by <code>tools/build_site.py</code>.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/scubamount/reskydive" target="_blank" rel="noopener">Repository</a>
+      <a href="../docs/protocol.html">Protocol</a>
+      <a href="../findings.html">Findings</a>
+      <a href="../index.html#wiki">Wiki</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

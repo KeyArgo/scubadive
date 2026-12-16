@@ -183,11 +183,20 @@ def test_session_system_prompt_includes_notes():
 
 
 def test_config_from_dict_and_defaults():
-    cfg = Config.from_dict({
-        "default_model": "local",
-        "models": [{"id": "local", "provider": "openai-compatible", "model": "qwen", "base_url": "http://localhost:11434/v1"}],
-        "history_turns": 3,
-    })
+    cfg = Config.from_dict(
+        {
+            "default_model": "local",
+            "models": [
+                {
+                    "id": "local",
+                    "provider": "openai-compatible",
+                    "model": "qwen",
+                    "base_url": "http://localhost:11434/v1",
+                }
+            ],
+            "history_turns": 3,
+        }
+    )
     assert cfg.default_model == "local"
     spec = cfg.model()
     assert spec.model == "qwen" and cfg.history_turns == 3

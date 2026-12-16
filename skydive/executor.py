@@ -93,8 +93,7 @@ class DesktopExecutor:
         self.screenshots: list[Screenshot] = []
         self.screenshot_counter = 0
 
-    # -- state helpers ----------------------------------------------------
-
+    # State helpers
     @property
     def any_held(self) -> bool:
         return bool(self.held_keys or self.held_modifiers or self.held_buttons)
@@ -131,8 +130,7 @@ class DesktopExecutor:
             raise ExecutorError("Skipped command without a current display picture.")
         return pic
 
-    # -- command dispatch -------------------------------------------------
-
+    # Command dispatch
     def execute(self, cmd: Command, picture: Optional[Picture] = None) -> CommandResult:
         """Execute one command. Raises ExecutorError on failure."""
         self.last_error = None
@@ -179,8 +177,7 @@ class DesktopExecutor:
                 break
         return results
 
-    # -- pointer ----------------------------------------------------------
-
+    # Pointer
     def _move_duration_ms(self, distance: float, speed: Optional[float]) -> float:
         if distance <= 0:
             return 0.0
@@ -277,8 +274,7 @@ class DesktopExecutor:
         self.platform.scroll(cmd.scroll_dy, cmd.scroll_dx)
         return {"dy": cmd.scroll_dy, "dx": cmd.scroll_dx}
 
-    # -- mouse button holds ----------------------------------------------
-
+    # Mouse button holds
     def _mouse_down(self, button: str) -> dict:
         if button in self.held_buttons:
             raise ExecutorError("Mouse button is already held.")
@@ -303,8 +299,7 @@ class DesktopExecutor:
             self._exec_move(Command("move", x=cmd.x, y=cmd.y), pic)
         return self._mouse_up(cmd.button)
 
-    # -- keyboard ---------------------------------------------------------
-
+    # Keyboard
     def _key_supported(self, key: str) -> bool:
         caps = getattr(self.platform, "capabilities", None)
         if caps is None or not caps.key_names:
@@ -353,7 +348,7 @@ class DesktopExecutor:
             self.platform.key_down(key)
             self.held_keys.append(key)
         else:
-            # A bare modifier is held as a modifier.
+            # Bare modifiers live in held_modifiers so release clears them.
             self.platform.key_down(key)
             if key.lower() in ("command", "shift", "option", "ctrl", "control", "right_shift",
                                "right_option", "right_ctrl", "right_cmd", "right_command"):
@@ -384,8 +379,7 @@ class DesktopExecutor:
         self.release_all()
         return {"released": True}
 
-    # -- timing / confirmation -------------------------------------------
-
+    # Timing and confirmation
     def _exec_sleep(self, cmd: Command, picture: Optional[Picture]) -> dict:
         if cmd.raw.strip().lower() == "sleep":
             return {"duration_ms": 0.0, "noop": True}
@@ -419,8 +413,7 @@ class DesktopExecutor:
         )
         return {"x": cmd.x, "y": cmd.y, "duration_ms": cmd.duration_ms}
 
-    # -- screenshots ------------------------------------------------------
-
+    # Screenshots
     def _take_screenshot(self, region=None, to_clipboard: bool = False) -> dict:
         shot = self.platform.screenshot()
         self.screenshots.append(shot)
@@ -448,8 +441,7 @@ class DesktopExecutor:
         region = (cmd.points[0][0], cmd.points[0][1], cmd.points[1][0], cmd.points[1][1])
         return self._take_screenshot(region=region, to_clipboard=True)
 
-    # -- drawings and ink -------------------------------------------------
-
+    # Drawings and ink
     def _drawing_canvas(self, cmd: Command) -> str:
         # Command has no canvas field; canvas_id could be carried in detail.
         return getattr(cmd, "canvas_id", "") or "desktop"
@@ -487,7 +479,7 @@ class DesktopExecutor:
         state = self.drawings.apply_ink(cmd, self._drawing_canvas(cmd))
         return {"strokes": len(state.strokes), "tool": state.active_tool}
 
-    # -- tasks / session control -----------------------------------------
+    # Tasks and session control
 
     def _exec_task(self, cmd: Command, picture: Optional[Picture]) -> dict:
         return {"action": cmd.action, "task_id": cmd.task_id, "reason": cmd.reason}

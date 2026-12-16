@@ -44,7 +44,7 @@ Skydive v1 JSON event vocabulary from `skydive.protocol`.
 
 ## Helpers
 
-- `WireEvent(type, payload, event_id, observed_at_ntp_ms)` — `to_dict()`, `encode()`, `decode(data)`
+- `WireEvent(type, payload, event_id, observed_at_ntp_ms)`: `to_dict()`, `encode()`, `decode(data)`
 - `event`, `session_created`, `computer_commands`, `command_results`,
   `input_text_append`, `tool_result_submit`, `telemetry_report`, `task_event`
 - `EventDecoder.decode_line(line, known_types)` collects `errors` and `unsupported`
