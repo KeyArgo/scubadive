@@ -31,7 +31,10 @@ CURATED = [
     ("overview.md", "What the project is, how it is laid out, and how to run it."),
     ("agent-guide.md", "How an LLM/agent should read this wiki and use the package."),
     ("architecture.md", "Module map, data flow, and the session loop."),
-    ("command-language.md", "The line-based desktop command language and its semantics."),
+    (
+        "command-language.md",
+        "The line-based desktop command language and its semantics.",
+    ),
     ("models.md", "User-supplied model providers and how to configure or add one."),
     ("platforms.md", "Platform backends, capabilities, and platform dependencies."),
     ("recipes.md", "Copy-paste usage recipes for CLI, Python, HTTP, and models."),
@@ -39,11 +42,20 @@ CURATED = [
 ]
 
 GENERATED = [
-    ("reference-cli.md", "Auto-generated CLI command and option reference (from skydive.cli)."),
+    (
+        "reference-cli.md",
+        "Auto-generated CLI command and option reference (from skydive.cli).",
+    ),
     ("reference-config.md", "Auto-generated Config / ModelSpec fields and defaults."),
     ("reference-events.md", "Auto-generated Skydive v1 event vocabulary and limits."),
-    ("reference-errors.md", "Auto-generated user-facing error strings with source locations."),
-    ("reference-symbols.md", "Auto-generated module, class, and function index with docstrings."),
+    (
+        "reference-errors.md",
+        "Auto-generated user-facing error strings with source locations.",
+    ),
+    (
+        "reference-symbols.md",
+        "Auto-generated module, class, and function index with docstrings.",
+    ),
     ("reference-schema.md", "Auto-generated SQLite schema and TaskRecord fields."),
     ("reference-tests.md", "Auto-generated test inventory grouped by test module."),
 ]
@@ -97,7 +109,9 @@ def build_reference_symbols() -> str:
         modname = ".".join(path.relative_to(ROOT).with_suffix("").parts)
         lines.append(f"## `{modname}`")
         lines.append("")
-        lines.append(f"Source: `{rel(path)}` (module docstring: {_doc_first(tree) or 'none'})")
+        lines.append(
+            f"Source: `{rel(path)}` (module docstring: {_doc_first(tree) or 'none'})"
+        )
         lines.append("")
         for node in tree.body:
             if isinstance(node, ast.ClassDef):
@@ -108,18 +122,25 @@ def build_reference_symbols() -> str:
                 lines.append(f"- Line {node.lineno}. {_doc_first(node)}")
                 for item in node.body:
                     if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                        if item.name.startswith("_") and item.name not in ("__init__", "__call__"):
+                        if item.name.startswith("_") and item.name not in (
+                            "__init__",
+                            "__call__",
+                        ):
                             continue
                         doc = _doc_first(item)
                         lines.append(
-                            f"  - `{item.name}{_sig(item)}` (line {item.lineno})" + (f" — {doc}" if doc else "")
+                            f"  - `{item.name}{_sig(item)}` (line {item.lineno})"
+                            + (f" — {doc}" if doc else "")
                         )
                 lines.append("")
             elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 if node.name.startswith("_"):
                     continue
                 doc = _doc_first(node)
-                lines.append(f"- `{node.name}{_sig(node)}` (line {node.lineno})" + (f" — {doc}" if doc else ""))
+                lines.append(
+                    f"- `{node.name}{_sig(node)}` (line {node.lineno})"
+                    + (f" — {doc}" if doc else "")
+                )
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -182,7 +203,11 @@ def build_reference_errors() -> str:
         ("drawings.MAX_CANVASES", drawings.MAX_CANVASES),
         ("protocol.MAX_EVENT_BYTES", protocol.MAX_EVENT_BYTES),
     ]:
-        rendered = ", ".join(str(v) for v in value) if not isinstance(value, (int, float)) else str(value)
+        rendered = (
+            ", ".join(str(v) for v in value)
+            if not isinstance(value, (int, float))
+            else str(value)
+        )
         if len(rendered) > 400:
             rendered = rendered[:397] + "..."
         lines.append(f"| `{name}` | `{rendered}` |")
@@ -227,7 +252,7 @@ def build_reference_events() -> str:
         "## Implementation notes",
         "",
         "- `WireEvent.decode` rejects payloads larger than 65,536 bytes with",
-        "  `ProtocolError(\"oversized\", \"Skydive event exceeds 65,536 bytes.\")`.",
+        '  `ProtocolError("oversized", "Skydive event exceeds 65,536 bytes.")`.',
         "- Invalid JSON yields `invalid_json`; a JSON value without a string `type`",
         "  yields `invalid_event`.",
         "",
@@ -236,7 +261,9 @@ def build_reference_events() -> str:
 
 
 def build_reference_config() -> str:
-    from skydive.config import Config, ModelSpec, default_data_dir
+    from skydive.config import Config, ModelSpec
+
+    DEFAULT_DATA_DIR = "~/.local/share/skydive"
 
     def fmt_default(value) -> str:
         if value is dataclasses.MISSING:
@@ -246,9 +273,21 @@ def build_reference_config() -> str:
         return repr(value)
 
     def fmt_field(f) -> str:
-        default = f.default_factory() if f.default is dataclasses.MISSING and f.default_factory is not dataclasses.MISSING else f.default
-        typ = f.type if isinstance(f.type, str) else getattr(f.type, "__name__", str(f.type))
-        return f"| `{f.name}` | `{typ}` | `{fmt_default(default)}` |"
+        if f.name == "data_dir":
+            default = f"Path({DEFAULT_DATA_DIR!r})"
+        else:
+            default = fmt_default(
+                f.default_factory()
+                if f.default is dataclasses.MISSING
+                and f.default_factory is not dataclasses.MISSING
+                else f.default
+            )
+        typ = (
+            f.type
+            if isinstance(f.type, str)
+            else getattr(f.type, "__name__", str(f.type))
+        )
+        return f"| `{f.name}` | `{typ}` | `{default}` |"
 
     lines = [
         "# Reference: configuration",
@@ -283,8 +322,8 @@ def build_reference_config() -> str:
         "| `SKYDIVE_MODEL_API_KEY` | Set for command models when an API key is configured |",
         "| `OPENAI_BASE_URL` | Fallback base URL for `openai-compatible` models |",
         "",
-        f"Default data dir: `{default_data_dir()}`",
-        f"Store path: `{Config().store_path()}`",
+        f"Default data dir: `{DEFAULT_DATA_DIR}` (or `$SKYDIVE_DATA_DIR` when set)",
+        f"Store path: `{DEFAULT_DATA_DIR}/skydive.sqlite3`",
         "",
         "## Loading",
         "",
@@ -311,7 +350,11 @@ def build_reference_cli() -> str:
         f"`{parser.prog}` — {parser.description}",
         "",
     ]
-    sub_actions = [a for a in parser._actions if hasattr(a, "choices") and isinstance(a.choices, dict)]
+    sub_actions = [
+        a
+        for a in parser._actions
+        if hasattr(a, "choices") and isinstance(a.choices, dict)
+    ]
     lines.append("## Global options")
     lines.append("")
     for a in parser._actions:
@@ -334,7 +377,9 @@ def build_reference_cli() -> str:
                 if a.option_strings:
                     default = "" if a.default is None else f" (default `{a.default}`)"
                     typ = f", type `{a.type.__name__}`" if a.type else ""
-                    lines.append(f"- `{'`, `'.join(a.option_strings)}` {a.metavar or '<' + a.dest + '>'}{typ}{default}{help_text}")
+                    lines.append(
+                        f"- `{'`, `'.join(a.option_strings)}` {a.metavar or '<' + a.dest + '>'}{typ}{default}{help_text}"
+                    )
                 else:
                     lines.append(f"- positional `{a.dest}`{help_text}")
             lines.append("")
@@ -394,7 +439,8 @@ def build_reference_tests() -> str:
         names = [
             node.name
             for node in tree.body
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_")
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and node.name.startswith("test_")
         ]
         total += len(names)
         lines.append(f"## `{rel(path)}` ({len(names)} tests)")
@@ -498,7 +544,11 @@ def main(argv: list[str] | None = None) -> int:
                 target.write_text(text, encoding="utf-8")
     if args.check:
         if changed:
-            print("wiki out of date; rebuild with tools/build_wiki.py:", ", ".join(changed), file=sys.stderr)
+            print(
+                "wiki out of date; rebuild with tools/build_wiki.py:",
+                ", ".join(changed),
+                file=sys.stderr,
+            )
             return 1
         print(f"wiki up to date ({len(outputs)} generated files)")
         return 0

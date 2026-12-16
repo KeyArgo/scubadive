@@ -72,11 +72,11 @@
       "sha256": "76d0c31199722e70e1de2de4082d65fc72c7af8033fcc0919958f10fc7f7e0b1"
     },
     {
-      "bytes": 2150,
+      "bytes": 2148,
       "curated": false,
       "description": "Auto-generated Config / ModelSpec fields and defaults.",
       "path": "reference-config.md",
-      "sha256": "5d305d1ee595fc559fd6611e9a682b929c8175d622900faeb3890aa9620183e8"
+      "sha256": "f5507aad5520a1460bfc1208c411b62629621c1ae60ec1367b0310261f1dd53c"
     },
     {
       "bytes": 1683,

@@ -48,7 +48,7 @@ Dataclass fields and defaults from `skydive.config`.
 | `SKYDIVE_MODEL_API_KEY` | Set for command models when an API key is configured |
 | `OPENAI_BASE_URL` | Fallback base URL for `openai-compatible` models |
 
-Default data dir: `~/.local/share/skydive`
+Default data dir: `~/.local/share/skydive` (or `$SKYDIVE_DATA_DIR` when set)
 Store path: `~/.local/share/skydive/skydive.sqlite3`
 
 ## Loading
