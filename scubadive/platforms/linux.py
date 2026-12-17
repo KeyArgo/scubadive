@@ -17,7 +17,7 @@ import tempfile
 import time
 from typing import Any
 
-from .base import DisplayInfo, PlatformCapabilities, PointerState, Screenshot
+from .base import DisplayInfo, PlatformError, PlatformCapabilities, PointerState, Screenshot
 from ..geometry import Picture
 
 KEY_CODES_YDOTOOL = {
@@ -322,12 +322,23 @@ class LinuxPlatform:
     def _ydo(self, *args: str) -> None:
         if self.dry_run or not self._has_ydotool:
             return
-        _run(["ydotool", *args])
+        out = _run(["ydotool", *args])
+        if out.returncode != 0:
+            detail = out.stderr.decode("utf-8", "replace").strip()[:200]
+            raise PlatformError(
+                f"ydotool {args[0]} failed ({detail or 'exit ' + str(out.returncode)}). "
+                "Is ydotoold running and is YDOTOOL_SOCKET set? See README: Linux setup."
+            )
 
     def _xdo(self, *args: str) -> None:
         if self.dry_run or not self._has_xdotool:
             return
-        _run(["xdotool", *args])
+        out = _run(["xdotool", *args])
+        if out.returncode != 0:
+            detail = out.stderr.decode("utf-8", "replace").strip()[:200]
+            raise PlatformError(
+                f"xdotool {args[0]} failed ({detail or 'exit ' + str(out.returncode)})."
+            )
 
     # Pointer
     def pointer(self) -> PointerState:

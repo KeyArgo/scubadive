@@ -166,3 +166,34 @@ def test_crop_png_uses_geometry(monkeypatch):
         "png:-",
     ]
     assert calls["input"] == png
+
+
+def test_linux_ydotool_failure_is_reported(monkeypatch):
+    from scubadive.commands import parse_command
+    from scubadive.executor import DesktopExecutor
+    from scubadive.geometry import Picture
+    from scubadive.platforms.base import PlatformError
+
+    monkeypatch.setattr(
+        linux_mod.shutil, "which", lambda name: "/usr/bin/ydotool" if name == "ydotool" else None
+    )
+    monkeypatch.delenv("DISPLAY", raising=False)
+    calls = []
+
+    def fake_run(args, **kwargs):
+        calls.append(args)
+        return subprocess.CompletedProcess(
+            args, 2, b"", b"failed to connect socket `/tmp/.ydotool_socket'"
+        )
+
+    monkeypatch.setattr(linux_mod, "_run", fake_run)
+    platform = linux_mod.LinuxPlatform()
+    with pytest.raises(PlatformError, match="ydotoold"):
+        platform._ydo("click", "0xC0")
+
+    executor = DesktopExecutor(platform)
+    results = executor.execute_reply(
+        [parse_command("click"), parse_command("click")], Picture(1920, 1080)
+    )
+    assert not results[0].ok and "ydotoold" in results[0].error
+    assert results[1].detail.get("skipped")

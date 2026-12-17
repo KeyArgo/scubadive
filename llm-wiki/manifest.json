@@ -86,18 +86,18 @@
       "sha256": "d40729e6c74df97fd28a5d2ea0f742f8cb42a54130b28d4f863fc12218b77a70"
     },
     {
-      "bytes": 12193,
+      "bytes": 12425,
       "curated": false,
       "description": "Auto-generated user-facing error strings with source locations.",
       "path": "reference-errors.md",
-      "sha256": "1ebbba5ee74d5d711389362473fae38c00d9696b44ac5e11d1d5148a71050b26"
+      "sha256": "a0792b0dce1f6469f9dd5c4bdf43b01a60a987a046bb93e1f27e2b50aa8c2a8f"
     },
     {
-      "bytes": 22506,
+      "bytes": 22626,
       "curated": false,
       "description": "Auto-generated module, class, and function index with docstrings.",
       "path": "reference-symbols.md",
-      "sha256": "e48ef497d3cf62c010c1a3df2c6bdb308ffc52ea3920af51f015f878f43bd61e"
+      "sha256": "c91bfff21214671933b976e74b41696a944dcae128aa9e3316273cbdface092b"
     },
     {
       "bytes": 3535,
@@ -107,11 +107,11 @@
       "sha256": "40927391cbfeceed1d20f8ab4ef2497e30e4ab25aea8122913afe191a9dbed34"
     },
     {
-      "bytes": 3467,
+      "bytes": 3510,
       "curated": false,
       "description": "Auto-generated test inventory grouped by test module.",
       "path": "reference-tests.md",
-      "sha256": "7c848a433368e4a951b02f5849c2bd1c1e3c365c68ceaac79c491d788d331f92"
+      "sha256": "7c28ee0c6cdbaff1035c276ef0bd0126a8e0eb857582525b8405727eac35265a"
     }
   ],
   "wiki": "scubadive LLM wiki"
