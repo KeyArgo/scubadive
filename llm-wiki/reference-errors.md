@@ -201,7 +201,7 @@ produce; tests assert many of them verbatim.
 
 ## `scubadive.platforms.linux`
 
-- L334: `key {key!r} is unavailable in the current keyboard layout. Use text for literal text.`
+- L411: `key {key!r} is unavailable in the current keyboard layout. Use text for literal text.`
 
 ## `scubadive.platforms.macos`
 

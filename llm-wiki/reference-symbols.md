@@ -319,23 +319,23 @@ Source: `scubadive/platforms/linux.py` (module docstring: Linux / Omarchy deskto
 
 ### `class LinuxPlatform`
 
-- Line 108. 
-  - `__init__(self, *, dry_run: bool=False, **_: Any)` (line 111)
-  - `displays(self) -> list[DisplayInfo]` (line 192)
-  - `picture(self, display_id: str='') -> Picture` (line 203)
-  - `screenshot(self, display_id: str='') -> Screenshot` (line 210)
-  - `pointer(self) -> PointerState` (line 256)
-  - `move_to(self, x: float, y: float, duration_ms: float=0.0) -> None` (line 275)
-  - `click(self, button: str='left', count: int=1) -> None` (line 283)
-  - `mouse_down(self, button: str='left') -> None` (line 297)
-  - `mouse_up(self, button: str='left') -> None` (line 305)
-  - `scroll(self, dy: int, dx: int=0) -> None` (line 313)
-  - `key_down(self, key: str, modifiers: list[str] | None=None) -> None` (line 338)
-  - `key_up(self, key: str, modifiers: list[str] | None=None) -> None` (line 347)
-  - `type_text(self, text: str) -> None` (line 356)
-  - `symbolic_hotkey(self, name: str) -> None` (line 363): Linux has no Carbon symbolic hotkeys; map the common ones.
-  - `set_clipboard(self, text: str) -> None` (line 379)
-  - `sleep_ms(self, ms: float) -> None` (line 400)
+- Line 110. 
+  - `__init__(self, *, dry_run: bool=False, **_: Any)` (line 113)
+  - `displays(self) -> list[DisplayInfo]` (line 205)
+  - `picture(self, display_id: str='') -> Picture` (line 216)
+  - `screenshot(self, display_id: str='') -> Screenshot` (line 278)
+  - `pointer(self) -> PointerState` (line 333)
+  - `move_to(self, x: float, y: float, duration_ms: float=0.0) -> None` (line 352)
+  - `click(self, button: str='left', count: int=1) -> None` (line 360)
+  - `mouse_down(self, button: str='left') -> None` (line 374)
+  - `mouse_up(self, button: str='left') -> None` (line 382)
+  - `scroll(self, dy: int, dx: int=0) -> None` (line 390)
+  - `key_down(self, key: str, modifiers: list[str] | None=None) -> None` (line 415)
+  - `key_up(self, key: str, modifiers: list[str] | None=None) -> None` (line 424)
+  - `type_text(self, text: str) -> None` (line 433)
+  - `symbolic_hotkey(self, name: str) -> None` (line 440): Linux has no Carbon symbolic hotkeys; map the common ones.
+  - `set_clipboard(self, text: str) -> None` (line 456)
+  - `sleep_ms(self, ms: float) -> None` (line 477)
 
 
 ## `scubadive.platforms.macos`
