@@ -290,7 +290,13 @@ public static void TypeText(string text) {
         key.u.ki.dwFlags |= KEYEVENTF_KEYUP;
         inputs[count++] = key;
     }
-    if (count > 0) SendInput((uint)count, inputs, Marshal.SizeOf(typeof(INPUT)));
+    // One key press per call with a short pause: Windows 11 Notepad (WinUI
+    // text input) drops or repeats characters when a long burst arrives at once.
+    int size = Marshal.SizeOf(typeof(INPUT));
+    for (int i = 0; i + 1 < count; i += 2) {
+        SendInput(2, new INPUT[] { inputs[i], inputs[i + 1] }, size);
+        System.Threading.Thread.Sleep(8);
+    }
 }
 '@
 """
