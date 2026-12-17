@@ -272,3 +272,19 @@ def test_platform_error_releases_holds_and_skips_rest(env, monkeypatch):
     assert held.ok and not failed.ok and failed.error == "device lost"
     assert skipped.detail["skipped"] and not ex.any_held
     assert platform.events[-1][:2] == ("mouse_up", "left")
+
+
+def test_press_releases_key_when_key_up_fails():
+    class FlakyUp(MemoryPlatform):
+        def key_up(self, key, modifiers=None):
+            super().key_up(key, modifiers)
+            if key == "a":
+                raise OSError("device lost")
+
+    platform = FlakyUp()
+    results = DesktopExecutor(platform).execute_reply(
+        [parse_command("press ctrl+a")], Picture(100, 100)
+    )
+    assert not results[0].ok
+    ups = [e for e in platform.events if e[0] == "key_up"]
+    assert [e[1] for e in ups] == ["a", "ctrl"]

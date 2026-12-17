@@ -169,7 +169,7 @@ class DesktopExecutor:
             try:
                 results.append(self.execute(cmd, picture))
             except ExecutorError as exc:
-                error = str(exc)
+                error = self.last_error = str(exc)
             except Exception as exc:
                 error = self.last_error = str(exc)
             else:
@@ -357,7 +357,7 @@ class DesktopExecutor:
                     self.platform.key_down(name)
                     releases.callback(self.platform.key_up, name)
                 self.platform.key_down(key)
-                self.platform.key_up(key)
+                releases.callback(self.platform.key_up, key)
         except Exception as exc:
             raise ExecutorError(str(exc)) from exc
         return {"key": key, "modifiers": mods, "duration_ms": cmd.duration_ms}

@@ -791,7 +791,7 @@ def _parse_ink(toks: list[str], raw: str) -> Command:
     if tool == "text1":
         # text1 [COLOR] [SIZE] X,Y:TEXT
         _, separator, label = raw.partition(":")
-        if not separator:
+        if not separator or not rest:
             raise CommandError("Start a label with X,Y:TEXT.")
         try:
             x, y = _parse_size_pair(rest[-1], "ink coordinates")

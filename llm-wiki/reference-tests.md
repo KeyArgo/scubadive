@@ -2,7 +2,7 @@
 
 Generated inventory of test modules and test functions under
 `scubadive/tests/`. Run them with `python3 -m pytest scubadive/tests -q`.
-Total tests: **104**
+Total tests: **105**
 
 
 ## `scubadive/tests/test_cli_server.py` (9 tests)
@@ -53,7 +53,7 @@ Total tests: **104**
 - `test_literal_text`
 - `test_literal_label_and_ink_text`
 
-## `scubadive/tests/test_executor.py` (25 tests)
+## `scubadive/tests/test_executor.py` (26 tests)
 
 - `test_move_and_relative_move`
 - `test_move_out_of_picture`
@@ -80,6 +80,7 @@ Total tests: **104**
 - `test_click_forwards_count_once`
 - `test_press_releases_modifiers_on_error`
 - `test_platform_error_releases_holds_and_skips_rest`
+- `test_press_releases_key_when_key_up_fails`
 
 ## `scubadive/tests/test_models.py` (10 tests)
 
